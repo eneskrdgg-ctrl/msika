@@ -473,3 +473,22 @@ dialog.sheet::backdrop { background: var(--color-scrim); }
 .d-tabs [role="tabpanel"] { padding-top: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); max-width: 900px; }
 .listing-no { font-variant-numeric: tabular-nums; }
 .d-title { font-size: var(--text-h2); padding-top: var(--space-1); border-bottom: 2px solid var(--color-line); padding-bottom: var(--space-1); }
+
+/* phone home: category list */
+.m-cats ul { list-style: none; margin: 0; padding: 0; width: 100%; background: var(--color-surface); border: var(--border); border-radius: var(--radius-card); overflow: hidden; }
+.m-cats li + li { border-top: 1px solid var(--color-line); }
+.m-cats a { display: flex; align-items: center; gap: var(--space-2); min-height: 56px; padding: 0 var(--space-2); text-decoration: none; color: var(--color-text); }
+.m-cats a:active { background: var(--color-surface-2); }
+.m-ico { width: 36px; height: 36px; border-radius: var(--radius-sm); display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--color-primary) 12%, transparent); color: var(--color-primary); }
+.m-ico.c-1 { background: color-mix(in srgb, var(--color-accent-2) 16%, transparent); color: var(--color-price); }
+.m-ico.c-2 { background: color-mix(in srgb, var(--color-accent-1) 12%, transparent); color: var(--color-accent-1); }
+.m-ico.c-3 { background: var(--color-surface-2); color: var(--color-text); }
+.m-name { flex: 1; font-weight: 600; }
+.m-n { font-size: var(--text-xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.m-chev { color: var(--color-muted); font-size: 1.5rem; line-height: 1; }
+@media (max-width: 1023px) {
+  .welcome { padding: var(--space-2); gap: var(--space-1); }
+  .welcome h1 { font-size: var(--text-h3); }
+  .welcome .btn { width: 100%; }
+  .toolbar .side-toggle { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
+}

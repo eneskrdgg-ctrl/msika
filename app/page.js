@@ -4,6 +4,7 @@ import ListingRow from "@/components/ListingRow";
 import LoadMore from "@/components/LoadMore";
 import Filters from "@/components/Filters";
 import CategoryTree from "@/components/CategoryTree";
+import { MobileCategoryList, MobileQuickLinks } from "@/components/MobileCategories";
 import ResultsToolbar from "@/components/ResultsToolbar";
 import ResultsMap from "@/components/ResultsMap";
 import RecentlyViewed from "@/components/RecentlyViewed";
@@ -54,12 +55,14 @@ export default async function Home({ searchParams }) {
     <div className="wrap">
       {settings.announcement ? <p className="announce" role="status">{settings.announcement}</p> : null}
 
-      <nav className="chips mobile-only" aria-label="Categories">
-        <Link className="chip" href={chipHref(p, "")} aria-current={!p.category ? "true" : undefined}>All</Link>
-        {CATEGORIES.map(([v, l]) => (
-          <Link key={v} className="chip" href={chipHref(p, v)} aria-current={p.category === v ? "true" : undefined}>{l}</Link>
-        ))}
-      </nav>
+      {browsing ? (p.category ? <MobileQuickLinks params={p} /> : (
+        <nav className="chips mobile-only" aria-label="Categories">
+          <Link className="chip" href={chipHref(p, "")} aria-current={!p.category ? "true" : undefined}>All</Link>
+          {CATEGORIES.map(([v, l]) => (
+            <Link key={v} className="chip" href={chipHref(p, v)} aria-current={p.category === v ? "true" : undefined}>{l}</Link>
+          ))}
+        </nav>
+      )) : null}
 
       <div className="browse">
         <aside className="side" id="browse-side" aria-label="Categories and filters">
@@ -120,6 +123,8 @@ export default async function Home({ searchParams }) {
                 </div>
                 <Link className="btn btn-primary" href="/sell">Post a free listing</Link>
               </section>
+
+              <MobileCategoryList counts={counts} />
 
               {featured.length ? (
                 <section className="showcase">
