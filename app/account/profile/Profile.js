@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useAuth, toast, signOut, compressPhoto } from "@/lib/client";
+import { useAuth, toast, signOut, compressPhoto, fetchPhone, savePhone } from "@/lib/client";
 import { getPB, errorMessage } from "@/lib/pb";
 import { TOWNS, normalisePhone, prettyPhone } from "@/lib/labels";
 import { Avatar } from "@/components/Chrome";
@@ -19,7 +19,10 @@ export default function Profile() {
   const [delStep, setDelStep] = useState(0);
 
   useEffect(() => {
-    if (user) { setName(user.name || ""); setPhone(user.phone ? prettyPhone(user.phone) : ""); setTown(user.town || ""); }
+    if (user) {
+      setName(user.name || ""); setTown(user.town || "");
+      fetchPhone(user.id).then((p) => setPhone(p ? prettyPhone(p) : ""));
+    }
   }, [user && user.id]); // eslint-disable-line
 
   if (!ready) return null;
@@ -41,12 +44,12 @@ export default function Profile() {
     try {
       const fd = new FormData();
       fd.append("name", name.trim());
-      fd.append("phone", phone ? "+" + normalisePhone(phone) : "");
       fd.append("town", town);
       if (avatar) fd.append("avatar", avatar);
       const pb = getPB();
       const rec = await pb.collection("users").update(user.id, fd);
       pb.authStore.save(pb.authStore.token, rec);
+      await savePhone(user.id, phone ? "+" + normalisePhone(phone) : "");
       setAvatar(null);
       toast("Profile saved.");
     } catch (ex) {
@@ -90,7 +93,7 @@ export default function Profile() {
       <div className="field">
         <label htmlFor="p-phone">Phone / WhatsApp</label>
         <input id="p-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 097 123 4567" maxLength={20} />
-        <span className="help">Shown on your listings so buyers can reach you.</span>
+        <span className="help">Shown on your listings to signed-in members, so buyers can reach you.</span>
       </div>
       <div className="field">
         <label htmlFor="p-town">Town</label>

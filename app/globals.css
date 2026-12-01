@@ -356,3 +356,14 @@ dialog.sheet::backdrop { background: var(--color-scrim); }
 
 .post-card .ph-logo { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--color-surface-2); }
 .post-card .ph-logo img { width: 64px; height: 64px; opacity: 0.85; }
+
+/* members-only */
+.gate { position: relative; }
+.gate-lines { display: flex; flex-direction: column; gap: var(--space-1); filter: blur(3px); opacity: 0.5; }
+.gate-lines span { height: 12px; border-radius: 6px; background: var(--color-muted); }
+.gate-card { margin-top: calc(-1 * var(--space-4)); position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-1); background: var(--color-surface); border: 2px solid var(--color-primary); border-radius: var(--radius-card); padding: var(--space-3) var(--space-2); color: var(--color-primary); }
+.gate-card strong, .gate-card p { color: var(--color-text); }
+.gate-card p { color: var(--color-muted); max-width: 40ch; }
+.locked { display: flex; gap: var(--space-1); align-items: flex-start; background: var(--color-surface-2); border-radius: var(--radius-sm); padding: var(--space-2); font-size: var(--text-small); line-height: var(--leading-small); }
+.locked svg { flex: none; margin-top: 2px; color: var(--color-primary); }
+.header-nav .join { white-space: nowrap; }

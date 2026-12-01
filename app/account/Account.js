@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useAuth, toast } from "@/lib/client";
+import { useAuth, toast, usePhone } from "@/lib/client";
 import { getPB, photoURL, errorMessage } from "@/lib/pb";
 import { priceText, TOWN_LABEL, memberSince, ago, daysLeft } from "@/lib/labels";
 import { RenewButton } from "@/components/ListingActions";
@@ -9,6 +9,7 @@ import { Avatar } from "@/components/Chrome";
 
 export default function Account() {
   const { user, ready } = useAuth();
+  const myPhone = usePhone(user && user.id);
   const [items, setItems] = useState(null);
   const [views, setViews] = useState({});
   const [tab, setTab] = useState("active");
@@ -73,7 +74,7 @@ export default function Account() {
           <Link className="btn btn-primary" href="/sell">Sell something</Link>
         </div>
       </div>
-      {!user.phone ? <p className="notice">Add your WhatsApp number in <Link href="/account/profile">your profile</Link> so buyers can reach you.</p> : null}
+      {myPhone === "" ? <p className="notice">Add your WhatsApp number in <Link href="/account/profile">your profile</Link> so buyers can reach you.</p> : null}
       <div className="tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "active"} onClick={() => setTab("active")}>Active ({active.length})</button>
         {expired.length ? <button type="button" role="tab" aria-selected={tab === "expired"} onClick={() => setTab("expired")}>Expired ({expired.length})</button> : null}

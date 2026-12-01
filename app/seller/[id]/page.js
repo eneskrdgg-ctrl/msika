@@ -7,6 +7,7 @@ import { TOWN_LABEL, memberSince, waLink, SITE_URL } from "@/lib/labels";
 import { WhatsAppIcon } from "@/components/Icons";
 import { Stars, TrustedBadge } from "@/components/Badges";
 import ReviewForm from "@/components/ReviewForm";
+import SellerContact from "@/components/SellerContact";
 import { ago } from "@/lib/labels";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +48,6 @@ export default async function SellerPage({ params }) {
   if (!d) notFound();
   const { u, active, soldCount, rating, reviews } = d;
   const name = u.name || "This seller";
-  const wa = u.phone ? waLink(u.phone, `Hi ${name.split(" ")[0]}, I found you on Msika. ${SITE_URL}/seller/${u.id}`) : null;
   return (
     <div className="wrap">
       <div className="profile-head">
@@ -62,7 +62,7 @@ export default async function SellerPage({ params }) {
             {u.town ? TOWN_LABEL[u.town] + " · " : ""}Member since {memberSince(u.created)} · {active.totalItems} {active.totalItems === 1 ? "item" : "items"} for sale{soldCount ? ` · ${soldCount} sold` : ""}
           </p>
         </div>
-        {wa ? <a className="btn btn-primary" href={wa} target="_blank" rel="noopener"><WhatsAppIcon /> WhatsApp</a> : null}
+        <SellerContact sellerId={u.id} name={name} />
       </div>
       {active.items.length ? (
         <div className="grid">{active.items.map((l) => <ListingCard key={l.id} l={l} />)}</div>

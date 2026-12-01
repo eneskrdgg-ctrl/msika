@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useAuth, compressPhoto, toast } from "@/lib/client";
+import { useAuth, compressPhoto, toast, usePhone } from "@/lib/client";
 import { getPB, photoURL, errorMessage } from "@/lib/pb";
 import dynamic from "next/dynamic";
 import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, ATTRS, cleanAttrs, TOWN_COORDS, pbDate, youtubeId } from "@/lib/labels";
@@ -10,8 +10,19 @@ const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => 
 
 const MAX = 3;
 
+async function saveDetails(listingId, description) {
+  const pb = getPB();
+  try {
+    await pb.collection("listing_details").update(listingId, { description });
+  } catch (e) {
+    if (e && e.status === 404) await pb.collection("listing_details").create({ id: listingId, listing: listingId, description });
+    else throw e;
+  }
+}
+
 export default function SellForm({ editId }) {
   const { user, ready } = useAuth();
+  const myPhone = usePhone(user && user.id);
   const [loading, setLoading] = useState(!!editId);
   const [notAllowed, setNotAllowed] = useState(false);
   const [existing, setExisting] = useState(null); // record when editing
@@ -41,7 +52,8 @@ export default function SellForm({ editId }) {
       if (r.seller !== user.id) { setNotAllowed(true); return; }
       setExisting(r);
       setKeep(r.photos || []);
-      setF({ title: r.title, category: r.category, condition: r.condition, price: r.is_free ? "" : String(r.price ?? ""), is_free: !!r.is_free, negotiable: !!r.negotiable, town: r.town, area: r.area || "", description: r.description || "", video_url: r.video_url || "" });
+      setF({ title: r.title, category: r.category, condition: r.condition, price: r.is_free ? "" : String(r.price ?? ""), is_free: !!r.is_free, negotiable: !!r.negotiable, town: r.town, area: r.area || "", description: "", video_url: r.video_url || "" });
+      getPB().collection("listing_details").getOne(r.id, { fields: "description" }).then((d) => setF((x) => ({ ...x, description: d.description || "" }))).catch(() => {});
       setAttrs(r.attrs && typeof r.attrs === "object" ? r.attrs : {});
       const tc = TOWN_COORDS[r.town];
       if ((r.lat || r.lng) && !(tc && tc[0] === r.lat && tc[1] === r.lng)) { setPin([r.lat, r.lng]); setShowMap(true); }
@@ -121,7 +133,6 @@ export default function SellForm({ editId }) {
     fd.append("negotiable", f.negotiable && !f.is_free ? "true" : "false");
     fd.append("town", f.town);
     fd.append("area", f.area.trim());
-    fd.append("description", f.description.trim());
     fd.append("attrs", JSON.stringify(cleanAttrs(f.category, attrs)));
     fd.append("video_url", f.video_url.trim() && youtubeId(f.video_url) ? "https://youtu.be/" + youtubeId(f.video_url) : "");
     const at = pin || TOWN_COORDS[f.town] || TOWN_COORDS.other;
@@ -143,6 +154,7 @@ export default function SellForm({ editId }) {
         pics.forEach((p) => fd.append("photos", p.file));
         rec = await pb.collection("listings").create(fd);
       }
+      await saveDetails(rec.id, f.description.trim());
       setDone(rec);
       window.scrollTo({ top: 0 });
     } catch (ex) {
@@ -307,7 +319,7 @@ export default function SellForm({ editId }) {
       </div>
       {needsApproval && !existing ? <p className="notice">New listings are checked by Msika before they go public.</p> : null}
       <div className="notice">
-        {user.phone && waLink(user.phone) ? <>Buyers will contact you on <strong className="phone">{prettyPhone(user.phone)}</strong>. <Link href="/account/profile">Change</Link></>
+        {myPhone && waLink(myPhone) ? <>Buyers will contact you on <strong className="phone">{prettyPhone(myPhone)}</strong>. <Link href="/account/profile">Change</Link></>
           : <>Add your WhatsApp number so buyers can reach you. <Link href="/account/profile">Add number</Link></>}
       </div>
 

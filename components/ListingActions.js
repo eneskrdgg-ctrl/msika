@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useAuth, toast, copyText, viewerId } from "@/lib/client";
+import { useAuth, toast, copyText, viewerId, usePhone } from "@/lib/client";
+import MemberGate from "./MemberGate";
 import { getPB, errorMessage } from "@/lib/pb";
 import { kwacha, waLink, telLink, prettyPhone, firstName, REPORT_REASONS, SITE_URL, pbDate, daysLeft, parseDate, RENEW_AFTER_HOURS } from "@/lib/labels";
 import { openConversation } from "@/lib/chat";
@@ -17,6 +18,7 @@ export default function ListingActions({ listing, seller }) {
   const numRef = useRef(null);
   const [confirmDel, setConfirmDel] = useState(false);
   const [opening, setOpening] = useState(false);
+  const sellerPhone = usePhone(ready && user && seller && user.id !== seller.id ? seller.id : null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -72,7 +74,7 @@ export default function ListingActions({ listing, seller }) {
     );
   }
 
-  const phone = seller && seller.phone;
+  const phone = sellerPhone;
   const expired = daysLeft(listing) <= 0;
   const msg = `Hi ${firstName(seller && seller.name) || "there"}, I saw your "${listing.title}" on Msika${listing.is_free ? "" : " for " + kwacha(listing.price)}. Is it still available? ${url}`;
   const wa = phone ? waLink(phone, msg) : null;
@@ -88,6 +90,10 @@ export default function ListingActions({ listing, seller }) {
 
   return (
     <div className="stack">
+      {!ready ? null : !user ? (
+        listing.status === "sold" || expired ? null : <MemberGate next={`/listing/${listing.id}`} what="the seller's phone number and chat with them" />
+      ) : (
+        <>
       {listing.status === "sold" || expired ? null : (
         <button type="button" className="btn btn-primary btn-block" disabled={opening} onClick={async () => {
           if (!user) { toast("Sign in to message the seller"); router.push("/signin?next=" + encodeURIComponent(`/listing/${listing.id}`)); return; }
@@ -96,7 +102,7 @@ export default function ListingActions({ listing, seller }) {
           catch (e) { toast(errorMessage(e, "Couldn't open the chat. Try again.")); setOpening(false); }
         }}>{opening ? "Opening chat…" : "Message seller"}</button>
       )}
-      {listing.status === "sold" || expired ? null : wa ? (
+      {listing.status === "sold" || expired ? null : phone === null ? <p className="small muted">Loading contact details…</p> : wa ? (
         <>
           <a className="btn btn-block" href={wa} target="_blank" rel="noopener"><WhatsAppIcon style={{ color: "#25D366" }} /> Chat on WhatsApp</a>
           <div className="row" style={{ justifyContent: "space-between" }}>
@@ -114,6 +120,8 @@ export default function ListingActions({ listing, seller }) {
         </>
       ) : (
         <p className="small muted">This seller hasn't added a phone number yet.</p>
+      )}
+        </>
       )}
       <div className="row">
         <FavButton listingId={listing.id} />

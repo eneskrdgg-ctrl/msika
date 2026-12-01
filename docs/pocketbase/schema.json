@@ -711,6 +711,55 @@
       "indexes": [
         "CREATE UNIQUE INDEX idx_posts_slug ON posts (slug)"
       ]
+    },
+    {
+      "name": "contacts",
+      "rules": {
+        "list": "id = @request.auth.id",
+        "view": "@request.auth.id != \"\"",
+        "create": "@request.auth.id != \"\" && @request.body.id = @request.auth.id && @request.body.user = @request.auth.id",
+        "update": "id = @request.auth.id && @request.body.user:changed = false",
+        "delete": "id = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "user",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "max": 20,
+          "pattern": "^[0-9+ ]*$"
+        }
+      ]
+    },
+    {
+      "name": "listing_details",
+      "rules": {
+        "list": "listing.seller = @request.auth.id",
+        "view": "@request.auth.id != \"\"",
+        "create": "@request.auth.id != \"\" && @request.body.listing.seller = @request.auth.id && @request.body.id = @request.body.listing",
+        "update": "listing.seller = @request.auth.id && @request.body.listing:changed = false",
+        "delete": "listing.seller = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "listing",
+          "type": "relation",
+          "collection": "listings",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "max": 3000
+        }
+      ]
     }
   ],
   "rateLimits": [
@@ -772,6 +821,18 @@
       "audience": "@auth",
       "maxRequests": 20,
       "duration": 3600
+    },
+    {
+      "label": "contacts:view",
+      "audience": "@auth",
+      "maxRequests": 120,
+      "duration": 600
+    },
+    {
+      "label": "listing_details:view",
+      "audience": "@auth",
+      "maxRequests": 300,
+      "duration": 600
     }
   ]
 }

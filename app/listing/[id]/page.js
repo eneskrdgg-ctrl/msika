@@ -7,6 +7,7 @@ import { Avatar } from "@/components/Chrome";
 import { fetchListing, fetchViews, fetchRating, getPB, photoURL, withRetry, publicBase, LIST_FIELDS } from "@/lib/pb";
 import { CATEGORY_LABEL, CONDITION_LABEL, TOWN_LABEL, priceText, ago, memberSince, SITE_URL, ATTRS, daysLeft, listingPoint, youtubeId } from "@/lib/labels";
 import ListingMap from "@/components/ListingMap";
+import MemberDescription from "@/components/MemberDescription";
 import { Stars, TrustedBadge } from "@/components/Badges";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }) {
   if (!l) return { title: "Listing not available", robots: { index: false } };
   const town = TOWN_LABEL[l.town] || "Zambia";
   const title = l.is_free ? `${l.title} — Free in ${town}` : `${l.title} — ${priceText(l)} in ${town}`;
-  const description = (l.description || "").trim().slice(0, 150) || `${CONDITION_LABEL[l.condition] || ""} ${CATEGORY_LABEL[l.category] || "item"} for sale in ${town}${l.area ? ", " + l.area : ""}. Contact the seller on WhatsApp.`;
+  const description = `${CONDITION_LABEL[l.condition] || ""} ${CATEGORY_LABEL[l.category] || "item"} for sale in ${town}${l.area ? ", " + l.area : ""}. Join Msika free to contact the seller.`;
   const img = l.photos && l.photos[0] ? photoURL(l, l.photos[0], "800x0") : null;
   return {
     title,
@@ -70,13 +71,12 @@ export default async function ListingPage({ params }) {
   const photos = (l.photos || []).map((f) => ({ full: photoURL(l, f, "800x0"), thumb: photoURL(l, f, "400x400") }));
   const sold = l.status === "sold";
   const town = TOWN_LABEL[l.town] || "Zambia";
-  const sellerPublic = seller ? { id: seller.id, name: seller.name || "", phone: seller.phone || "", town: seller.town || "" } : null;
+  const sellerPublic = seller ? { id: seller.id, name: seller.name || "", town: seller.town || "" } : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: l.title,
-    description: l.description || undefined,
     image: photos.map((p) => p.full),
     itemCondition: l.condition === "new" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
     offers: { "@type": "Offer", priceCurrency: "ZMW", price: l.is_free ? 0 : l.price, availability: sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock", url: `${SITE_URL}/listing/${l.id}` },
@@ -110,7 +110,7 @@ export default async function ListingPage({ params }) {
               ))}
             </dl>
           ) : null}
-          {l.description ? <p className="desc">{l.description}</p> : null}
+          <MemberDescription listingId={l.id} />
           {vid ? (
             <div className="video">
               <iframe src={`https://www.youtube-nocookie.com/embed/${vid}`} title={`Video of ${l.title}`} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />

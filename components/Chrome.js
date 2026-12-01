@@ -66,7 +66,10 @@ export function AccountNav() {
           </div>
         </details>
       ) : (
-        <Link className="navlink" href={"/signin" + (pathname && pathname !== "/signin" ? "?next=" + encodeURIComponent(pathname) : "")}>Sign in</Link>
+        <>
+          <Link className="navlink" href={"/signin?mode=signin" + (pathname && pathname !== "/signin" ? "&next=" + encodeURIComponent(pathname) : "")}>Sign in</Link>
+          <Link className="btn btn-primary btn-sm join" href={"/signin?mode=signup" + (pathname && pathname !== "/signin" ? "&next=" + encodeURIComponent(pathname) : "")}>Join free</Link>
+        </>
       )}
     </nav>
   );
@@ -83,7 +86,7 @@ export function TabBar() {
       <Link href={user ? "/messages" : "/signin?next=/messages"} aria-current={cur("/messages")}><span className="ico"><ChatIcon />{unread ? <span className="count">{unread}</span> : null}</span>Chats</Link>
       <Link href="/sell" className="sell" aria-current={cur("/sell")}><span className="plus"><PlusIcon /></span>Sell</Link>
       <Link href="/saved" aria-current={cur("/saved")}><HeartIcon />Saved</Link>
-      <Link href={user ? "/account" : "/signin"} aria-current={cur("/account") || cur("/signin")}><UserIcon />Me</Link>
+      <Link href={user ? "/account" : "/signin?mode=signup"} aria-current={cur("/account") || cur("/signin")}><UserIcon />{user ? "Me" : "Join"}</Link>
     </nav>
   );
 }
