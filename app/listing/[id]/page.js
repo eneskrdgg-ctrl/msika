@@ -8,6 +8,7 @@ import { fetchListing, fetchViews, fetchRating, getPB, photoURL, withRetry, publ
 import { CATEGORY_LABEL, CONDITION_LABEL, TOWN_LABEL, priceText, ago, memberSince, SITE_URL, ATTRS, daysLeft, listingPoint, youtubeId } from "@/lib/labels";
 import ListingMap from "@/components/ListingMap";
 import MemberDescription from "@/components/MemberDescription";
+import DetailTabs from "@/components/DetailTabs";
 import { Stars, TrustedBadge } from "@/components/Badges";
 
 export const dynamic = "force-dynamic";
@@ -88,35 +89,32 @@ export default async function ListingPage({ params }) {
       <nav className="small muted" aria-label="Breadcrumb" style={{ paddingTop: "var(--space-2)" }}>
         <Link href="/">Home</Link> · <Link href={`/?category=${l.category}`}>{CATEGORY_LABEL[l.category]}</Link> · <Link href={`/?category=${l.category}&town=${l.town}`}>{town}</Link>
       </nav>
-      <div className="detail">
+      <h1 className="d-title">{l.title}</h1>
+      <div className="detail-top">
         <Gallery photos={photos} title={l.title} />
+
         <div className="stack">
           {sold ? <div className="notice sold" role="status"><strong>This item has been sold.</strong> Have a look at similar items below.</div>
             : expired ? <div className="notice sold" role="status"><strong>This listing has expired.</strong> It may no longer be available.</div> : null}
           {l.pending ? <div className="notice" role="status">Waiting for approval. Only you can see this listing for now.</div> : null}
-          {l.featured ? <span className="badge-inline featured">Featured</span> : null}
-          <div className="d-price">{priceText(l)}{l.negotiable && !l.is_free ? <span className="tag">Negotiable</span> : null}</div>
-          <h1 style={{ fontSize: "var(--text-h2)" }}>{l.title}</h1>
-          <div className="facts">
-            <span className="fact">{CONDITION_LABEL[l.condition]}</span>
-            <span className="fact">{CATEGORY_LABEL[l.category]}</span>
-            <span className="fact">{town}{l.area ? " · " + l.area : ""}</span>
-          </div>
-          <p className="small muted">Posted {ago(l.refreshed_at || l.created)} · {views.toLocaleString("en-US")} {views === 1 ? "view" : "views"}</p>
-          {attrs.length ? (
-            <dl className="specs">
+          <div className="d-price">{priceText(l)}{l.negotiable && !l.is_free ? <span className="tag">Negotiable</span> : null}{l.featured ? <span className="badge-inline featured" style={{ marginLeft: "var(--space-1)", verticalAlign: "middle" }}>Featured</span> : null}</div>
+          <p className="small"><Link href={`/?category=${l.category}&town=${l.town}`}>{town}{l.area ? " / " + l.area : ""}</Link></p>
+          <table className="info-table">
+            <tbody>
+              <tr><th scope="row">Listing no.</th><td className="listing-no">{l.id.toUpperCase()}</td></tr>
+              <tr><th scope="row">Posted</th><td>{new Date(String(l.refreshed_at || l.created).replace(" ", "T")).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} <span className="muted">({ago(l.refreshed_at || l.created)})</span></td></tr>
+              <tr><th scope="row">Category</th><td><Link href={`/?category=${l.category}`}>{CATEGORY_LABEL[l.category]}</Link></td></tr>
+              <tr><th scope="row">Condition</th><td>{CONDITION_LABEL[l.condition]}</td></tr>
               {attrs.map((d) => (
-                <div key={d.key}><dt>{d.label}</dt><dd>{d.key === "mileage" ? Number(l.attrs[d.key]).toLocaleString("en-US") + " km" : String(l.attrs[d.key])}</dd></div>
+                <tr key={d.key}><th scope="row">{d.label}</th><td>{d.key === "mileage" ? Number(l.attrs[d.key]).toLocaleString("en-US") + " km" : String(l.attrs[d.key])}</td></tr>
               ))}
-            </dl>
-          ) : null}
-          <MemberDescription listingId={l.id} />
-          {vid ? (
-            <div className="video">
-              <iframe src={`https://www.youtube-nocookie.com/embed/${vid}`} title={`Video of ${l.title}`} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
-            </div>
-          ) : null}
+              <tr><th scope="row">Price</th><td>{priceText(l)}{l.negotiable && !l.is_free ? " (negotiable)" : ""}</td></tr>
+              <tr><th scope="row">Views</th><td>{views.toLocaleString("en-US")}</td></tr>
+            </tbody>
+          </table>
+        </div>
 
+        <div className="stack seller-col">
           <div className="card seller-card">
             <div className="seller-head">
               <Avatar user={seller} size="lg" />
@@ -130,18 +128,24 @@ export default async function ListingPage({ params }) {
             </div>
             <ListingActions listing={{ id: l.id, title: l.title, price: l.price, is_free: l.is_free, status: l.status, seller: l.seller, refreshed_at: l.refreshed_at, created: l.created, pending: !!l.pending }} seller={sellerPublic} />
           </div>
-
-          <section className="stack" style={{ gap: "var(--space-1)" }}>
-            <h2 style={{ fontSize: "var(--text-body)" }}>Where</h2>
-            <ListingMap center={point} label={`Approximate area: ${town}${l.area ? ", " + l.area : ""}`} />
-            <p className="small muted">{town}{l.area ? ", " + l.area : ""} — approximate area, not an exact address.</p>
-          </section>
-
           <div className="notice">
             Meet in a busy public place. Check the item before you pay. Never send money in advance. <Link href="/safety">More safety tips</Link>
           </div>
         </div>
       </div>
+
+      <DetailTabs tabs={["Description", "Location", ...(vid ? ["Video"] : [])]}>
+        <MemberDescription listingId={l.id} />
+        <>
+          <ListingMap center={point} label={`Approximate area: ${town}${l.area ? ", " + l.area : ""}`} />
+          <p className="small muted">{town}{l.area ? ", " + l.area : ""} — approximate area, not an exact address.</p>
+        </>
+        {vid ? (
+          <div className="video">
+            <iframe src={`https://www.youtube-nocookie.com/embed/${vid}`} title={`Video of ${l.title}`} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+          </div>
+        ) : null}
+      </DetailTabs>
 
       {more.length ? (
         <section className="section">

@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
 import ListingCard from "./ListingCard";
+import ListingRow from "./ListingRow";
 import { fetchListings, errorMessage } from "@/lib/pb";
 
-export default function LoadMore({ params, startPage, totalPages }) {
+export default function LoadMore({ params, startPage, totalPages, view = "grid" }) {
   const [items, setItems] = useState([]);
   const [page, setPage] = useState(startPage);
   const [busy, setBusy] = useState(false);
@@ -23,7 +24,9 @@ export default function LoadMore({ params, startPage, totalPages }) {
   }
   return (
     <>
-      {items.length ? <div className="grid" style={{ marginTop: "var(--space-2)" }}>{items.map((l) => <ListingCard key={l.id} l={l} />)}</div> : null}
+      {items.length ? (view === "list"
+        ? <ul className="lrows" style={{ marginTop: "var(--space-1)" }}>{items.map((l) => <ListingRow key={l.id} l={l} />)}</ul>
+        : <div className="grid" style={{ marginTop: "var(--space-2)" }}>{items.map((l) => <ListingCard key={l.id} l={l} />)}</div>) : null}
       {page < totalPages ? (
         <div className="load-more">
           <button type="button" className="btn" onClick={more} disabled={busy}>{busy ? "Loading…" : "Load more"}</button>

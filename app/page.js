@@ -1,11 +1,14 @@
 import Link from "next/link";
 import ListingCard from "@/components/ListingCard";
+import ListingRow from "@/components/ListingRow";
 import LoadMore from "@/components/LoadMore";
 import Filters from "@/components/Filters";
+import CategoryTree from "@/components/CategoryTree";
+import ResultsToolbar from "@/components/ResultsToolbar";
 import ResultsMap from "@/components/ResultsMap";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { MarketStall } from "@/components/Icons";
-import { fetchListings, fetchFeatured, fetchPopular, fetchSettings } from "@/lib/pb";
+import { fetchListings, fetchFeatured, fetchPopular, fetchSettings, fetchCategoryCounts } from "@/lib/pb";
 import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL, priceText, listingPoint } from "@/lib/labels";
 import { cleanParams, paramsToQuery } from "@/lib/params";
 
@@ -16,7 +19,7 @@ export async function generateMetadata({ searchParams }) {
   const bits = [p.q ? `“${p.q}”` : null, p.category ? CATEGORY_LABEL[p.category] : null].filter(Boolean).join(" · ");
   const where = p.town ? TOWN_LABEL[p.town] : "Zambia";
   if (!bits && !p.town) return {};
-  return { title: `${bits || "Second-hand"} for sale in ${where}`, description: `Browse ${bits || "second-hand items"} for sale in ${where} on Msika. Prices in Kwacha, chat to sellers on WhatsApp.` };
+  return { title: `${bits || "Second-hand"} for sale in ${where}`, description: `Browse ${bits || "second-hand items"} for sale in ${where} on Msika. Prices in Kwacha. Join free to contact sellers.` };
 }
 
 function chipHref(p, cat) {
@@ -24,128 +27,151 @@ function chipHref(p, cat) {
   return "/" + (q ? "?" + q : "");
 }
 
+function resultsTitle(p) {
+  const what = p.q ? `“${p.q}”` : p.category ? CATEGORY_LABEL[p.category] : "All listings";
+  const where = p.town ? ` in ${TOWN_LABEL[p.town]}` : p.near ? " near you" : "";
+  return what + where;
+}
+
 export default async function Home({ searchParams }) {
   const sp = await searchParams;
   const p = cleanParams(sp);
-  const view = sp.view === "map" ? "map" : "grid";
-  let res = null;
+  const views = ["list", "grid", "map"];
+  const browsing = Object.keys(p).some((k) => k !== "sort") || views.includes(sp.view) || !!p.sort;
+  const view = views.includes(sp.view) ? sp.view : "list";
   let failed = false;
-  const filtered = Object.keys(p).some((k) => k !== "sort");
-  const [r, featured, popular, settings] = await Promise.all([
+  const [res, featured, popular, settings, counts] = await Promise.all([
     fetchListings(p, 1).catch(() => { failed = true; return null; }),
-    filtered ? Promise.resolve([]) : fetchFeatured(8),
-    filtered ? Promise.resolve([]) : fetchPopular(8),
+    browsing ? Promise.resolve([]) : fetchFeatured(8),
+    browsing ? Promise.resolve([]) : fetchPopular(8),
     fetchSettings(),
+    fetchCategoryCounts(CATEGORIES.map(([v]) => v)).catch(() => ({})),
   ]);
-  res = r;
-  const where = p.town ? TOWN_LABEL[p.town] : p.near ? "near you" : null;
   const total = res ? res.totalItems : 0;
-  const qs = paramsToQuery(p);
   const pins = res ? res.items.map((l) => { const [lat, lng] = listingPoint(l); return { id: l.id, lat, lng, title: l.title, price: priceText(l) }; }) : [];
 
   return (
     <div className="wrap">
       {settings.announcement ? <p className="announce" role="status">{settings.announcement}</p> : null}
-      <section className="hero">
-        <div>
-          <div className="eyebrow">Mwaiseni · Welcome</div>
-          <h1>Buy and sell near you. <em>In Kwacha. On WhatsApp.</em></h1>
-        </div>
-        {!filtered && res ? <p className="muted" style={{ fontVariantNumeric: "tabular-nums" }}><strong style={{ color: "var(--color-text)" }}>{total.toLocaleString("en-US")}</strong> {total === 1 ? "item" : "items"} for sale across Zambia</p> : null}
-      </section>
 
-      <nav className="chips" aria-label="Categories">
+      <nav className="chips mobile-only" aria-label="Categories">
         <Link className="chip" href={chipHref(p, "")} aria-current={!p.category ? "true" : undefined}>All</Link>
         {CATEGORIES.map(([v, l]) => (
           <Link key={v} className="chip" href={chipHref(p, v)} aria-current={p.category === v ? "true" : undefined}>{l}</Link>
         ))}
       </nav>
 
-      <Filters key={qs} params={p} view={view} />
-
-      {!filtered && featured.length ? (
-        <section className="section" style={{ paddingTop: "var(--space-2)" }}>
-          <h2 style={{ fontSize: "var(--text-h3)" }}>Featured</h2>
-          <div className="grid">{featured.map((l) => <ListingCard key={l.id} l={l} />)}</div>
-        </section>
-      ) : null}
-
-      {!filtered ? <RecentlyViewed /> : null}
-
-      <div className="results-head">
-        <h2 style={{ fontSize: "var(--text-h3)" }}>
-          {p.q ? <>Results for “{p.q}”</> : p.category ? CATEGORY_LABEL[p.category] : "Latest in Zambia"}
-          {where ? <> {p.near ? "" : "in "}{where}</> : null}
-        </h2>
-        <div className="row">
-          {res && filtered ? <span className="muted small">{total.toLocaleString("en-US")} {total === 1 ? "item" : "items"}</span> : null}
-          <div className="seg" role="group" aria-label="View">
-            <Link href={"/" + (qs ? "?" + qs : "")} aria-current={view === "grid" ? "true" : undefined}>Grid</Link>
-            <Link href={"/?" + (qs ? qs + "&" : "") + "view=map"} aria-current={view === "map" ? "true" : undefined}>Map</Link>
+      <div className="browse">
+        <aside className="side" id="browse-side" aria-label="Categories and filters">
+          <div className="side-head">
+            <strong>Categories and filters</strong>
+            <button type="button" className="close side-close" aria-label="Close filters" data-close-side="1">×</button>
           </div>
-        </div>
-      </div>
-
-      {failed ? (
-        <div className="empty" role="alert">
-          <h2>The market is waking up</h2>
-          <p>We couldn't load listings just now. Refresh the page in a few seconds.</p>
-          <Link className="btn" href={"/" + (qs ? "?" + qs : "")}>Try again</Link>
-        </div>
-      ) : res.items.length === 0 ? (
-        filtered ? (
-          <div className="empty">
-            <h2>Nothing here yet.</h2>
-            <p>Try another town or category — or save this search and we'll show you when something new comes in.</p>
-            <Link className="btn btn-primary" href="/sell">Post a listing</Link>
-          </div>
-        ) : (
-          <div className="empty">
-            <MarketStall />
-            <h2>Msika is just opening its doors.</h2>
-            <p>Be one of the first sellers in your town. Posting is free and takes a minute.</p>
-            <Link className="btn btn-primary" href="/sell">Sell something</Link>
-          </div>
-        )
-      ) : view === "map" ? (
-        <>
-          <ResultsMap pins={pins} />
-          <p className="small muted" style={{ marginTop: "var(--space-1)" }}>Showing the {res.items.length} newest results. Pins show the seller's area, not an exact address.</p>
-        </>
-      ) : (
-        <>
-          <div className="grid">
-            {res.items.slice(0, 8).map((l) => <ListingCard key={l.id} l={l} />)}
-          </div>
-          {res.items.length > 8 ? (
+          {browsing ? (
             <>
-              <SellBanner />
-              <div className="grid">{res.items.slice(8).map((l) => <ListingCard key={l.id} l={l} />)}</div>
+              <h2 className="side-h">Filters</h2>
+              <Filters key={paramsToQuery(p)} params={p} view={view} />
             </>
           ) : null}
-          <LoadMore params={p} startPage={1} totalPages={res.totalPages} />
-          {res.items.length <= 8 ? <SellBanner /> : null}
-        </>
-      )}
+          <CategoryTree counts={counts} current={p} />
+        </aside>
 
-      {!filtered && popular.length >= 4 ? (
-        <section className="section">
-          <h2 style={{ fontSize: "var(--text-h3)" }}>Popular right now</h2>
-          <div className="grid">{popular.map((l) => <ListingCard key={l.id} l={l} />)}</div>
-        </section>
-      ) : null}
+        <div className="main-col">
+          {failed ? (
+            <div className="empty" role="alert">
+              <h2>The market is waking up</h2>
+              <p>We couldn't load listings just now. Refresh the page in a few seconds.</p>
+              <Link className="btn" href={"/" + (paramsToQuery(p) ? "?" + paramsToQuery(p) : "")}>Try again</Link>
+            </div>
+          ) : browsing ? (
+            <>
+              <ResultsToolbar params={p} view={view} total={total} title={resultsTitle(p)} />
+              {res.items.length === 0 ? (
+                <div className="empty">
+                  <h2>Nothing here yet.</h2>
+                  <p>Try another town or category — or save this search and we'll show you when something new comes in.</p>
+                  <Link className="btn btn-primary" href="/sell">Post a listing</Link>
+                </div>
+              ) : view === "map" ? (
+                <>
+                  <ResultsMap pins={pins} />
+                  <p className="small muted" style={{ marginTop: "var(--space-1)" }}>Showing the {res.items.length} newest results. Pins show the seller's area, not an exact address.</p>
+                </>
+              ) : view === "grid" ? (
+                <>
+                  <div className="grid">{res.items.map((l) => <ListingCard key={l.id} l={l} />)}</div>
+                  <LoadMore params={p} startPage={1} totalPages={res.totalPages} view="grid" />
+                </>
+              ) : (
+                <>
+                  <div className="lrow-head" aria-hidden="true"><span /><span>Listing</span><span>Price</span><span>Location</span><span>Date</span></div>
+                  <ul className="lrows">{res.items.map((l) => <ListingRow key={l.id} l={l} />)}</ul>
+                  <LoadMore params={p} startPage={1} totalPages={res.totalPages} view="list" />
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <section className="welcome">
+                <div>
+                  <div className="eyebrow">Mwaiseni · Welcome</div>
+                  <h1>Buy and sell near you. <em>In Kwacha.</em></h1>
+                  <p className="muted">{total.toLocaleString("en-US")} {total === 1 ? "listing" : "listings"} across Zambia. Posting is free.</p>
+                </div>
+                <Link className="btn btn-primary" href="/sell">Post a free listing</Link>
+              </section>
+
+              {featured.length ? (
+                <section className="showcase">
+                  <div className="section-head"><h2>Featured</h2></div>
+                  <div className="grid">{featured.map((l) => <ListingCard key={l.id} l={l} />)}</div>
+                </section>
+              ) : null}
+
+              <section className="showcase">
+                <div className="section-head">
+                  <h2>Showcase: latest listings</h2>
+                  {res.items.length ? <Link href="/?view=list" className="small">See all {total.toLocaleString("en-US")} →</Link> : null}
+                </div>
+                {res.items.length === 0 ? (
+                  <div className="empty">
+                    <MarketStall />
+                    <h2>Msika is just opening its doors.</h2>
+                    <p>Be one of the first sellers in your town. Posting is free and takes a minute.</p>
+                    <Link className="btn btn-primary" href="/sell">Sell something</Link>
+                  </div>
+                ) : (
+                  <div className="grid">{res.items.slice(0, 16).map((l) => <ListingCard key={l.id} l={l} />)}</div>
+                )}
+              </section>
+
+              <RecentlyViewed />
+
+              {popular.length >= 4 ? (
+                <section className="showcase">
+                  <div className="section-head"><h2>Popular right now</h2></div>
+                  <div className="grid">{popular.map((l) => <ListingCard key={l.id} l={l} />)}</div>
+                </section>
+              ) : null}
+
+              <aside className="sell-banner">
+                <div className="stack" style={{ gap: "var(--space-1)" }}>
+                  <h2>Got something you don't use? Sell it on Msika.</h2>
+                  <p>It's free. Post in under a minute.</p>
+                </div>
+                <Link className="btn" href="/sell">Start selling</Link>
+              </aside>
+            </>
+          )}
+        </div>
+      </div>
+      <div className="side-backdrop" data-close-side="1" aria-hidden="true" />
+      <SideCloser />
     </div>
   );
 }
 
-function SellBanner() {
-  return (
-    <aside className="sell-banner">
-      <div className="stack" style={{ gap: "var(--space-1)" }}>
-        <h2>Got something you don't use? Sell it on Msika.</h2>
-        <p>It's free. Post in under a minute.</p>
-      </div>
-      <Link className="btn" href="/sell">Start selling</Link>
-    </aside>
-  );
+function SideCloser() {
+  // Closes the mobile filter sheet when its × or the backdrop is tapped (no client bundle needed).
+  return <script dangerouslySetInnerHTML={{ __html: `document.addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest("[data-close-side]"))document.documentElement.classList.remove("side-open")});` }} />;
 }
