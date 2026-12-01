@@ -1,0 +1,129 @@
+{
+  "collections": [
+    {
+      "name": "users",
+      "type": "auth",
+      "rules": {
+        "list": "id = @request.auth.id",
+        "view": "",
+        "create": "@request.body.banned:isset = false && @request.body.website = \"\"",
+        "update": "id = @request.auth.id && @request.body.banned:isset = false",
+        "delete": "id = @request.auth.id",
+        "auth": "banned = false"
+      },
+      "fields": [
+        { "name": "phone", "type": "text", "max": 20, "pattern": "^[0-9+ ]*$" },
+        { "name": "town", "type": "select", "maxSelect": 1, "values": ["lusaka", "kitwe", "ndola", "livingstone", "kabwe", "chingola", "mufulira", "luanshya", "kalulushi", "chililabombwe", "kafue", "mazabuka", "choma", "chipata", "kasama", "mansa", "solwezi", "mongu", "kapiri_mposhi", "chinsali", "other"] },
+        { "name": "banned", "type": "bool" },
+        { "name": "website", "type": "text", "max": 200 }
+      ],
+      "authOptions": { "passwordAuth": { "enabled": true, "identityFields": ["email"] } }
+    },
+    {
+      "name": "listings",
+      "rules": {
+        "list": "(hidden = false && seller.banned = false) || seller = @request.auth.id",
+        "view": "(hidden = false && seller.banned = false) || seller = @request.auth.id",
+        "create": "@request.auth.id != \"\" && @request.auth.banned = false && @request.body.seller = @request.auth.id && @request.body.hidden:isset = false",
+        "update": "seller = @request.auth.id && @request.auth.banned = false && @request.body.seller:changed = false && @request.body.hidden:isset = false",
+        "delete": "seller = @request.auth.id"
+      },
+      "fields": [
+        { "name": "seller", "type": "relation", "collection": "users", "required": true, "cascadeDelete": true },
+        { "name": "title", "type": "text", "required": true, "min": 3, "max": 80 },
+        { "name": "description", "type": "text", "max": 3000 },
+        { "name": "category", "type": "select", "required": true, "maxSelect": 1, "values": ["phones", "electronics", "computers", "vehicles", "vehicle_parts", "bikes", "furniture", "appliances", "fashion", "kids", "sports", "building_tools", "farming", "books", "music_games", "other"] },
+        { "name": "condition", "type": "select", "required": true, "maxSelect": 1, "values": ["new", "like_new", "good", "fair", "for_parts"] },
+        { "name": "price", "type": "number", "min": 0, "max": 100000000, "onlyInt": true },
+        { "name": "is_free", "type": "bool" },
+        { "name": "negotiable", "type": "bool" },
+        { "name": "town", "type": "select", "required": true, "maxSelect": 1, "values": ["lusaka", "kitwe", "ndola", "livingstone", "kabwe", "chingola", "mufulira", "luanshya", "kalulushi", "chililabombwe", "kafue", "mazabuka", "choma", "chipata", "kasama", "mansa", "solwezi", "mongu", "kapiri_mposhi", "chinsali", "other"] },
+        { "name": "area", "type": "text", "max": 80 },
+        { "name": "photos", "type": "file", "required": true, "maxSelect": 3, "maxSize": 3145728, "mimeTypes": ["image/jpeg", "image/webp", "image/png"], "thumbs": ["400x400", "800x0"] },
+        { "name": "status", "type": "select", "required": true, "maxSelect": 1, "values": ["active", "sold"] },
+        { "name": "hidden", "type": "bool" }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_listings_seller ON listings (seller)",
+        "CREATE INDEX idx_listings_created ON listings (created)",
+        "CREATE INDEX idx_listings_town_category ON listings (town, category)",
+        "CREATE INDEX idx_listings_price ON listings (price)"
+      ]
+    },
+    {
+      "name": "favourites",
+      "rules": {
+        "list": "user = @request.auth.id",
+        "view": "user = @request.auth.id",
+        "create": "@request.auth.id != \"\" && @request.body.user = @request.auth.id",
+        "update": null,
+        "delete": "user = @request.auth.id"
+      },
+      "fields": [
+        { "name": "user", "type": "relation", "collection": "users", "required": true, "cascadeDelete": true },
+        { "name": "listing", "type": "relation", "collection": "listings", "required": true, "cascadeDelete": true }
+      ],
+      "indexes": ["CREATE UNIQUE INDEX idx_favourites_user_listing ON favourites (user, listing)"]
+    },
+    {
+      "name": "reports",
+      "rules": {
+        "list": null,
+        "view": null,
+        "create": "@request.body.website = \"\" && @request.body.status:isset = false && (@request.body.reporter:isset = false || @request.body.reporter = @request.auth.id)",
+        "update": null,
+        "delete": null
+      },
+      "fields": [
+        { "name": "listing", "type": "relation", "collection": "listings", "required": true, "cascadeDelete": true },
+        { "name": "reporter", "type": "relation", "collection": "users", "cascadeDelete": false },
+        { "name": "reason", "type": "select", "required": true, "maxSelect": 1, "values": ["scam", "prohibited", "wrong_category", "already_sold", "offensive", "other"] },
+        { "name": "details", "type": "text", "max": 1000 },
+        { "name": "status", "type": "select", "maxSelect": 1, "values": ["new", "reviewed", "actioned", "dismissed"] },
+        { "name": "website", "type": "text", "max": 200 }
+      ],
+      "indexes": ["CREATE INDEX idx_reports_listing ON reports (listing)"]
+    },
+    {
+      "name": "listing_views",
+      "rules": {
+        "list": null,
+        "view": null,
+        "create": "@request.body.listing.hidden = false",
+        "update": null,
+        "delete": null
+      },
+      "fields": [
+        { "name": "listing", "type": "relation", "collection": "listings", "required": true, "cascadeDelete": true },
+        { "name": "viewer", "type": "text", "required": true, "min": 8, "max": 64 }
+      ],
+      "indexes": ["CREATE UNIQUE INDEX idx_listing_views_listing_viewer ON listing_views (listing, viewer)"]
+    },
+    {
+      "name": "listing_view_counts",
+      "type": "view",
+      "rules": { "list": "", "view": "" },
+      "viewQuery": "SELECT listing AS id, COUNT(*) AS views FROM listing_views GROUP BY listing"
+    },
+    {
+      "name": "messages",
+      "rules": { "list": null, "view": null, "create": "@request.body.website = \"\"", "update": null, "delete": null },
+      "fields": [
+        { "name": "name", "type": "text", "required": true, "max": 100 },
+        { "name": "email", "type": "email", "required": true },
+        { "name": "phone", "type": "text", "max": 20 },
+        { "name": "topic", "type": "select", "maxSelect": 1, "values": ["general", "account", "listing", "safety", "partnership"] },
+        { "name": "message", "type": "text", "required": true, "max": 3000 },
+        { "name": "website", "type": "text", "max": 200 }
+      ]
+    }
+  ],
+  "rateLimits": [
+    { "label": "/api", "maxRequests": 3000, "duration": 300 },
+    { "label": "messages:create", "audience": "@guest", "maxRequests": 5, "duration": 600 },
+    { "label": "reports:create", "audience": "", "maxRequests": 10, "duration": 600 },
+    { "label": "listings:create", "audience": "@auth", "maxRequests": 20, "duration": 3600 },
+    { "label": "users:create", "audience": "@guest", "maxRequests": 30, "duration": 3600 },
+    { "label": "listing_views:create", "audience": "", "maxRequests": 300, "duration": 300 }
+  ]
+}

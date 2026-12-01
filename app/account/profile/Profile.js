@@ -1,0 +1,119 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useAuth, toast, signOut, compressPhoto } from "@/lib/client";
+import { getPB, errorMessage } from "@/lib/pb";
+import { TOWNS, normalisePhone, prettyPhone } from "@/lib/labels";
+import { Avatar } from "@/components/Chrome";
+
+export default function Profile() {
+  const { user, ready } = useAuth();
+  const router = useRouter();
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [town, setTown] = useState("");
+  const [avatar, setAvatar] = useState(null);
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [delStep, setDelStep] = useState(0);
+
+  useEffect(() => {
+    if (user) { setName(user.name || ""); setPhone(user.phone ? prettyPhone(user.phone) : ""); setTown(user.town || ""); }
+  }, [user && user.id]); // eslint-disable-line
+
+  if (!ready) return null;
+  if (!user) {
+    return (
+      <div className="narrow card stack" style={{ textAlign: "center", alignItems: "center" }}>
+        <h1 style={{ fontSize: "var(--text-h2)" }}>Sign in to edit your profile.</h1>
+        <Link className="btn btn-primary" href="/signin?next=/account/profile">Sign in or join</Link>
+      </div>
+    );
+  }
+
+  async function save(e) {
+    e.preventDefault();
+    setErr("");
+    if (name.trim().length < 2) { setErr("Add your name."); return; }
+    if (phone && !normalisePhone(phone)) { setErr("Check your phone number, e.g. 097 123 4567."); return; }
+    setBusy(true);
+    try {
+      const fd = new FormData();
+      fd.append("name", name.trim());
+      fd.append("phone", phone ? "+" + normalisePhone(phone) : "");
+      fd.append("town", town);
+      if (avatar) fd.append("avatar", avatar);
+      const pb = getPB();
+      const rec = await pb.collection("users").update(user.id, fd);
+      pb.authStore.save(pb.authStore.token, rec);
+      setAvatar(null);
+      toast("Profile saved.");
+    } catch (ex) {
+      setErr(errorMessage(ex, "Couldn't save your profile. Try again."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function deleteAccount() {
+    setBusy(true);
+    try {
+      await getPB().collection("users").delete(user.id);
+      signOut();
+      toast("Your account has been deleted.");
+      router.push("/");
+    } catch (ex) {
+      setErr(errorMessage(ex, "Couldn't delete your account. Contact us and we'll help."));
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="narrow card stack" onSubmit={save} noValidate>
+      <h1 style={{ fontSize: "var(--text-h2)" }}>Edit profile</h1>
+      <div className="row" style={{ gap: "var(--space-2)" }}>
+        {avatar ? <img className="avatar lg" src={URL.createObjectURL(avatar)} alt="" /> : <Avatar user={user} size="lg" />}
+        <label className="btn btn-sm" style={{ position: "relative", overflow: "hidden" }}>
+          Change photo
+          <input type="file" accept="image/*" style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer" }} onChange={async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try { setAvatar(await compressPhoto(file)); } catch { setErr("That photo couldn't be read. Try another one."); }
+          }} />
+        </label>
+      </div>
+      <div className="field">
+        <label htmlFor="p-name">Name</label>
+        <input id="p-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
+      </div>
+      <div className="field">
+        <label htmlFor="p-phone">Phone / WhatsApp</label>
+        <input id="p-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 097 123 4567" maxLength={20} />
+        <span className="help">Shown on your listings so buyers can reach you.</span>
+      </div>
+      <div className="field">
+        <label htmlFor="p-town">Town</label>
+        <select id="p-town" value={town} onChange={(e) => setTown(e.target.value)}>
+          <option value="">Choose…</option>
+          {TOWNS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </select>
+      </div>
+      <p className="small muted">Email: {user.email}</p>
+      {err ? <p className="form-error" role="alert">{err}</p> : null}
+      <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? "Saving…" : "Save"}</button>
+      <div className="row" style={{ justifyContent: "space-between" }}>
+        <button type="button" className="btn btn-ghost" onClick={() => { signOut(); toast("Signed out"); router.push("/"); }}>Sign out</button>
+        {delStep === 0 ? (
+          <button type="button" className="btn btn-ghost small" style={{ color: "var(--color-error)" }} onClick={() => setDelStep(1)}>Delete my account</button>
+        ) : (
+          <span className="row">
+            <span className="small">This removes your account and all your listings.</span>
+            <button type="button" className="btn btn-sm btn-danger" disabled={busy} onClick={deleteAccount}>Delete for good</button>
+            <button type="button" className="btn btn-sm btn-ghost" onClick={() => setDelStep(0)}>Cancel</button>
+          </span>
+        )}
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,161 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useAuth, toast, copyText, viewerId } from "@/lib/client";
+import { getPB, errorMessage } from "@/lib/pb";
+import { kwacha, waLink, telLink, prettyPhone, firstName, REPORT_REASONS, SITE_URL } from "@/lib/labels";
+import FavButton from "./FavButton";
+import { WhatsAppIcon, PhoneIcon, ShareIcon, FlagIcon } from "./Icons";
+
+export default function ListingActions({ listing, seller }) {
+  const { user, ready } = useAuth();
+  const router = useRouter();
+  const isMine = ready && user && user.id === listing.seller;
+  const url = `${SITE_URL}/listing/${listing.id}`;
+  const numRef = useRef(null);
+  const [confirmDel, setConfirmDel] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const v = viewerId();
+    if (!v) return;
+    try {
+      const key = "msika:viewed:" + listing.id;
+      if (localStorage.getItem(key)) return;
+      getPB().collection("listing_views").create({ listing: listing.id, viewer: v }).then(() => localStorage.setItem(key, "1")).catch((e) => {
+        if (e && e.status === 400) localStorage.setItem(key, "1");
+      });
+    } catch {}
+  }, [listing.id]);
+
+  if (isMine) {
+    const sold = listing.status === "sold";
+    return (
+      <div className="stack">
+        <p className="small muted">This is your listing.</p>
+        <div className="row">
+          <Link className="btn" href={`/sell/${listing.id}/edit`}>Edit</Link>
+          <button type="button" className="btn" disabled={busy} onClick={async () => {
+            setBusy(true);
+            try {
+              await getPB().collection("listings").update(listing.id, { status: sold ? "active" : "sold" });
+              toast(sold ? "Marked as available" : "Marked as sold");
+              router.refresh();
+            } catch (e) { toast(errorMessage(e)); } finally { setBusy(false); }
+          }}>{sold ? "Mark as available" : "Mark as sold"}</button>
+          {confirmDel ? (
+            <>
+              <button type="button" className="btn btn-danger" disabled={busy} onClick={async () => {
+                setBusy(true);
+                try { await getPB().collection("listings").delete(listing.id); toast("Listing deleted"); router.push("/account"); }
+                catch (e) { toast(errorMessage(e)); setBusy(false); }
+              }}>Yes, delete it</button>
+              <button type="button" className="btn btn-ghost" onClick={() => setConfirmDel(false)}>Keep it</button>
+            </>
+          ) : (
+            <button type="button" className="btn btn-danger" onClick={() => setConfirmDel(true)}>Delete</button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const phone = seller && seller.phone;
+  const msg = `Hi ${firstName(seller && seller.name) || "there"}, I saw your "${listing.title}" on Msika${listing.is_free ? "" : " for " + kwacha(listing.price)}. Is it still available? ${url}`;
+  const wa = phone ? waLink(phone, msg) : null;
+  const tel = phone ? telLink(phone) : null;
+
+  async function share() {
+    if (navigator.share) {
+      try { await navigator.share({ title: listing.title, text: listing.title + " on Msika", url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    const ok = await copyText(url);
+    toast(ok ? "Link copied" : url);
+  }
+
+  return (
+    <div className="stack">
+      {listing.status === "sold" ? null : wa ? (
+        <>
+          <a className="btn btn-primary btn-block" href={wa} target="_blank" rel="noopener"><WhatsAppIcon /> Chat on WhatsApp</a>
+          <div className="row" style={{ justifyContent: "space-between" }}>
+            <span className="phone" ref={numRef}>{prettyPhone(phone)}</span>
+            <div className="row">
+              {tel ? <a className="btn btn-sm" href={tel}><PhoneIcon /> Call</a> : null}
+              <button type="button" className="btn btn-sm" onClick={async () => {
+                const ok = await copyText(prettyPhone(phone), () => {
+                  const r = document.createRange(); r.selectNodeContents(numRef.current); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+                });
+                toast(ok ? "Number copied" : "Number selected — copy it from here");
+              }}>Copy number</button>
+            </div>
+          </div>
+        </>
+      ) : (
+        <p className="small muted">This seller hasn't added a phone number yet.</p>
+      )}
+      <div className="row">
+        <FavButton listingId={listing.id} />
+        <button type="button" className="btn" onClick={share}><ShareIcon /> Share</button>
+        <ReportButton listingId={listing.id} userId={user && user.id} />
+      </div>
+    </div>
+  );
+}
+
+function ReportButton({ listingId, userId }) {
+  const ref = useRef(null);
+  const [reason, setReason] = useState("");
+  const [details, setDetails] = useState("");
+  const [hp, setHp] = useState("");
+  const [state, setState] = useState("idle");
+  const [err, setErr] = useState("");
+  async function send(e) {
+    e.preventDefault();
+    if (!reason) { setErr("Choose a reason."); return; }
+    setState("busy"); setErr("");
+    try {
+      const body = { listing: listingId, reason, details: details.trim(), website: hp };
+      if (userId) body.reporter = userId;
+      await getPB().collection("reports").create(body);
+      setState("done");
+    } catch (ex) {
+      setErr(errorMessage(ex, "Could not send. Try again in a moment."));
+      setState("idle");
+    }
+  }
+  return (
+    <>
+      <button type="button" className="btn btn-ghost" onClick={() => { setState("idle"); ref.current.showModal(); }}><FlagIcon /> Report</button>
+      <dialog className="sheet" ref={ref} aria-labelledby="rep-h">
+        <div className="sheet-head"><h2 id="rep-h" style={{ fontSize: "var(--text-h3)" }}>Report this listing</h2><button type="button" className="close" aria-label="Close" onClick={() => ref.current.close()}>×</button></div>
+        <div className="sheet-body">
+          {state === "done" ? (
+            <>
+              <p className="form-ok">Thanks. We'll take a look.</p>
+              <button type="button" className="btn" onClick={() => ref.current.close()}>Close</button>
+            </>
+          ) : (
+            <form className="stack" onSubmit={send}>
+              <p className="muted">Tell us what's wrong. We check every report.</p>
+              <fieldset className="stack" style={{ border: 0, padding: 0, margin: 0, gap: 0 }}>
+                <legend className="sr-only">Reason</legend>
+                {REPORT_REASONS.map(([v, l]) => (
+                  <label key={v} className="check"><input type="radio" name="reason" value={v} checked={reason === v} onChange={() => setReason(v)} /> {l}</label>
+                ))}
+              </fieldset>
+              <div className="field">
+                <label htmlFor="rep-d">Details (optional)</label>
+                <textarea id="rep-d" maxLength={1000} value={details} onChange={(e) => setDetails(e.target.value)} />
+              </div>
+              <div className="hp" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} /></label></div>
+              {err ? <p className="form-error" role="alert">{err}</p> : null}
+              <button type="submit" className="btn btn-primary" disabled={state === "busy"}>{state === "busy" ? "Sending…" : "Send report"}</button>
+            </form>
+          )}
+        </div>
+      </dialog>
+    </>
+  );
+}

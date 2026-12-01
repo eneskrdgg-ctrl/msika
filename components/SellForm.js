@@ -1,0 +1,251 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useAuth, compressPhoto, toast } from "@/lib/client";
+import { getPB, photoURL, errorMessage } from "@/lib/pb";
+import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL } from "@/lib/labels";
+
+const MAX = 3;
+
+export default function SellForm({ editId }) {
+  const { user, ready } = useAuth();
+  const [loading, setLoading] = useState(!!editId);
+  const [notAllowed, setNotAllowed] = useState(false);
+  const [existing, setExisting] = useState(null); // record when editing
+  const [keep, setKeep] = useState([]); // existing file names kept
+  const [pics, setPics] = useState([]); // { file, url }
+  const [picNote, setPicNote] = useState("");
+  const [busyPic, setBusyPic] = useState(false);
+  const [f, setF] = useState({ title: "", category: "", condition: "good", price: "", is_free: false, negotiable: false, town: "", area: "", description: "" });
+  const [errors, setErrors] = useState({});
+  const [formErr, setFormErr] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [done, setDone] = useState(null);
+
+  useEffect(() => {
+    if (user && !editId) setF((x) => ({ ...x, town: x.town || user.town || "" }));
+  }, [user, editId]);
+
+  useEffect(() => {
+    if (!editId || !ready) return;
+    if (!user) { setLoading(false); return; }
+    getPB().collection("listings").getOne(editId).then((r) => {
+      if (r.seller !== user.id) { setNotAllowed(true); return; }
+      setExisting(r);
+      setKeep(r.photos || []);
+      setF({ title: r.title, category: r.category, condition: r.condition, price: r.is_free ? "" : String(r.price ?? ""), is_free: !!r.is_free, negotiable: !!r.negotiable, town: r.town, area: r.area || "", description: r.description || "" });
+    }).catch(() => setNotAllowed(true)).finally(() => setLoading(false));
+  }, [editId, ready, user]);
+
+  useEffect(() => () => pics.forEach((p) => URL.revokeObjectURL(p.url)), []); // eslint-disable-line
+
+  if (!ready || loading) return <div className="narrow"><div className="skel" style={{ aspectRatio: "4 / 3" }} /></div>;
+  if (!user) {
+    return (
+      <div className="narrow card stack" style={{ textAlign: "center", alignItems: "center" }}>
+        <h1 style={{ fontSize: "var(--text-h2)" }}>Sign in to start selling.</h1>
+        <p className="muted">It takes one minute and it's free.</p>
+        <Link className="btn btn-primary" href={"/signin?next=" + encodeURIComponent(editId ? `/sell/${editId}/edit` : "/sell")}>Sign in or join</Link>
+      </div>
+    );
+  }
+  if (notAllowed) {
+    return (
+      <div className="narrow empty">
+        <h1 style={{ fontSize: "var(--text-h2)" }}>You can't edit this listing.</h1>
+        <p>Only the person who posted it can change it.</p>
+        <Link className="btn" href="/account">My listings</Link>
+      </div>
+    );
+  }
+
+  const total = keep.length + pics.length;
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
+
+  async function onFiles(e) {
+    const input = e.target;
+    const files = [...(input.files || [])];
+    try { input.value = ""; } catch {}
+    if (!files.length) { setPicNote("No photo came back from the gallery. If this keeps happening, open Msika in Chrome."); return; }
+    setBusyPic(true); setPicNote("Adding photo…");
+    let failed = 0;
+    const added = [];
+    for (const file of files) {
+      if (total + added.length >= MAX) break;
+      try { const c = await compressPhoto(file); added.push({ file: c, url: URL.createObjectURL(c) }); }
+      catch { failed++; }
+    }
+    setPics((x) => [...x, ...added]);
+    setBusyPic(false);
+    setPicNote(failed ? "One photo couldn't be read. Try a JPG or PNG, or take a new photo." : "");
+    if (errors.photos) setErrors({ ...errors, photos: "" });
+  }
+
+  function validate() {
+    const e = {};
+    if (total < 1) e.photos = "Add at least one photo.";
+    if (f.title.trim().length < 3) e.title = "Add a title of at least 3 letters.";
+    if (!f.category) e.category = "Choose a category.";
+    if (!f.town) e.town = "Choose your town.";
+    if (!f.is_free && !(/^\d{1,9}$/.test(String(f.price).replace(/[,\s]/g, "")))) e.price = "Add a price, or choose Free.";
+    return e;
+  }
+
+  async function submit(ev) {
+    ev.preventDefault();
+    setFormErr("");
+    if (busyPic) { setFormErr("Wait for the photo to finish adding."); return; }
+    const e = validate();
+    setErrors(e);
+    if (Object.keys(e).length) { setFormErr("Check the highlighted fields."); return; }
+    setSaving(true);
+    const pb = getPB();
+    const fd = new FormData();
+    fd.append("title", f.title.trim());
+    fd.append("category", f.category);
+    fd.append("condition", f.condition);
+    fd.append("price", f.is_free ? "0" : String(parseInt(String(f.price).replace(/[,\s]/g, ""), 10)));
+    fd.append("is_free", f.is_free ? "true" : "false");
+    fd.append("negotiable", f.negotiable && !f.is_free ? "true" : "false");
+    fd.append("town", f.town);
+    fd.append("area", f.area.trim());
+    fd.append("description", f.description.trim());
+    try {
+      let rec;
+      if (existing) {
+        const removed = (existing.photos || []).filter((n) => !keep.includes(n));
+        removed.forEach((n) => fd.append("photos-", n));
+        pics.forEach((p) => fd.append("photos+", p.file));
+        rec = await pb.collection("listings").update(existing.id, fd);
+        toast("Changes saved");
+      } else {
+        fd.append("seller", user.id);
+        fd.append("status", "active");
+        pics.forEach((p) => fd.append("photos", p.file));
+        rec = await pb.collection("listings").create(fd);
+      }
+      setDone(rec);
+      window.scrollTo({ top: 0 });
+    } catch (ex) {
+      const data = ex && ex.response && ex.response.data;
+      const fe = {};
+      if (data) for (const k of ["title", "category", "condition", "price", "town", "area", "description", "photos"]) if (data[k] && data[k].message) fe[k] = k === "photos" ? "That photo is too big or not a picture. Try another one." : data[k].message;
+      setErrors(fe);
+      setFormErr(ex && ex.status === 429 ? "You're posting a lot. Please wait a bit and try again." : Object.keys(fe).length ? "Check the highlighted fields." : errorMessage(ex, "Couldn't save your listing. Check your connection and try again."));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (done) {
+    const url = `${SITE_URL}/listing/${done.id}`;
+    const share = "https://wa.me/?text=" + encodeURIComponent(`${done.title} for sale on Msika: ${url}`);
+    return (
+      <div className="narrow card stack" style={{ textAlign: "center", alignItems: "center" }}>
+        <h1 style={{ fontSize: "var(--text-h2)" }}>{existing ? "Your changes are saved." : "Your item is live."}</h1>
+        <p className="muted">Share it on WhatsApp to sell faster.</p>
+        <div className="row" style={{ justifyContent: "center" }}>
+          <a className="btn btn-primary" href={share} target="_blank" rel="noopener">Share on WhatsApp</a>
+          <Link className="btn" href={`/listing/${done.id}`}>View listing</Link>
+          {!existing ? <button type="button" className="btn btn-ghost" onClick={() => { setDone(null); setPics([]); setKeep([]); setF({ title: "", category: "", condition: "good", price: "", is_free: false, negotiable: false, town: f.town, area: f.area, description: "" }); }}>Post another</button> : null}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form className="narrow stack" onSubmit={submit} noValidate>
+      <h1 style={{ fontSize: "var(--text-h2)" }}>{existing ? "Edit your listing" : "What are you selling?"}</h1>
+
+      <div className="field">
+        <span className="label" id="ph-l">Photos (up to {MAX})</span>
+        <span className="help">Add up to 3 clear photos. The first one is the cover.</span>
+        <div className="pics" role="group" aria-labelledby="ph-l">
+          {keep.map((n, i) => (
+            <div className="pic" key={"k" + n}>
+              <img src={photoURL(existing, n, "400x400")} alt={`Photo ${i + 1}`} />
+              {i === 0 ? <span className="cover">Cover</span> : null}
+              <button type="button" className="rm" aria-label="Remove photo" onClick={() => setKeep(keep.filter((x) => x !== n))}>×</button>
+            </div>
+          ))}
+          {pics.map((p, i) => (
+            <div className="pic" key={p.url}>
+              <img src={p.url} alt={`Photo ${keep.length + i + 1}`} />
+              {keep.length + i === 0 ? <span className="cover">Cover</span> : null}
+              <button type="button" className="rm" aria-label="Remove photo" onClick={() => { URL.revokeObjectURL(p.url); setPics(pics.filter((x) => x !== p)); }}>×</button>
+            </div>
+          ))}
+          {total < MAX ? (
+            <div className="addpic"><span aria-hidden="true">+</span><input type="file" accept="image/jpeg,image/png,image/webp,image/*" aria-label="Add photo" onChange={onFiles} /></div>
+          ) : null}
+        </div>
+        {picNote ? <span className={busyPic ? "help" : "err"} role="status">{picNote}</span> : <span className="help">We shrink photos on your phone so they upload fast.</span>}
+        {errors.photos ? <span className="err">{errors.photos}</span> : null}
+      </div>
+
+      <div className="field">
+        <label htmlFor="s-title">Title</label>
+        <input id="s-title" maxLength={80} value={f.title} onChange={set("title")} placeholder="e.g. Samsung Galaxy A14, 64GB, black" aria-invalid={!!errors.title} aria-describedby="s-title-h" />
+        <span className="help" id="s-title-h">Say what it is, the brand and the size.</span>
+        {errors.title ? <span className="err">{errors.title}</span> : null}
+      </div>
+
+      <div className="two">
+        <div className="field">
+          <label htmlFor="s-cat">Category</label>
+          <select id="s-cat" value={f.category} onChange={set("category")} aria-invalid={!!errors.category}>
+            <option value="">Choose…</option>
+            {CATEGORIES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+          {errors.category ? <span className="err">{errors.category}</span> : null}
+        </div>
+        <div className="field">
+          <label htmlFor="s-cond">Condition</label>
+          <select id="s-cond" value={f.condition} onChange={set("condition")}>
+            {CONDITIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div className="two">
+        <div className="field">
+          <label htmlFor="s-price">Price (K)</label>
+          <input id="s-price" inputMode="numeric" value={f.is_free ? "" : f.price} disabled={f.is_free} onChange={set("price")} placeholder="e.g. 1500" aria-invalid={!!errors.price} />
+          {errors.price ? <span className="err">{errors.price}</span> : null}
+        </div>
+        <div className="field" style={{ justifyContent: "flex-end" }}>
+          <label className="check"><input type="checkbox" checked={f.is_free} onChange={set("is_free")} /> Give it away for free</label>
+          <label className="check"><input type="checkbox" checked={f.negotiable} disabled={f.is_free} onChange={set("negotiable")} /> Price is negotiable</label>
+        </div>
+      </div>
+
+      <div className="two">
+        <div className="field">
+          <label htmlFor="s-town">Town</label>
+          <select id="s-town" value={f.town} onChange={set("town")} aria-invalid={!!errors.town}>
+            <option value="">Choose…</option>
+            {TOWNS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+          {errors.town ? <span className="err">{errors.town}</span> : null}
+        </div>
+        <div className="field">
+          <label htmlFor="s-area">Area / neighbourhood</label>
+          <input id="s-area" maxLength={80} value={f.area} onChange={set("area")} placeholder="e.g. Kabulonga, Chelstone, Parklands" />
+        </div>
+      </div>
+
+      <div className="field">
+        <label htmlFor="s-desc">Description</label>
+        <textarea id="s-desc" maxLength={3000} value={f.description} onChange={set("description")} placeholder="Tell buyers about it: how old it is, any faults, what comes with it." />
+      </div>
+
+      <div className="notice">
+        {user.phone && waLink(user.phone) ? <>Buyers will contact you on <strong className="phone">{prettyPhone(user.phone)}</strong>. <Link href="/account/profile">Change</Link></>
+          : <>Add your WhatsApp number so buyers can reach you. <Link href="/account/profile">Add number</Link></>}
+      </div>
+
+      {formErr ? <p className="form-error" role="alert">{formErr}</p> : null}
+      <button type="submit" className="btn btn-primary btn-block" disabled={saving}>{saving ? (pics.length ? "Uploading photos…" : "Saving…") : existing ? "Save changes" : "Post listing"}</button>
+    </form>
+  );
+}

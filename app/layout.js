@@ -1,0 +1,89 @@
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/dm-sans";
+import "./globals.css";
+import Link from "next/link";
+import { Suspense } from "react";
+import { AccountNav, SearchBox, TabBar, Toaster, FocusSearch } from "@/components/Chrome";
+import { SITE_URL, CATEGORIES, TOWNS } from "@/lib/labels";
+
+export const metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Msika — Buy & sell second-hand in Zambia", template: "%s | Msika" },
+  description: "Free classifieds for Zambia. Find phones, furniture, cars, clothes and more in your town, priced in Kwacha. Contact sellers directly on WhatsApp.",
+  icons: { icon: [{ url: "/logo-mark.svg", type: "image/svg+xml" }] },
+  openGraph: { siteName: "Msika", type: "website", locale: "en_ZM" },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#161E1A" },
+  ],
+};
+
+const footCats = ["phones", "vehicles", "furniture", "electronics"];
+const footTowns = ["lusaka", "kitwe", "ndola", "livingstone"];
+const catLabel = Object.fromEntries(CATEGORIES);
+const townLabel = Object.fromEntries(TOWNS);
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <a href="#main" className="sr-only">Skip to content</a>
+        <header className="site-header">
+          <div className="wrap bar">
+            <Link className="logo" href="/" aria-label="Msika home">
+              <img src="/logo-mark.svg" alt="" width="32" height="32" />
+              Msika
+            </Link>
+            <SearchBox />
+            <AccountNav />
+          </div>
+          <div className="flag-band" aria-hidden="true"><span /><span /><span /><span /></div>
+        </header>
+        <main id="main">{children}</main>
+        <footer className="site-footer">
+          <div className="wrap cols">
+            <div>
+              <h3>Msika</h3>
+              <ul>
+                <li><Link href="/about">About</Link></li>
+                <li><Link href="/safety">Safety tips</Link></li>
+                <li><Link href="/contact">Contact</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Popular</h3>
+              <ul>{footCats.map((c) => <li key={c}><Link href={`/?category=${c}`}>{catLabel[c]}</Link></li>)}</ul>
+            </div>
+            <div>
+              <h3>Towns</h3>
+              <ul>{footTowns.map((t) => <li key={t}><Link href={`/?town=${t}`}>{townLabel[t]}</Link></li>)}</ul>
+            </div>
+            <div>
+              <h3>Legal</h3>
+              <ul>
+                <li><Link href="/terms">Terms</Link></li>
+                <li><Link href="/privacy">Privacy</Link></li>
+              </ul>
+            </div>
+          </div>
+          <div className="wrap">
+            <div className="bottom">
+              <span>© 2026 Msika · Made in Zambia</span>
+              <span>Prices in Zambian Kwacha. Meet in public and check before you pay.</span>
+            </div>
+          </div>
+        </footer>
+        <TabBar />
+        <Toaster />
+        <Suspense fallback={null}><FocusSearch /></Suspense>
+      </body>
+    </html>
+  );
+}
