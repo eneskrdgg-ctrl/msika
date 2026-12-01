@@ -25,6 +25,13 @@ Buy and sell near you, in Kwacha, and contact sellers on WhatsApp.
 Hostinger's firewall rejects filters where a quoted value is followed by an OR group (`"x" && (a || b)`) or by `|| id = "y"`.
 Keep any OR group at the start of a filter, and avoid OR lists of ids (fetch those one by one).
 
+## Email
+- Mail goes out from `info@getmsika.com` through `smtp.hostinger.com:465`.
+- Node.js environment variables (hPanel → Websites → getmsika.com → Environment variables):
+  `PB_URL`, `PB_SUPERUSER_EMAIL`, `PB_SUPERUSER_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_FROM`, and `SMTP_PASS` (entered by the owner in hPanel).
+- The Hostinger API replaces the whole variable set and can't read values back, so a replace from the API wipes `SMTP_PASS`. Add or change variables in hPanel instead.
+- On start the server copies the SMTP settings into PocketBase (password-reset emails). `GET /server/mail-status` says whether mail is on.
+
 ## Develop
 ```bash
 npm install
