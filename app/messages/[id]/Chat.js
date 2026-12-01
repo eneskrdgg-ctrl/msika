@@ -84,7 +84,9 @@ export default function Chat({ id }) {
       setMsgs((x) => (x.some((y) => y.id === m.id) ? x : [...x, m]));
       setText("");
       const mine = conv.buyer === user.id ? "buyer_read_at" : "seller_read_at";
-      pb.collection("conversations").update(id, { last_text: body.slice(0, 200), last_sender: user.id, last_at: pbDate(), [mine]: pbDate() }).catch(() => {});
+      pb.collection("conversations").update(id, { last_text: body.slice(0, 200), last_sender: user.id, last_at: pbDate(), [mine]: pbDate() })
+        .then(() => fetch("/server/notify", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + pb.authStore.token }, body: JSON.stringify({ conversation: id }) }))
+        .catch(() => {});
     } catch (ex) {
       toast(ex && ex.status === 429 ? "You're sending a lot of messages. Wait a minute." : errorMessage(ex, "Couldn't send. Try again."));
     } finally {

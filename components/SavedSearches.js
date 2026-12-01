@@ -37,6 +37,14 @@ export default function SavedSearches({ userId }) {
               router.push("/" + (q ? "?" + q : ""));
             }}>{s.name}</button>
             <span className="small muted">{counts[s.id] ? <strong className="new-count">{counts[s.id]} new</strong> : "No new items"} · saved {ago(s.created)}</span>
+            <label className="check small" style={{ minHeight: 32 }}>
+              <input type="checkbox" checked={!!s.alert} onChange={async (e) => {
+                const alert = e.target.checked;
+                setRows(rows.map((x) => (x.id === s.id ? { ...x, alert } : x)));
+                try { await getPB().collection("saved_searches").update(s.id, { alert, last_alert_at: pbDate() }); toast(alert ? "We'll email you once a day when new items match" : "Email alerts off for this search"); }
+                catch { toast("Couldn't change the alert."); }
+              }} /> Email me new matches (daily)
+            </label>
           </div>
           <div className="acts" style={{ gridColumn: "auto" }}>
             <button type="button" className="btn btn-sm btn-ghost" onClick={async () => {

@@ -58,6 +58,10 @@
         {
           "name": "trusted",
           "type": "bool"
+        },
+        {
+          "name": "email_off",
+          "type": "bool"
         }
       ],
       "authOptions": {
@@ -523,6 +527,14 @@
         {
           "name": "seller_read_at",
           "type": "date"
+        },
+        {
+          "name": "buyer_notified_at",
+          "type": "date"
+        },
+        {
+          "name": "seller_notified_at",
+          "type": "date"
         }
       ],
       "indexes": [
@@ -648,6 +660,14 @@
         },
         {
           "name": "last_seen_at",
+          "type": "date"
+        },
+        {
+          "name": "alert",
+          "type": "bool"
+        },
+        {
+          "name": "last_alert_at",
           "type": "date"
         }
       ],

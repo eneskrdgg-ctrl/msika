@@ -17,10 +17,11 @@ export default function Profile() {
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const [delStep, setDelStep] = useState(0);
+  const [emailOn, setEmailOn] = useState(true);
 
   useEffect(() => {
     if (user) {
-      setName(user.name || ""); setTown(user.town || "");
+      setName(user.name || ""); setTown(user.town || ""); setEmailOn(!user.email_off);
       fetchPhone(user.id).then((p) => setPhone(p ? prettyPhone(p) : ""));
     }
   }, [user && user.id]); // eslint-disable-line
@@ -45,6 +46,7 @@ export default function Profile() {
       const fd = new FormData();
       fd.append("name", name.trim());
       fd.append("town", town);
+      fd.append("email_off", emailOn ? "false" : "true");
       if (avatar) fd.append("avatar", avatar);
       const pb = getPB();
       const rec = await pb.collection("users").update(user.id, fd);
@@ -103,6 +105,7 @@ export default function Profile() {
         </select>
       </div>
       <p className="small muted">Email: {user.email}</p>
+      <label className="check"><input type="checkbox" checked={emailOn} onChange={(e) => setEmailOn(e.target.checked)} /> Email me about new messages and saved-search alerts</label>
       {err ? <p className="form-error" role="alert">{err}</p> : null}
       <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? "Saving…" : "Save"}</button>
       <div className="row" style={{ justifyContent: "space-between" }}>

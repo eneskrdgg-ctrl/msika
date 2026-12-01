@@ -6,6 +6,7 @@ import { ClientResponseError } from "pocketbase";
 import { getPB } from "@/lib/pb";
 import { useAuth, toast, savePhone } from "@/lib/client";
 import { TOWNS, normalisePhone } from "@/lib/labels";
+import GoogleButton from "@/components/GoogleButton";
 
 function safeNext(n) {
   return n && n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/api") && !n.startsWith("/_") ? n : "/";
@@ -99,6 +100,8 @@ export default function SignIn() {
         <button type="button" role="tab" aria-selected={mode === "signin"} onClick={() => setMode("signin")}>Sign in</button>
       </div>
 
+      <GoogleButton onDone={() => { toast("Signed in with Google. Mwaiseni!"); router.replace(next); }} onError={setErr} />
+
       {mode === "signup" ? (
         <form className="stack" onSubmit={signup} noValidate>
           <p className="muted small">Members can see full descriptions and phone numbers, chat with sellers, save items and post for free.</p>
@@ -146,7 +149,7 @@ export default function SignIn() {
           {err ? <p className="form-error" role="alert">{err}</p> : null}
           <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
           <p className="small muted">New to Msika? <button type="button" className="linkish" onClick={() => setMode("signup")}>Join free</button></p>
-          <p className="small muted">Forgot your password? <Link href="/contact?topic=account">Contact us and we'll help.</Link></p>
+          <p className="small muted"><Link href="/forgot">Forgot your password?</Link></p>
         </form>
       )}
     </div>
