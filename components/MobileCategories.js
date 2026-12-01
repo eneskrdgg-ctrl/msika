@@ -7,21 +7,28 @@ const TOWN_LABEL = Object.fromEntries(TOWNS);
 const href = (p) => { const q = paramsToQuery(p); return "/" + (q ? "?" + q : ""); };
 
 /** Phone home: full-width category list with icons and counts. */
+const FIRST = 6;
+
+/** Phone home: the busiest categories first, the rest behind "All categories" so listings stay near the top. */
 export function MobileCategoryList({ counts = {} }) {
+  const order = CATEGORIES.map((c, i) => [c, i]).sort((a, b) => (counts[b[0][0]] || 0) - (counts[a[0][0]] || 0) || a[1] - b[1]);
+  const row = ([[v, label], i]) => (
+    <li key={v}>
+      <Link href={href({ category: v })}>
+        <span className={"m-ico c-" + (i % 4)}><CategoryIcon cat={v} /></span>
+        <span className="m-name">{label}</span>
+        {counts[v] ? <span className="m-n">{counts[v].toLocaleString("en-US")}</span> : null}
+        <span className="m-chev" aria-hidden="true">›</span>
+      </Link>
+    </li>
+  );
   return (
     <nav className="m-cats mobile-only" aria-label="Categories">
-      <ul>
-        {CATEGORIES.map(([v, label], i) => (
-          <li key={v}>
-            <Link href={href({ category: v })}>
-              <span className={"m-ico c-" + (i % 4)}><CategoryIcon cat={v} /></span>
-              <span className="m-name">{label}</span>
-              {counts[v] ? <span className="m-n">{counts[v].toLocaleString("en-US")}</span> : null}
-              <span className="m-chev" aria-hidden="true">›</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ul>{order.slice(0, FIRST).map(row)}</ul>
+      <details>
+        <summary>All {CATEGORIES.length} categories ▾</summary>
+        <ul>{order.slice(FIRST).map(row)}</ul>
+      </details>
     </nav>
   );
 }
