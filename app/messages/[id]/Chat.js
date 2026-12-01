@@ -29,6 +29,7 @@ export default function Chat({ id }) {
     const pb = getPB();
     let alive = true;
     let unsub = null;
+    let poll = null;
     const markRead = () => {
       const field = conv0.current && conv0.current.buyer === user.id ? "buyer_read_at" : "seller_read_at";
       pb.collection("conversations").update(id, { [field]: pbDate() }).then(() => refreshUnread(user.id)).catch(() => {});
@@ -45,16 +46,29 @@ export default function Chat({ id }) {
         setMsgs(list.items.reverse());
         setState("ready");
         markRead();
-        unsub = await pb.collection("chat_messages").subscribe("*", (e) => {
-          if (e.action !== "create" || e.record.conversation !== id) return;
-          setMsgs((m) => (m.some((x) => x.id === e.record.id) ? m : [...m, e.record]));
-          if (e.record.sender !== user.id) markRead();
-        }, { filter: pb.filter("conversation = {:c}", { c: id }) });
+        const add = (rec) => {
+          setMsgs((m) => (m.some((x) => x.id === rec.id) ? m : [...m, rec]));
+          if (rec.sender !== user.id) markRead();
+        };
+        try {
+          unsub = await pb.collection("chat_messages").subscribe("*", (e) => {
+            if (e.action === "create" && e.record.conversation === id) add(e.record);
+          }, { filter: pb.filter("conversation = {:c}", { c: id }) });
+        } catch {
+          // No live connection (some networks block it): check for new messages every 8 seconds.
+          poll = setInterval(async () => {
+            if (document.visibilityState !== "visible") return;
+            try {
+              const r = await pb.collection("chat_messages").getList(1, 50, { filter: pb.filter("conversation = {:c}", { c: id }), sort: "-created" });
+              r.items.reverse().forEach(add);
+            } catch {}
+          }, 8000);
+        }
       } catch (e) {
         if (alive) setState(e && e.status === 404 ? "missing" : "error");
       }
     })();
-    return () => { alive = false; if (unsub) unsub(); };
+    return () => { alive = false; if (unsub) unsub(); if (poll) clearInterval(poll); };
   }, [user, id]);
 
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs.length]);
@@ -121,11 +135,12 @@ export default function Chat({ id }) {
             <span className="t">{timeOf(m.created)}</span>
           </div>
         ))}
-        <div ref={end} />
-      </div>
-      {iAmBuyer && other && msgs.length > 1 ? (
+        {iAmBuyer && other && msgs.length > 1 ? (
         <p className="small muted" style={{ textAlign: "center" }}>Bought it? <Link href={`/seller/${other.id}#review`}>Rate {other.name || "the seller"}</Link></p>
       ) : null}
+        <div ref={end} />
+      </div>
+
       <form className="chat-form" onSubmit={send}>
         <label htmlFor="chat-input" className="sr-only">Message</label>
         <textarea id="chat-input" rows={1} value={text} maxLength={2000} placeholder="Write a message…" onChange={(e) => setText(e.target.value)}
