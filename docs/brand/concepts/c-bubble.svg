@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M32 6C17 6 6 16.3 6 29c0 6.6 3 12.5 7.8 16.7L11 58l12.8-6.4c2.6.8 5.3 1.2 8.2 1.2 15 0 26-10.3 26-23S47 6 32 6z" fill="#0D6B3F"/>
+  <path d="M20 37V25.5c0-2 2.5-2.9 3.8-1.4L32 33l8.2-8.9c1.3-1.5 3.8-.6 3.8 1.4V37" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="12" r="8" fill="#E57B1E"/>
+  <text x="50" y="16" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">K</text>
+</svg>
