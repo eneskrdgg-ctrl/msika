@@ -135,7 +135,9 @@ main { flex: 1; padding-bottom: var(--space-6); }
 .chip { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-2); border: var(--border); border-radius: var(--radius-pill); background: var(--color-surface); text-decoration: none; color: var(--color-text); font-weight: 500; font-size: var(--text-small); white-space: nowrap; }
 .chip[aria-current="true"] { background: var(--color-text); color: var(--color-base); border-color: var(--color-text); font-weight: 700; }
 .filters { display: flex; flex-wrap: wrap; gap: var(--space-1); align-items: flex-end; padding-block: var(--space-1) var(--space-2); }
-.filters .field { flex: 1 1 140px; }
+.filters .field { flex: 1 1 140px; max-width: 240px; }
+@media (max-width: 767px) { .filters .field { max-width: none; } }
+.filters .actions { margin-left: auto; }
 .filters .actions { display: flex; gap: var(--space-1); }
 .filters-toggle { display: none; }
 @media (max-width: 767px) {
@@ -173,7 +175,9 @@ main { flex: 1; padding-bottom: var(--space-6); }
 .price { font-family: var(--font-display); font-weight: 700; font-size: var(--text-price); color: var(--color-price); font-variant-numeric: tabular-nums; }
 .tag { display: inline-flex; align-items: center; font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 600; color: var(--color-muted); background: var(--color-surface-2); padding: 2px var(--space-1); border-radius: var(--radius-pill); margin-left: var(--space-1); vertical-align: middle; font-family: var(--font-body); }
 .lcard .title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lcard .meta { font-size: var(--text-xs); line-height: var(--leading-xs); color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lcard .meta { font-size: var(--text-xs); line-height: var(--leading-xs); color: var(--color-muted); display: flex; gap: var(--space-half); min-width: 0; }
+.lcard .meta .when { flex: none; white-space: nowrap; }
+.lcard .meta .when::before { content: "· "; }
 .badge { position: absolute; left: var(--space-1); top: var(--space-1); background: var(--color-surface); color: var(--color-text); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: var(--space-half) var(--space-1); border-radius: var(--radius-sm); }
 .badge.sold { background: var(--color-text); color: var(--color-base); }
 .lcard.is-sold .ph img { filter: grayscale(1); opacity: 0.7; }
@@ -349,3 +353,6 @@ dialog.sheet::backdrop { background: var(--color-scrim); }
 .install { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(var(--tabbar-h) + var(--space-2) + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; gap: var(--space-2); align-items: center; background: var(--color-surface); border: var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-hover); padding: var(--space-2); max-width: 480px; margin: 0 auto; }
 .install > span { flex: 1; min-width: 0; }
 @media (min-width: 768px) { .install { bottom: var(--space-3); } }
+
+.post-card .ph-logo { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--color-surface-2); }
+.post-card .ph-logo img { width: 64px; height: 64px; opacity: 0.85; }

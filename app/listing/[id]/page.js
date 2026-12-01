@@ -16,7 +16,8 @@ const ID = /^[a-z0-9]{15}$/;
 export async function generateMetadata({ params }) {
   const { id } = await params;
   if (!ID.test(id)) return { title: "Listing not found" };
-  const l = await fetchListing(id).catch(() => null);
+  const l = await fetchListing(id).catch(() => undefined);
+  if (l === undefined) return { title: "Listing" };
   if (!l) return { title: "Listing not available", robots: { index: false } };
   const town = TOWN_LABEL[l.town] || "Zambia";
   const title = l.is_free ? `${l.title} — Free in ${town}` : `${l.title} — ${priceText(l)} in ${town}`;

@@ -19,7 +19,7 @@ export default function ListingCard({ l, showFav = true }) {
             {l.negotiable && !l.is_free ? <span className="tag">Neg.</span> : null}
           </div>
           <div className="title">{l.title}</div>
-          <div className="meta">{TOWN_LABEL[l.town] || "Zambia"}{l.area ? ", " + l.area : ""} · {ago(l.refreshed_at || l.created)}</div>
+          <div className="meta"><span className="ellipsis">{TOWN_LABEL[l.town] || "Zambia"}{l.area ? ", " + l.area : ""}</span><span className="when">{ago(l.refreshed_at || l.created)}</span></div>
         </div>
       </Link>
       {showFav ? <div className="fav"><FavButton listingId={l.id} compact /></div> : null}

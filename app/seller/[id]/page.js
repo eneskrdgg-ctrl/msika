@@ -14,11 +14,11 @@ const ID = /^[a-z0-9]{15}$/;
 
 async function load(id) {
   if (!ID.test(id)) return null;
-  const u = await fetchUser(id).catch(() => null);
+  const u = await fetchUser(id); // a network failure throws to the error page; only 404 means "not found"
   if (!u || u.banned) return null;
   const pb = getPB();
   const [active, sold] = await Promise.all([
-    withRetry(() => pb.collection("listings").getList(1, 60, { filter: publicBase(pb) + " && " + pb.filter("seller = {:s}", { s: id }), sort: "-refreshed_at", fields: LIST_FIELDS })).catch(() => ({ items: [], totalItems: 0 })),
+    withRetry(() => pb.collection("listings").getList(1, 60, { filter: publicBase(pb) + " && " + pb.filter("seller = {:s}", { s: id }), sort: "-refreshed_at", fields: LIST_FIELDS })),
     withRetry(() => pb.collection("listings").getList(1, 1, { filter: pb.filter('seller = {:s} && status = "sold"', { s: id }), fields: "id" })).catch(() => ({ totalItems: 0 })),
   ]);
   const [rating, reviews] = await Promise.all([
