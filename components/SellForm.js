@@ -6,6 +6,7 @@ import { getPB, photoURL, errorMessage } from "@/lib/pb";
 import dynamic from "next/dynamic";
 import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, attrsFor, cleanAttrs, TOWN_COORDS, pbDate, youtubeId, SUBCATS, SUBCAT_PARENT } from "@/lib/labels";
 import { fetchSettings } from "@/lib/pb";
+import { hasContact } from "@/lib/contactMask";
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="map skel" style={{ height: 240, aspectRatio: "auto" }} /> });
 
 const MAX = 3;
@@ -108,6 +109,7 @@ export default function SellForm({ editId }) {
     const e = {};
     if (total < 1) e.photos = "Add at least one photo.";
     if (f.title.trim().length < 3) e.title = "Add a title of at least 3 letters.";
+    else if (hasContact(f.title)) e.title = "Take the phone number or email out of the title. Buyers see your number when they join.";
     if (!f.category) e.category = "Choose a category.";
     else if ((SUBCATS[f.category] || []).length && !f.subcategory) e.subcategory = "Choose the type.";
     if (!f.town) e.town = "Choose your town.";
@@ -302,6 +304,7 @@ export default function SellForm({ editId }) {
       <div className="field">
         <label htmlFor="s-desc">Description</label>
         <textarea id="s-desc" maxLength={3000} value={f.description} onChange={set("description")} placeholder="Tell buyers about it: how old it is, any faults, what comes with it." />
+        <span className="help">Everyone can read this. Phone numbers and emails here are hidden from visitors until they join — your number is shown to members anyway.</span>
       </div>
 
 

@@ -518,3 +518,4 @@ dialog.sheet::backdrop { background: var(--color-scrim); }
 .admin-flags { display: flex; gap: var(--space-half); flex-wrap: wrap; }
 .admin-actions { display: flex; gap: var(--space-1); flex-wrap: wrap; }
 .admin-pager { display: flex; gap: var(--space-2); align-items: center; }
+.desc .masked { background: var(--color-surface-2); border-radius: 6px; padding: 0 6px; font-size: var(--text-small); font-weight: 600; white-space: nowrap; }

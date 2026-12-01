@@ -8,6 +8,8 @@ import { fetchListing, fetchViews, fetchRating, getPB, photoURL, withRetry, publ
 import { CATEGORY_LABEL, CONDITION_LABEL, TOWN_LABEL, priceText, ago, memberSince, SITE_URL, attrsFor, daysLeft, listingPoint, youtubeId, SUBCAT_LABEL } from "@/lib/labels";
 import ListingMap from "@/components/ListingMap";
 import MemberDescription from "@/components/MemberDescription";
+import { publicDescription } from "@/lib/server/details";
+import { HIDDEN } from "@/lib/contactMask";
 import DetailTabs from "@/components/DetailTabs";
 import { Stars, TrustedBadge } from "@/components/Badges";
 
@@ -23,7 +25,11 @@ export async function generateMetadata({ params }) {
   if (!l) return { title: "Listing not available", robots: { index: false } };
   const town = TOWN_LABEL[l.town] || "Zambia";
   const title = l.is_free ? `${l.title} — Free in ${town}` : `${l.title} — ${priceText(l)} in ${town}`;
-  const description = `${CONDITION_LABEL[l.condition] || ""} ${CATEGORY_LABEL[l.category] || "item"} for sale in ${town}${l.area ? ", " + l.area : ""}. Join Msika free to contact the seller.`;
+  const pd = await publicDescription(l.id);
+  const snippet = pd.text.split(HIDDEN).join("").replace(/\s+/g, " ").trim();
+  const description = snippet
+    ? (snippet.length > 150 ? snippet.slice(0, 147).replace(/\s+\S*$/, "") + "…" : snippet) + ` ${priceText(l)} in ${town}.`
+    : `${CONDITION_LABEL[l.condition] || ""} ${CATEGORY_LABEL[l.category] || "item"} for sale in ${town}${l.area ? ", " + l.area : ""}. Join Msika free to contact the seller.`;
   const img = l.photos && l.photos[0] ? photoURL(l, l.photos[0], "800x0") : null;
   return {
     title,
@@ -64,7 +70,7 @@ export default async function ListingPage({ params }) {
     );
   }
   const seller = l.expand && l.expand.seller ? l.expand.seller : null;
-  const [views, more, rating] = await Promise.all([fetchViews(l.id), similar(l), seller ? fetchRating(seller.id) : { avg: 0, count: 0 }]);
+  const [views, more, rating, pd] = await Promise.all([fetchViews(l.id), similar(l), seller ? fetchRating(seller.id) : { avg: 0, count: 0 }, publicDescription(l.id)]);
   const expired = daysLeft(l) <= 0;
   const attrs = attrsFor(l.category, l.subcategory).filter((d) => l.attrs && l.attrs[d.key] != null && l.attrs[d.key] !== "");
   const vid = youtubeId(l.video_url);
@@ -135,7 +141,7 @@ export default async function ListingPage({ params }) {
       </div>
 
       <DetailTabs tabs={["Description", "Location", ...(vid ? ["Video"] : [])]}>
-        <MemberDescription listingId={l.id} />
+        <MemberDescription listingId={l.id} publicText={pd.text} masked={pd.hidden} />
         <>
           <ListingMap center={point} label={`Approximate area: ${town}${l.area ? ", " + l.area : ""}`} />
           <p className="small muted">{town}{l.area ? ", " + l.area : ""} — approximate area, not an exact address.</p>
