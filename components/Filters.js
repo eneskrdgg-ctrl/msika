@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { TOWNS, ATTRS, CONDITIONS } from "@/lib/labels";
+import { TOWNS, attrsFor, CONDITIONS } from "@/lib/labels";
 import { paramsToQuery } from "@/lib/params";
 
 /** Sidebar filter panels. Each panel opens and closes; Apply runs the search. */
@@ -14,7 +14,7 @@ export default function Filters({ params, view }) {
   const [cond, setCond] = useState(params.cond || "");
   const [days, setDays] = useState(params.days || "");
   const [attrs, setAttrs] = useState(params.attrs || {});
-  const defs = (params.category && ATTRS[params.category] || []).filter((d) => d.filter);
+  const defs = (params.category ? attrsFor(params.category, params.sub) : []).filter((d) => d.filter);
 
   function build() {
     const p = { q: params.q, category: params.category, sub: params.sub, sort: params.sort, near: params.near };

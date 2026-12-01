@@ -5,7 +5,7 @@ import Gallery from "@/components/Gallery";
 import ListingActions from "@/components/ListingActions";
 import { Avatar } from "@/components/Chrome";
 import { fetchListing, fetchViews, fetchRating, getPB, photoURL, withRetry, publicBase, LIST_FIELDS } from "@/lib/pb";
-import { CATEGORY_LABEL, CONDITION_LABEL, TOWN_LABEL, priceText, ago, memberSince, SITE_URL, ATTRS, daysLeft, listingPoint, youtubeId, SUBCAT_LABEL } from "@/lib/labels";
+import { CATEGORY_LABEL, CONDITION_LABEL, TOWN_LABEL, priceText, ago, memberSince, SITE_URL, attrsFor, daysLeft, listingPoint, youtubeId, SUBCAT_LABEL } from "@/lib/labels";
 import ListingMap from "@/components/ListingMap";
 import MemberDescription from "@/components/MemberDescription";
 import DetailTabs from "@/components/DetailTabs";
@@ -66,7 +66,7 @@ export default async function ListingPage({ params }) {
   const seller = l.expand && l.expand.seller ? l.expand.seller : null;
   const [views, more, rating] = await Promise.all([fetchViews(l.id), similar(l), seller ? fetchRating(seller.id) : { avg: 0, count: 0 }]);
   const expired = daysLeft(l) <= 0;
-  const attrs = (ATTRS[l.category] || []).filter((d) => l.attrs && l.attrs[d.key] != null && l.attrs[d.key] !== "");
+  const attrs = attrsFor(l.category, l.subcategory).filter((d) => l.attrs && l.attrs[d.key] != null && l.attrs[d.key] !== "");
   const vid = youtubeId(l.video_url);
   const point = listingPoint(l);
   const photos = (l.photos || []).map((f) => ({ full: photoURL(l, f, "800x0"), thumb: photoURL(l, f, "400x400") }));

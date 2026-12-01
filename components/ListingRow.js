@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { photoURL } from "@/lib/pb";
-import { priceText, TOWN_LABEL, ATTRS, CONDITION_LABEL, SUBCAT_LABEL, parseDate } from "@/lib/labels";
+import { priceText, TOWN_LABEL, attrsFor, CONDITION_LABEL, SUBCAT_LABEL, parseDate } from "@/lib/labels";
 import FavButton from "./FavButton";
 
 function shortDate(s) {
@@ -13,7 +13,7 @@ function shortDate(s) {
 /** Dense list row: photo, title with key details, price, place and date. */
 export default function ListingRow({ l }) {
   const img = l.photos && l.photos[0] ? photoURL(l, l.photos[0], "400x400") : null;
-  const specs = (ATTRS[l.category] || []).filter((d) => l.attrs && l.attrs[d.key] != null && l.attrs[d.key] !== "").slice(0, 3)
+  const specs = attrsFor(l.category, l.subcategory).filter((d) => l.attrs && l.attrs[d.key] != null && l.attrs[d.key] !== "").slice(0, 3)
     .map((d) => (d.key === "mileage" ? Number(l.attrs[d.key]).toLocaleString("en-US") + " km" : String(l.attrs[d.key])));
   return (
     <li className={"lrow" + (l.featured ? " is-featured" : "") + (l.status === "sold" ? " is-sold" : "")}>

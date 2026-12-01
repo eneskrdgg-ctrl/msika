@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth, compressPhoto, toast, usePhone } from "@/lib/client";
 import { getPB, photoURL, errorMessage } from "@/lib/pb";
 import dynamic from "next/dynamic";
-import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, ATTRS, cleanAttrs, TOWN_COORDS, pbDate, youtubeId, SUBCATS, SUBCAT_PARENT } from "@/lib/labels";
+import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, attrsFor, cleanAttrs, TOWN_COORDS, pbDate, youtubeId, SUBCATS, SUBCAT_PARENT } from "@/lib/labels";
 import { fetchSettings } from "@/lib/pb";
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="map skel" style={{ height: 240, aspectRatio: "auto" }} /> });
 
@@ -135,7 +135,7 @@ export default function SellForm({ editId }) {
     fd.append("negotiable", f.negotiable && !f.is_free ? "true" : "false");
     fd.append("town", f.town);
     fd.append("area", f.area.trim());
-    fd.append("attrs", JSON.stringify(cleanAttrs(f.category, attrs)));
+    fd.append("attrs", JSON.stringify(cleanAttrs(f.category, attrs, f.subcategory)));
     fd.append("video_url", f.video_url.trim() && youtubeId(f.video_url) ? "https://youtu.be/" + youtubeId(f.video_url) : "");
     const at = pin || TOWN_COORDS[f.town] || TOWN_COORDS.other;
     fd.append("lat", String(at[0]));
@@ -251,11 +251,11 @@ export default function SellForm({ editId }) {
       </div>
 
 
-      {f.category && ATTRS[f.category] ? (
+      {f.category && attrsFor(f.category, f.subcategory).length ? (
         <fieldset className="card stack" style={{ padding: "var(--space-2)" }}>
           <legend className="label" style={{ padding: "0 var(--space-1)" }}>Details</legend>
           <div className="two">
-            {ATTRS[f.category].map((d) => (
+            {attrsFor(f.category, f.subcategory).map((d) => (
               <div className="field" key={d.key}>
                 <label htmlFor={"at-" + d.key}>{d.label}</label>
                 {d.type === "select" ? (
