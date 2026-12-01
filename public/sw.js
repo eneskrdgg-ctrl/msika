@@ -1,5 +1,5 @@
 // Msika service worker: keeps the app shell available on a weak connection.
-const CACHE = "msika-v1";
+const CACHE = "msika-v2";
 const OFFLINE = "/offline.html";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([OFFLINE, "/logo-mark.svg"])).then(() => self.skipWaiting()));

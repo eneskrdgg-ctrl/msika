@@ -111,7 +111,7 @@ Alternatives noted, not used: *Chitenge Pop* (bold chitenge-print patterns, satu
 - **Body:** DM Sans (`@fontsource-variable/dm-sans@5.3.0`); `--text-body` / `--leading-body`, measure ≤ 68ch; weights 400/500/600/700
 
 ## Logo
-- **Concept:** a deep-green rounded tile with a bold white "M" drawn as a market-stall roofline, and the flag's red, black and orange stripes down its right edge. The owner wants to revisit the logo later; this is the placeholder mark.
+- **Concept:** concept A, picked by the owner on 2026-12-01: a deep-green rounded tile with an orange-and-white striped market-stall awning over a bold white "M".
 - **Files:** `brand/logo-mark.svg` (header icon at `--logo-h`, and the favicon)
 - **Use:** the frontend copies `brand/` into `public/`. Header: `<a href="/"><img src="/logo-mark.svg" alt="" style="height: var(--logo-h)">Msika</a>`, the name as text in `--font-display` weight 800. Favicon: `<link rel="icon" href="/logo-mark.svg" type="image/svg+xml">`.
 - **Don't:** recolour or stretch the icon, or replace the name text with an image of it.
