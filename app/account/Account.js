@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth, toast } from "@/lib/client";
 import { getPB, photoURL, errorMessage } from "@/lib/pb";
-import { priceText, TOWN_LABEL, memberSince, ago } from "@/lib/labels";
+import { priceText, TOWN_LABEL, memberSince, ago, daysLeft } from "@/lib/labels";
+import { RenewButton } from "@/components/ListingActions";
 import { Avatar } from "@/components/Chrome";
 
 export default function Account() {
@@ -17,15 +18,12 @@ export default function Account() {
   useEffect(() => {
     if (!user) return;
     const pb = getPB();
-    pb.collection("listings").getFullList({ filter: pb.filter("seller = {:s}", { s: user.id }), sort: "-created" })
+    pb.collection("listings").getFullList({ filter: pb.filter("seller = {:s}", { s: user.id }), sort: "-refreshed_at" })
       .then(async (rows) => {
         setItems(rows);
         if (rows.length) {
-          try {
-            const ids = rows.map((r) => r.id).slice(0, 100);
-            const counts = await pb.collection("listing_view_counts").getFullList({ filter: ids.map((_, i) => `id = {:i${i}}`).length ? pb.filter(ids.map((_, i) => `id = {:i${i}}`).join(" || "), Object.fromEntries(ids.map((v, i) => ["i" + i, v]))) : "" });
-            setViews(Object.fromEntries(counts.map((c) => [c.id, c.views])));
-          } catch {}
+          const pairs = await Promise.all(rows.slice(0, 60).map((r) => pb.collection("listing_view_counts").getOne(r.id).then((c) => [r.id, c.views]).catch(() => [r.id, 0])));
+          setViews(Object.fromEntries(pairs));
         }
       })
       .catch((e) => setErr(errorMessage(e)));
@@ -41,9 +39,10 @@ export default function Account() {
     );
   }
 
-  const active = (items || []).filter((x) => x.status !== "sold");
+  const active = (items || []).filter((x) => x.status !== "sold" && daysLeft(x) > 0);
+  const expired = (items || []).filter((x) => x.status !== "sold" && daysLeft(x) <= 0);
   const sold = (items || []).filter((x) => x.status === "sold");
-  const list = tab === "active" ? active : sold;
+  const list = tab === "active" ? active : tab === "expired" ? expired : sold;
 
   async function setStatus(r, status) {
     try {
@@ -77,6 +76,7 @@ export default function Account() {
       {!user.phone ? <p className="notice">Add your WhatsApp number in <Link href="/account/profile">your profile</Link> so buyers can reach you.</p> : null}
       <div className="tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "active"} onClick={() => setTab("active")}>Active ({active.length})</button>
+        {expired.length ? <button type="button" role="tab" aria-selected={tab === "expired"} onClick={() => setTab("expired")}>Expired ({expired.length})</button> : null}
         <button type="button" role="tab" aria-selected={tab === "sold"} onClick={() => setTab("sold")}>Sold ({sold.length})</button>
       </div>
       {err ? <p className="form-error" role="alert">{err}</p> : null}
@@ -88,7 +88,7 @@ export default function Account() {
             <p>Turn the things you don't use into Kwacha.</p>
             <Link className="btn btn-primary" href="/sell">Sell something</Link>
           </div>
-        ) : <div className="empty"><p>Nothing marked as sold yet.</p></div>
+        ) : <div className="empty"><p>{tab === "sold" ? "Nothing marked as sold yet." : "Nothing here."}</p></div>
       ) : null}
       <div className="mine">
         {list.map((r) => (
@@ -97,10 +97,11 @@ export default function Account() {
             <div className="info">
               <Link href={`/listing/${r.id}`}>{r.title}</Link>
               <span className="price" style={{ fontSize: "var(--text-body)" }}>{priceText(r)}</span>
-              <span className="small muted">{ago(r.created)} · {(views[r.id] || 0).toLocaleString("en-US")} views{r.hidden ? " · Hidden by Msika" : ""}</span>
+              <span className="small muted">{ago(r.created)} · {(views[r.id] || 0).toLocaleString("en-US")} views{r.hidden ? " · Hidden by Msika" : ""}{r.pending ? " · Waiting for approval" : ""}{r.featured ? " · Featured" : ""}{r.status !== "sold" ? (daysLeft(r) > 0 ? ` · ${daysLeft(r)} days left` : " · Expired") : ""}</span>
             </div>
             <div className="acts">
               <Link className="btn btn-sm" href={`/sell/${r.id}/edit`}>Edit</Link>
+              {r.status !== "sold" ? <RenewButton small listing={r} onDone={() => setItems((xs) => xs.map((x) => (x.id === r.id ? { ...x, refreshed_at: new Date(Date.now() - 2000).toISOString().replace("T", " ") } : x)))} /> : null}
               {r.status === "sold"
                 ? <button type="button" className="btn btn-sm" onClick={() => setStatus(r, "active")}>Mark available</button>
                 : <button type="button" className="btn btn-sm" onClick={() => setStatus(r, "sold")}>Mark sold</button>}

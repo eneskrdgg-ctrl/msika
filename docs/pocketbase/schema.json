@@ -6,48 +6,260 @@
       "rules": {
         "list": "id = @request.auth.id",
         "view": "",
-        "create": "@request.body.banned:isset = false && @request.body.website = \"\"",
-        "update": "id = @request.auth.id && @request.body.banned:isset = false",
+        "create": "@request.body.banned:isset = false && @request.body.trusted:isset = false && @request.body.website = \"\"",
+        "update": "id = @request.auth.id && @request.body.banned:isset = false && @request.body.trusted:isset = false",
         "delete": "id = @request.auth.id",
         "auth": "banned = false"
       },
       "fields": [
-        { "name": "phone", "type": "text", "max": 20, "pattern": "^[0-9+ ]*$" },
-        { "name": "town", "type": "select", "maxSelect": 1, "values": ["lusaka", "kitwe", "ndola", "livingstone", "kabwe", "chingola", "mufulira", "luanshya", "kalulushi", "chililabombwe", "kafue", "mazabuka", "choma", "chipata", "kasama", "mansa", "solwezi", "mongu", "kapiri_mposhi", "chinsali", "other"] },
-        { "name": "banned", "type": "bool" },
-        { "name": "website", "type": "text", "max": 200 }
+        {
+          "name": "phone",
+          "type": "text",
+          "max": 20,
+          "pattern": "^[0-9+ ]*$"
+        },
+        {
+          "name": "town",
+          "type": "select",
+          "maxSelect": 1,
+          "values": [
+            "lusaka",
+            "kitwe",
+            "ndola",
+            "livingstone",
+            "kabwe",
+            "chingola",
+            "mufulira",
+            "luanshya",
+            "kalulushi",
+            "chililabombwe",
+            "kafue",
+            "mazabuka",
+            "choma",
+            "chipata",
+            "kasama",
+            "mansa",
+            "solwezi",
+            "mongu",
+            "kapiri_mposhi",
+            "chinsali",
+            "other"
+          ]
+        },
+        {
+          "name": "banned",
+          "type": "bool"
+        },
+        {
+          "name": "website",
+          "type": "text",
+          "max": 200
+        },
+        {
+          "name": "trusted",
+          "type": "bool"
+        }
       ],
-      "authOptions": { "passwordAuth": { "enabled": true, "identityFields": ["email"] } }
+      "authOptions": {
+        "passwordAuth": {
+          "enabled": true,
+          "identityFields": [
+            "email"
+          ]
+        }
+      }
     },
     {
       "name": "listings",
       "rules": {
-        "list": "(hidden = false && seller.banned = false) || seller = @request.auth.id",
-        "view": "(hidden = false && seller.banned = false) || seller = @request.auth.id",
-        "create": "@request.auth.id != \"\" && @request.auth.banned = false && @request.body.seller = @request.auth.id && @request.body.hidden:isset = false",
-        "update": "seller = @request.auth.id && @request.auth.banned = false && @request.body.seller:changed = false && @request.body.hidden:isset = false",
+        "list": "(hidden = false && pending = false && seller.banned = false) || seller = @request.auth.id",
+        "view": "(hidden = false && pending = false && seller.banned = false) || seller = @request.auth.id",
+        "create": "@request.auth.id != \"\" && @request.auth.banned = false && @request.body.seller = @request.auth.id && @request.body.hidden:isset = false && @request.body.featured:isset = false && @request.body.refreshed_at != \"\" && @request.body.refreshed_at <= @now && ((@request.body.pending:isset = false && @collection.settings.require_approval ?= false) || (@request.body.pending = true && @collection.settings.require_approval ?= true))",
+        "update": "seller = @request.auth.id && @request.auth.banned = false && @request.body.seller:changed = false && @request.body.hidden:isset = false && @request.body.featured:isset = false && @request.body.pending:isset = false && (@request.body.refreshed_at:isset = false || @request.body.refreshed_at <= @now)",
         "delete": "seller = @request.auth.id"
       },
       "fields": [
-        { "name": "seller", "type": "relation", "collection": "users", "required": true, "cascadeDelete": true },
-        { "name": "title", "type": "text", "required": true, "min": 3, "max": 80 },
-        { "name": "description", "type": "text", "max": 3000 },
-        { "name": "category", "type": "select", "required": true, "maxSelect": 1, "values": ["phones", "electronics", "computers", "vehicles", "vehicle_parts", "bikes", "furniture", "appliances", "fashion", "kids", "sports", "building_tools", "farming", "books", "music_games", "other"] },
-        { "name": "condition", "type": "select", "required": true, "maxSelect": 1, "values": ["new", "like_new", "good", "fair", "for_parts"] },
-        { "name": "price", "type": "number", "min": 0, "max": 100000000, "onlyInt": true },
-        { "name": "is_free", "type": "bool" },
-        { "name": "negotiable", "type": "bool" },
-        { "name": "town", "type": "select", "required": true, "maxSelect": 1, "values": ["lusaka", "kitwe", "ndola", "livingstone", "kabwe", "chingola", "mufulira", "luanshya", "kalulushi", "chililabombwe", "kafue", "mazabuka", "choma", "chipata", "kasama", "mansa", "solwezi", "mongu", "kapiri_mposhi", "chinsali", "other"] },
-        { "name": "area", "type": "text", "max": 80 },
-        { "name": "photos", "type": "file", "required": true, "maxSelect": 3, "maxSize": 3145728, "mimeTypes": ["image/jpeg", "image/webp", "image/png"], "thumbs": ["400x400", "800x0"] },
-        { "name": "status", "type": "select", "required": true, "maxSelect": 1, "values": ["active", "sold"] },
-        { "name": "hidden", "type": "bool" }
+        {
+          "name": "seller",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "min": 3,
+          "max": 80
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "max": 3000
+        },
+        {
+          "name": "category",
+          "type": "select",
+          "required": true,
+          "maxSelect": 1,
+          "values": [
+            "phones",
+            "electronics",
+            "computers",
+            "vehicles",
+            "vehicle_parts",
+            "bikes",
+            "furniture",
+            "appliances",
+            "fashion",
+            "kids",
+            "sports",
+            "building_tools",
+            "farming",
+            "books",
+            "music_games",
+            "other"
+          ]
+        },
+        {
+          "name": "condition",
+          "type": "select",
+          "required": true,
+          "maxSelect": 1,
+          "values": [
+            "new",
+            "like_new",
+            "good",
+            "fair",
+            "for_parts"
+          ]
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "min": 0,
+          "max": 100000000,
+          "onlyInt": true
+        },
+        {
+          "name": "is_free",
+          "type": "bool"
+        },
+        {
+          "name": "negotiable",
+          "type": "bool"
+        },
+        {
+          "name": "town",
+          "type": "select",
+          "required": true,
+          "maxSelect": 1,
+          "values": [
+            "lusaka",
+            "kitwe",
+            "ndola",
+            "livingstone",
+            "kabwe",
+            "chingola",
+            "mufulira",
+            "luanshya",
+            "kalulushi",
+            "chililabombwe",
+            "kafue",
+            "mazabuka",
+            "choma",
+            "chipata",
+            "kasama",
+            "mansa",
+            "solwezi",
+            "mongu",
+            "kapiri_mposhi",
+            "chinsali",
+            "other"
+          ]
+        },
+        {
+          "name": "area",
+          "type": "text",
+          "max": 80
+        },
+        {
+          "name": "photos",
+          "type": "file",
+          "required": true,
+          "maxSelect": 3,
+          "maxSize": 3145728,
+          "mimeTypes": [
+            "image/jpeg",
+            "image/webp",
+            "image/png"
+          ],
+          "thumbs": [
+            "400x400",
+            "800x0"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "required": true,
+          "maxSelect": 1,
+          "values": [
+            "active",
+            "sold"
+          ]
+        },
+        {
+          "name": "hidden",
+          "type": "bool"
+        },
+        {
+          "name": "refreshed_at",
+          "type": "date"
+        },
+        {
+          "name": "featured",
+          "type": "bool"
+        },
+        {
+          "name": "pending",
+          "type": "bool"
+        },
+        {
+          "name": "attrs",
+          "type": "json",
+          "maxSize": 4000
+        },
+        {
+          "name": "video_url",
+          "type": "url",
+          "onlyDomains": [
+            "youtube.com",
+            "www.youtube.com",
+            "m.youtube.com",
+            "youtu.be"
+          ]
+        },
+        {
+          "name": "lat",
+          "type": "number",
+          "min": -90,
+          "max": 90
+        },
+        {
+          "name": "lng",
+          "type": "number",
+          "min": -180,
+          "max": 180
+        }
       ],
       "indexes": [
         "CREATE INDEX idx_listings_seller ON listings (seller)",
         "CREATE INDEX idx_listings_created ON listings (created)",
         "CREATE INDEX idx_listings_town_category ON listings (town, category)",
-        "CREATE INDEX idx_listings_price ON listings (price)"
+        "CREATE INDEX idx_listings_price ON listings (price)",
+        "CREATE INDEX idx_listings_refreshed ON listings (refreshed_at)"
       ]
     },
     {
@@ -60,10 +272,24 @@
         "delete": "user = @request.auth.id"
       },
       "fields": [
-        { "name": "user", "type": "relation", "collection": "users", "required": true, "cascadeDelete": true },
-        { "name": "listing", "type": "relation", "collection": "listings", "required": true, "cascadeDelete": true }
+        {
+          "name": "user",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "listing",
+          "type": "relation",
+          "collection": "listings",
+          "required": true,
+          "cascadeDelete": true
+        }
       ],
-      "indexes": ["CREATE UNIQUE INDEX idx_favourites_user_listing ON favourites (user, listing)"]
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_favourites_user_listing ON favourites (user, listing)"
+      ]
     },
     {
       "name": "reports",
@@ -75,55 +301,477 @@
         "delete": null
       },
       "fields": [
-        { "name": "listing", "type": "relation", "collection": "listings", "required": true, "cascadeDelete": true },
-        { "name": "reporter", "type": "relation", "collection": "users", "cascadeDelete": false },
-        { "name": "reason", "type": "select", "required": true, "maxSelect": 1, "values": ["scam", "prohibited", "wrong_category", "already_sold", "offensive", "other"] },
-        { "name": "details", "type": "text", "max": 1000 },
-        { "name": "status", "type": "select", "maxSelect": 1, "values": ["new", "reviewed", "actioned", "dismissed"] },
-        { "name": "website", "type": "text", "max": 200 }
+        {
+          "name": "listing",
+          "type": "relation",
+          "collection": "listings",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "reporter",
+          "type": "relation",
+          "collection": "users",
+          "cascadeDelete": false
+        },
+        {
+          "name": "reason",
+          "type": "select",
+          "required": true,
+          "maxSelect": 1,
+          "values": [
+            "scam",
+            "prohibited",
+            "wrong_category",
+            "already_sold",
+            "offensive",
+            "other"
+          ]
+        },
+        {
+          "name": "details",
+          "type": "text",
+          "max": 1000
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "maxSelect": 1,
+          "values": [
+            "new",
+            "reviewed",
+            "actioned",
+            "dismissed"
+          ]
+        },
+        {
+          "name": "website",
+          "type": "text",
+          "max": 200
+        }
       ],
-      "indexes": ["CREATE INDEX idx_reports_listing ON reports (listing)"]
+      "indexes": [
+        "CREATE INDEX idx_reports_listing ON reports (listing)"
+      ]
     },
     {
       "name": "listing_views",
       "rules": {
         "list": null,
         "view": null,
-        "create": "@request.body.listing.hidden = false",
+        "create": "@request.body.listing.hidden = false && @request.body.listing.pending = false",
         "update": null,
         "delete": null
       },
       "fields": [
-        { "name": "listing", "type": "relation", "collection": "listings", "required": true, "cascadeDelete": true },
-        { "name": "viewer", "type": "text", "required": true, "min": 8, "max": 64 }
+        {
+          "name": "listing",
+          "type": "relation",
+          "collection": "listings",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "viewer",
+          "type": "text",
+          "required": true,
+          "min": 8,
+          "max": 64
+        }
       ],
-      "indexes": ["CREATE UNIQUE INDEX idx_listing_views_listing_viewer ON listing_views (listing, viewer)"]
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_listing_views_listing_viewer ON listing_views (listing, viewer)"
+      ]
     },
     {
       "name": "listing_view_counts",
       "type": "view",
-      "rules": { "list": "", "view": "" },
+      "rules": {
+        "list": "",
+        "view": ""
+      },
       "viewQuery": "SELECT listing AS id, COUNT(*) AS views FROM listing_views GROUP BY listing"
     },
     {
       "name": "messages",
-      "rules": { "list": null, "view": null, "create": "@request.body.website = \"\"", "update": null, "delete": null },
+      "rules": {
+        "list": null,
+        "view": null,
+        "create": "@request.body.website = \"\"",
+        "update": null,
+        "delete": null
+      },
       "fields": [
-        { "name": "name", "type": "text", "required": true, "max": 100 },
-        { "name": "email", "type": "email", "required": true },
-        { "name": "phone", "type": "text", "max": 20 },
-        { "name": "topic", "type": "select", "maxSelect": 1, "values": ["general", "account", "listing", "safety", "partnership"] },
-        { "name": "message", "type": "text", "required": true, "max": 3000 },
-        { "name": "website", "type": "text", "max": 200 }
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "max": 20
+        },
+        {
+          "name": "topic",
+          "type": "select",
+          "maxSelect": 1,
+          "values": [
+            "general",
+            "account",
+            "listing",
+            "safety",
+            "partnership"
+          ]
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "required": true,
+          "max": 3000
+        },
+        {
+          "name": "website",
+          "type": "text",
+          "max": 200
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "rules": {
+        "list": "",
+        "view": "",
+        "create": null,
+        "update": null,
+        "delete": null
+      },
+      "fields": [
+        {
+          "name": "require_approval",
+          "type": "bool"
+        },
+        {
+          "name": "announcement",
+          "type": "text",
+          "max": 300
+        }
+      ],
+      "seed": [
+        {
+          "require_approval": false,
+          "announcement": ""
+        }
+      ]
+    },
+    {
+      "name": "conversations",
+      "rules": {
+        "list": "buyer = @request.auth.id || seller = @request.auth.id",
+        "view": "buyer = @request.auth.id || seller = @request.auth.id",
+        "create": "@request.auth.id != \"\" && @request.body.buyer = @request.auth.id && @request.body.seller = @request.body.listing.seller && @request.body.seller != @request.auth.id",
+        "update": "(buyer = @request.auth.id || seller = @request.auth.id) && @request.body.listing:changed = false && @request.body.buyer:changed = false && @request.body.seller:changed = false && (@request.body.last_sender:isset = false || @request.body.last_sender = @request.auth.id)",
+        "delete": null
+      },
+      "fields": [
+        {
+          "name": "listing",
+          "type": "relation",
+          "collection": "listings",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "buyer",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "seller",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "last_text",
+          "type": "text",
+          "max": 200
+        },
+        {
+          "name": "last_sender",
+          "type": "relation",
+          "collection": "users",
+          "cascadeDelete": false
+        },
+        {
+          "name": "last_at",
+          "type": "date"
+        },
+        {
+          "name": "buyer_read_at",
+          "type": "date"
+        },
+        {
+          "name": "seller_read_at",
+          "type": "date"
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_conv_listing_buyer ON conversations (listing, buyer)",
+        "CREATE INDEX idx_conv_seller ON conversations (seller)",
+        "CREATE INDEX idx_conv_last ON conversations (last_at)"
+      ]
+    },
+    {
+      "name": "chat_messages",
+      "rules": {
+        "list": "conversation.buyer = @request.auth.id || conversation.seller = @request.auth.id",
+        "view": "conversation.buyer = @request.auth.id || conversation.seller = @request.auth.id",
+        "create": "@request.auth.id != \"\" && @request.body.sender = @request.auth.id && (@request.body.conversation.buyer = @request.auth.id || @request.body.conversation.seller = @request.auth.id)",
+        "update": null,
+        "delete": null
+      },
+      "fields": [
+        {
+          "name": "conversation",
+          "type": "relation",
+          "collection": "conversations",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "sender",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "required": true,
+          "max": 2000
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_chat_conv ON chat_messages (conversation, created)"
+      ]
+    },
+    {
+      "name": "reviews",
+      "rules": {
+        "list": "",
+        "view": "",
+        "create": "@request.auth.id != \"\" && @request.body.reviewer = @request.auth.id && @request.body.seller != @request.auth.id && @collection.conversations:c.buyer ?= @request.auth.id && @collection.conversations:c.seller ?= @request.body.seller",
+        "update": "reviewer = @request.auth.id && @request.body.reviewer:changed = false && @request.body.seller:changed = false",
+        "delete": "reviewer = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "seller",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "reviewer",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "rating",
+          "type": "number",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "onlyInt": true
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "max": 1000
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_reviews_pair ON reviews (reviewer, seller)",
+        "CREATE INDEX idx_reviews_seller ON reviews (seller)"
+      ]
+    },
+    {
+      "name": "seller_ratings",
+      "type": "view",
+      "rules": {
+        "list": "",
+        "view": ""
+      },
+      "viewQuery": "SELECT seller AS id, ROUND(AVG(rating), 1) AS avg, COUNT(*) AS count FROM reviews GROUP BY seller"
+    },
+    {
+      "name": "saved_searches",
+      "rules": {
+        "list": "user = @request.auth.id",
+        "view": "user = @request.auth.id",
+        "create": "@request.auth.id != \"\" && @request.body.user = @request.auth.id",
+        "update": "user = @request.auth.id && @request.body.user:changed = false",
+        "delete": "user = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "user",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "params",
+          "type": "json",
+          "maxSize": 2000
+        },
+        {
+          "name": "last_seen_at",
+          "type": "date"
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_saved_searches_user ON saved_searches (user)"
+      ]
+    },
+    {
+      "name": "posts",
+      "rules": {
+        "list": "published = true",
+        "view": "published = true",
+        "create": null,
+        "update": null,
+        "delete": null
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "required": true,
+          "max": 120,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        {
+          "name": "excerpt",
+          "type": "text",
+          "max": 300
+        },
+        {
+          "name": "body",
+          "type": "editor",
+          "maxSize": 200000
+        },
+        {
+          "name": "cover",
+          "type": "file",
+          "maxSelect": 1,
+          "maxSize": 5242880,
+          "mimeTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "thumbs": [
+            "800x0",
+            "400x300"
+          ]
+        },
+        {
+          "name": "published",
+          "type": "bool"
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_posts_slug ON posts (slug)"
       ]
     }
   ],
   "rateLimits": [
-    { "label": "/api", "maxRequests": 3000, "duration": 300 },
-    { "label": "messages:create", "audience": "@guest", "maxRequests": 5, "duration": 600 },
-    { "label": "reports:create", "audience": "", "maxRequests": 10, "duration": 600 },
-    { "label": "listings:create", "audience": "@auth", "maxRequests": 20, "duration": 3600 },
-    { "label": "users:create", "audience": "@guest", "maxRequests": 30, "duration": 3600 },
-    { "label": "listing_views:create", "audience": "", "maxRequests": 300, "duration": 300 }
+    {
+      "label": "/api",
+      "maxRequests": 3000,
+      "duration": 300
+    },
+    {
+      "label": "messages:create",
+      "audience": "@guest",
+      "maxRequests": 5,
+      "duration": 600
+    },
+    {
+      "label": "reports:create",
+      "audience": "",
+      "maxRequests": 10,
+      "duration": 600
+    },
+    {
+      "label": "listings:create",
+      "audience": "@auth",
+      "maxRequests": 20,
+      "duration": 3600
+    },
+    {
+      "label": "users:create",
+      "audience": "@guest",
+      "maxRequests": 30,
+      "duration": 3600
+    },
+    {
+      "label": "listing_views:create",
+      "audience": "",
+      "maxRequests": 300,
+      "duration": 300
+    },
+    {
+      "label": "chat_messages:create",
+      "audience": "@auth",
+      "maxRequests": 60,
+      "duration": 300
+    },
+    {
+      "label": "conversations:create",
+      "audience": "@auth",
+      "maxRequests": 30,
+      "duration": 3600
+    },
+    {
+      "label": "reviews:create",
+      "audience": "@auth",
+      "maxRequests": 10,
+      "duration": 3600
+    },
+    {
+      "label": "saved_searches:create",
+      "audience": "@auth",
+      "maxRequests": 20,
+      "duration": 3600
+    }
   ]
 }

@@ -9,6 +9,22 @@ Buy and sell near you, in Kwacha, and contact sellers on WhatsApp.
 - **Backend:** PocketBase on the same domain (`/api`, dashboard at `/_/`), provisioned by Hostinger.
 - No secrets live in this repository. Server-side settings go in Hostinger's Node.js environment variables.
 
+## Features
+- Listings with up to 3 photos, Kwacha prices, category-specific details (make, year, storage…), optional YouTube video and map pin
+- Search, category/town/price filters, per-category filters, **Near me**, grid or map view, saved searches with "new since" counts
+- Listings stay up for 60 days; sellers can renew / move to top once a day
+- In-site chat between buyer and seller (realtime) with unread counts, plus WhatsApp and phone
+- Seller ratings and reviews (only after a chat), verified-seller badge, featured listings
+- Optional approval of new listings (`settings.require_approval`), reports, bans, hidden listings
+- Recently viewed, popular, similar items; blog; installable app (PWA) with offline page
+
+## Moderation (PocketBase dashboard `/_/`)
+- `listings.featured` / `hidden` / `pending`, `users.trusted` / `banned`, `reports`, `settings` (approval, announcement), `posts` (blog)
+
+## Hosting firewall note
+Hostinger's firewall rejects filters where a quoted value is followed by an OR group (`"x" && (a || b)`) or by `|| id = "y"`.
+Keep any OR group at the start of a filter, and avoid OR lists of ids (fetch those one by one).
+
 ## Develop
 ```bash
 npm install

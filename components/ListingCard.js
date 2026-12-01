@@ -7,11 +7,11 @@ export default function ListingCard({ l, showFav = true }) {
   const img = l.photos && l.photos[0] ? photoURL(l, l.photos[0], "400x400") : null;
   const sold = l.status === "sold";
   return (
-    <div className={"lcard" + (sold ? " is-sold" : "")}>
+    <div className={"lcard" + (sold ? " is-sold" : "") + (l.featured && !sold ? " is-featured" : "")}>
       <Link href={`/listing/${l.id}`} style={{ textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column" }}>
         <div className="ph">
           {img ? <img src={img} alt={l.title} loading="lazy" width="400" height="400" /> : <div className="noimg" aria-hidden="true">{(l.title || "?").trim()[0]?.toUpperCase()}</div>}
-          {sold ? <span className="badge sold">Sold</span> : l.condition === "new" ? <span className="badge">New</span> : null}
+          {sold ? <span className="badge sold">Sold</span> : l.featured ? <span className="badge featured">Featured</span> : l.condition === "new" ? <span className="badge">New</span> : null}
         </div>
         <div className="body">
           <div className="price">
@@ -19,7 +19,7 @@ export default function ListingCard({ l, showFav = true }) {
             {l.negotiable && !l.is_free ? <span className="tag">Neg.</span> : null}
           </div>
           <div className="title">{l.title}</div>
-          <div className="meta">{TOWN_LABEL[l.town] || "Zambia"}{l.area ? ", " + l.area : ""} · {ago(l.created)}</div>
+          <div className="meta">{TOWN_LABEL[l.town] || "Zambia"}{l.area ? ", " + l.area : ""} · {ago(l.refreshed_at || l.created)}</div>
         </div>
       </Link>
       {showFav ? <div className="fav"><FavButton listingId={l.id} compact /></div> : null}

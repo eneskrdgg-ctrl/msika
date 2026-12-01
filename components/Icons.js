@@ -8,6 +8,7 @@ export const HeartIcon = ({ filled, ...p }) => (<svg {...base} {...p}><path d="M
 export const PhoneIcon = (p) => (<svg {...base} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>);
 export const ShareIcon = (p) => (<svg {...base} {...p}><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>);
 export const FlagIcon = (p) => (<svg {...base} {...p}><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>);
+export const ChatIcon = (p) => (<svg {...base} {...p}><path d="M4 5h16v11H9l-5 4Z" /></svg>);
 export const FilterIcon = (p) => (<svg {...base} {...p}><path d="M4 6h16M7 12h10M10 18h4" /></svg>);
 export const WhatsAppIcon = (p) => (
   <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...p}>

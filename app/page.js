@@ -2,27 +2,17 @@ import Link from "next/link";
 import ListingCard from "@/components/ListingCard";
 import LoadMore from "@/components/LoadMore";
 import Filters from "@/components/Filters";
+import ResultsMap from "@/components/ResultsMap";
+import RecentlyViewed from "@/components/RecentlyViewed";
 import { MarketStall } from "@/components/Icons";
-import { fetchListings } from "@/lib/pb";
-import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL } from "@/lib/labels";
+import { fetchListings, fetchFeatured, fetchPopular, fetchSettings } from "@/lib/pb";
+import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL, priceText, listingPoint } from "@/lib/labels";
+import { cleanParams, paramsToQuery } from "@/lib/params";
 
 export const dynamic = "force-dynamic";
 
-function clean(sp) {
-  const s = (k) => (typeof sp[k] === "string" ? sp[k] : "");
-  const p = {};
-  if (s("q").trim()) p.q = s("q").trim().slice(0, 80);
-  if (CATEGORY_LABEL[s("category")]) p.category = s("category");
-  if (TOWN_LABEL[s("town")]) p.town = s("town");
-  if (["new", "low", "high"].includes(s("sort"))) p.sort = s("sort");
-  if (/^\d{1,9}$/.test(s("min"))) p.min = s("min");
-  if (/^\d{1,9}$/.test(s("max"))) p.max = s("max");
-  if (s("free") === "1") p.free = "1";
-  return p;
-}
-
 export async function generateMetadata({ searchParams }) {
-  const p = clean(await searchParams);
+  const p = cleanParams(await searchParams);
   const bits = [p.q ? `“${p.q}”` : null, p.category ? CATEGORY_LABEL[p.category] : null].filter(Boolean).join(" · ");
   const where = p.town ? TOWN_LABEL[p.town] : "Zambia";
   if (!bits && !p.town) return {};
@@ -30,28 +20,32 @@ export async function generateMetadata({ searchParams }) {
 }
 
 function chipHref(p, cat) {
-  const n = new URLSearchParams();
-  for (const [k, v] of Object.entries(p)) if (k !== "category" && v) n.set(k, v);
-  if (cat) n.set("category", cat);
-  const qs = n.toString();
-  return "/" + (qs ? "?" + qs : "");
+  const q = paramsToQuery({ ...p, category: cat || undefined, attrs: cat === p.category ? p.attrs : undefined });
+  return "/" + (q ? "?" + q : "");
 }
 
 export default async function Home({ searchParams }) {
-  const p = clean(await searchParams);
+  const sp = await searchParams;
+  const p = cleanParams(sp);
+  const view = sp.view === "map" ? "map" : "grid";
   let res = null;
   let failed = false;
-  try {
-    res = await fetchListings(p, 1);
-  } catch {
-    failed = true;
-  }
   const filtered = Object.keys(p).some((k) => k !== "sort");
-  const where = p.town ? TOWN_LABEL[p.town] : null;
+  const [r, featured, popular, settings] = await Promise.all([
+    fetchListings(p, 1).catch(() => { failed = true; return null; }),
+    filtered ? Promise.resolve([]) : fetchFeatured(8),
+    filtered ? Promise.resolve([]) : fetchPopular(8),
+    fetchSettings(),
+  ]);
+  res = r;
+  const where = p.town ? TOWN_LABEL[p.town] : p.near ? "near you" : null;
   const total = res ? res.totalItems : 0;
+  const qs = paramsToQuery(p);
+  const pins = res ? res.items.map((l) => { const [lat, lng] = listingPoint(l); return { id: l.id, lat, lng, title: l.title, price: priceText(l) }; }) : [];
 
   return (
     <div className="wrap">
+      {settings.announcement ? <p className="announce" role="status">{settings.announcement}</p> : null}
       <section className="hero">
         <div>
           <div className="eyebrow">Mwaiseni · Welcome</div>
@@ -67,27 +61,42 @@ export default async function Home({ searchParams }) {
         ))}
       </nav>
 
-      <Filters key={JSON.stringify(p)} params={p} />
+      <Filters key={qs} params={p} view={view} />
+
+      {!filtered && featured.length ? (
+        <section className="section" style={{ paddingTop: "var(--space-2)" }}>
+          <h2 style={{ fontSize: "var(--text-h3)" }}>Featured</h2>
+          <div className="grid">{featured.map((l) => <ListingCard key={l.id} l={l} />)}</div>
+        </section>
+      ) : null}
+
+      {!filtered ? <RecentlyViewed /> : null}
 
       <div className="results-head">
         <h2 style={{ fontSize: "var(--text-h3)" }}>
           {p.q ? <>Results for “{p.q}”</> : p.category ? CATEGORY_LABEL[p.category] : "Latest in Zambia"}
-          {where ? <> in {where}</> : null}
+          {where ? <> {p.near ? "" : "in "}{where}</> : null}
         </h2>
-        {res && filtered ? <span className="muted small">{total.toLocaleString("en-US")} {total === 1 ? "item" : "items"}</span> : null}
+        <div className="row">
+          {res && filtered ? <span className="muted small">{total.toLocaleString("en-US")} {total === 1 ? "item" : "items"}</span> : null}
+          <div className="seg" role="group" aria-label="View">
+            <Link href={"/" + (qs ? "?" + qs : "")} aria-current={view === "grid" ? "true" : undefined}>Grid</Link>
+            <Link href={"/?" + (qs ? qs + "&" : "") + "view=map"} aria-current={view === "map" ? "true" : undefined}>Map</Link>
+          </div>
+        </div>
       </div>
 
       {failed ? (
         <div className="empty" role="alert">
           <h2>The market is waking up</h2>
           <p>We couldn't load listings just now. Refresh the page in a few seconds.</p>
-          <Link className="btn" href={chipHref(p, p.category || "")}>Try again</Link>
+          <Link className="btn" href={"/" + (qs ? "?" + qs : "")}>Try again</Link>
         </div>
       ) : res.items.length === 0 ? (
         filtered ? (
           <div className="empty">
             <h2>Nothing here yet.</h2>
-            <p>Try another town or category — or be the first to post one.</p>
+            <p>Try another town or category — or save this search and we'll show you when something new comes in.</p>
             <Link className="btn btn-primary" href="/sell">Post a listing</Link>
           </div>
         ) : (
@@ -98,6 +107,11 @@ export default async function Home({ searchParams }) {
             <Link className="btn btn-primary" href="/sell">Sell something</Link>
           </div>
         )
+      ) : view === "map" ? (
+        <>
+          <ResultsMap pins={pins} />
+          <p className="small muted" style={{ marginTop: "var(--space-1)" }}>Showing the {res.items.length} newest results. Pins show the seller's area, not an exact address.</p>
+        </>
       ) : (
         <>
           <div className="grid">
@@ -113,6 +127,13 @@ export default async function Home({ searchParams }) {
           {res.items.length <= 8 ? <SellBanner /> : null}
         </>
       )}
+
+      {!filtered && popular.length >= 4 ? (
+        <section className="section">
+          <h2 style={{ fontSize: "var(--text-h3)" }}>Popular right now</h2>
+          <div className="grid">{popular.map((l) => <ListingCard key={l.id} l={l} />)}</div>
+        </section>
+      ) : null}
     </div>
   );
 }

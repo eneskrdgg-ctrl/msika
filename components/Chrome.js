@@ -4,7 +4,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useAuth, signOut, toast } from "@/lib/client";
 import { avatarURL } from "@/lib/pb";
-import { SearchIcon, PlusIcon, HomeIcon, UserIcon, HeartIcon } from "./Icons";
+import { SearchIcon, PlusIcon, HomeIcon, UserIcon, HeartIcon, ChatIcon } from "./Icons";
+import { useUnread } from "@/lib/chat";
 
 export function Avatar({ user, size }) {
   const src = avatarURL(user);
@@ -42,12 +43,14 @@ export function SearchBox() {
 
 export function AccountNav() {
   const { user, ready } = useAuth();
+  const unread = useUnread();
   const pathname = usePathname();
   const ref = useRef(null);
   const router = useRouter();
   useEffect(() => { if (ref.current) ref.current.open = false; }, [pathname]);
   return (
     <nav className="header-nav" aria-label="Main">
+      {user ? <Link className="navlink hide-sm" href="/messages" aria-current={pathname.startsWith("/messages") ? "page" : undefined}>Messages{unread ? <span className="count" aria-label={`${unread} unread`}>{unread}</span> : null}</Link> : null}
       <Link className="navlink hide-sm" href="/saved" aria-current={pathname === "/saved" ? "page" : undefined}>Saved</Link>
       <Link className="btn btn-primary hide-sm-only" href="/sell"><PlusIcon /> Sell</Link>
       {!ready ? null : user ? (
@@ -55,6 +58,7 @@ export function AccountNav() {
           <summary aria-label="Your account"><Avatar user={user} /><span className="hide-sm-only" style={{ fontWeight: 600, maxWidth: 120, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{user.name || "Account"}</span></summary>
           <div className="menu">
             <Link href="/account">My listings</Link>
+            <Link href="/messages">Messages{unread ? ` (${unread})` : ""}</Link>
             <Link href="/account/profile">Edit profile</Link>
             <Link href="/saved">Saved</Link>
             <Link href={`/seller/${user.id}`}>My public page</Link>
@@ -71,11 +75,12 @@ export function AccountNav() {
 export function TabBar() {
   const pathname = usePathname() || "/";
   const { user } = useAuth();
+  const unread = useUnread();
   const cur = (p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)) ? "page" : undefined;
   return (
     <nav className="tabbar" aria-label="Quick links">
       <Link href="/" aria-current={cur("/")}><HomeIcon />Home</Link>
-      <Link href="/?focus=search" onClick={(e) => { const el = document.getElementById("site-search"); if (el && pathname === "/") { e.preventDefault(); el.focus(); } }}><SearchIcon />Search</Link>
+      <Link href={user ? "/messages" : "/signin?next=/messages"} aria-current={cur("/messages")}><span className="ico"><ChatIcon />{unread ? <span className="count">{unread}</span> : null}</span>Chats</Link>
       <Link href="/sell" className="sell" aria-current={cur("/sell")}><span className="plus"><PlusIcon /></span>Sell</Link>
       <Link href="/saved" aria-current={cur("/saved")}><HeartIcon />Saved</Link>
       <Link href={user ? "/account" : "/signin"} aria-current={cur("/account") || cur("/signin")}><UserIcon />Me</Link>
@@ -100,4 +105,26 @@ export function FocusSearch() {
     if (sp.get("focus") === "search") document.getElementById("site-search")?.focus();
   }, [sp]);
   return null;
+}
+
+export function PWA() {
+  const [prompt, setPrompt] = useState(null);
+  const [hidden, setHidden] = useState(true);
+  useEffect(() => {
+    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") navigator.serviceWorker.register("/sw.js").catch(() => {});
+    let dismissed = false;
+    try { dismissed = localStorage.getItem("msika:install-dismissed") === "1"; } catch {}
+    const on = (e) => { e.preventDefault(); setPrompt(e); if (!dismissed) setHidden(false); };
+    window.addEventListener("beforeinstallprompt", on);
+    return () => window.removeEventListener("beforeinstallprompt", on);
+  }, []);
+  if (!prompt || hidden) return null;
+  return (
+    <div className="install" role="dialog" aria-label="Install Msika">
+      <img src="/logo-mark.svg" alt="" width="32" height="32" />
+      <span><strong>Get the Msika app</strong><br /><span className="small muted">Free, fast and uses little data.</span></span>
+      <button type="button" className="btn btn-primary btn-sm" onClick={async () => { prompt.prompt(); try { await prompt.userChoice; } catch {} setPrompt(null); }}>Install</button>
+      <button type="button" className="close" aria-label="Not now" onClick={() => { setHidden(true); try { localStorage.setItem("msika:install-dismissed", "1"); } catch {} }}>×</button>
+    </div>
+  );
 }

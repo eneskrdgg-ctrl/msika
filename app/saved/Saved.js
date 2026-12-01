@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/client";
 import { getPB, errorMessage } from "@/lib/pb";
 import ListingCard from "@/components/ListingCard";
+import SavedSearches from "@/components/SavedSearches";
 
 export default function Saved() {
   const { user, ready } = useAuth();
@@ -51,6 +52,10 @@ export default function Saved() {
           }}>Remove</button>
         </p>
       ) : null}
+      <section className="section">
+        <h2 style={{ fontSize: "var(--text-h3)" }}>Saved searches</h2>
+        <SavedSearches userId={user.id} />
+      </section>
     </div>
   );
 }

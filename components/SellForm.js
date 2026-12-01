@@ -3,7 +3,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth, compressPhoto, toast } from "@/lib/client";
 import { getPB, photoURL, errorMessage } from "@/lib/pb";
-import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL } from "@/lib/labels";
+import dynamic from "next/dynamic";
+import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, ATTRS, cleanAttrs, TOWN_COORDS, pbDate, youtubeId } from "@/lib/labels";
+import { fetchSettings } from "@/lib/pb";
+const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="map skel" style={{ height: 240, aspectRatio: "auto" }} /> });
 
 const MAX = 3;
 
@@ -16,7 +19,11 @@ export default function SellForm({ editId }) {
   const [pics, setPics] = useState([]); // { file, url }
   const [picNote, setPicNote] = useState("");
   const [busyPic, setBusyPic] = useState(false);
-  const [f, setF] = useState({ title: "", category: "", condition: "good", price: "", is_free: false, negotiable: false, town: "", area: "", description: "" });
+  const [f, setF] = useState({ title: "", category: "", condition: "good", price: "", is_free: false, negotiable: false, town: "", area: "", description: "", video_url: "" });
+  const [attrs, setAttrs] = useState({});
+  const [pin, setPin] = useState(null);
+  const [showMap, setShowMap] = useState(false);
+  const [needsApproval, setNeedsApproval] = useState(false);
   const [errors, setErrors] = useState({});
   const [formErr, setFormErr] = useState("");
   const [saving, setSaving] = useState(false);
@@ -25,6 +32,7 @@ export default function SellForm({ editId }) {
   useEffect(() => {
     if (user && !editId) setF((x) => ({ ...x, town: x.town || user.town || "" }));
   }, [user, editId]);
+  useEffect(() => { fetchSettings().then((st) => setNeedsApproval(!!st.require_approval)); }, []);
 
   useEffect(() => {
     if (!editId || !ready) return;
@@ -33,7 +41,10 @@ export default function SellForm({ editId }) {
       if (r.seller !== user.id) { setNotAllowed(true); return; }
       setExisting(r);
       setKeep(r.photos || []);
-      setF({ title: r.title, category: r.category, condition: r.condition, price: r.is_free ? "" : String(r.price ?? ""), is_free: !!r.is_free, negotiable: !!r.negotiable, town: r.town, area: r.area || "", description: r.description || "" });
+      setF({ title: r.title, category: r.category, condition: r.condition, price: r.is_free ? "" : String(r.price ?? ""), is_free: !!r.is_free, negotiable: !!r.negotiable, town: r.town, area: r.area || "", description: r.description || "", video_url: r.video_url || "" });
+      setAttrs(r.attrs && typeof r.attrs === "object" ? r.attrs : {});
+      const tc = TOWN_COORDS[r.town];
+      if ((r.lat || r.lng) && !(tc && tc[0] === r.lat && tc[1] === r.lng)) { setPin([r.lat, r.lng]); setShowMap(true); }
     }).catch(() => setNotAllowed(true)).finally(() => setLoading(false));
   }, [editId, ready, user]);
 
@@ -88,6 +99,7 @@ export default function SellForm({ editId }) {
     if (!f.category) e.category = "Choose a category.";
     if (!f.town) e.town = "Choose your town.";
     if (!f.is_free && !(/^\d{1,9}$/.test(String(f.price).replace(/[,\s]/g, "")))) e.price = "Add a price, or choose Free.";
+    if (f.video_url.trim() && !youtubeId(f.video_url)) e.video_url = "Paste a YouTube link, e.g. https://youtu.be/…";
     return e;
   }
 
@@ -110,6 +122,11 @@ export default function SellForm({ editId }) {
     fd.append("town", f.town);
     fd.append("area", f.area.trim());
     fd.append("description", f.description.trim());
+    fd.append("attrs", JSON.stringify(cleanAttrs(f.category, attrs)));
+    fd.append("video_url", f.video_url.trim() && youtubeId(f.video_url) ? "https://youtu.be/" + youtubeId(f.video_url) : "");
+    const at = pin || TOWN_COORDS[f.town] || TOWN_COORDS.other;
+    fd.append("lat", String(at[0]));
+    fd.append("lng", String(at[1]));
     try {
       let rec;
       if (existing) {
@@ -121,6 +138,8 @@ export default function SellForm({ editId }) {
       } else {
         fd.append("seller", user.id);
         fd.append("status", "active");
+        fd.append("refreshed_at", pbDate(Date.now() - 2000));
+        if (needsApproval) fd.append("pending", "true");
         pics.forEach((p) => fd.append("photos", p.file));
         rec = await pb.collection("listings").create(fd);
       }
@@ -142,12 +161,12 @@ export default function SellForm({ editId }) {
     const share = "https://wa.me/?text=" + encodeURIComponent(`${done.title} for sale on Msika: ${url}`);
     return (
       <div className="narrow card stack" style={{ textAlign: "center", alignItems: "center" }}>
-        <h1 style={{ fontSize: "var(--text-h2)" }}>{existing ? "Your changes are saved." : "Your item is live."}</h1>
-        <p className="muted">Share it on WhatsApp to sell faster.</p>
+        <h1 style={{ fontSize: "var(--text-h2)" }}>{existing ? "Your changes are saved." : done.pending ? "Thanks! We'll check your item soon." : "Your item is live."}</h1>
+        <p className="muted">{done.pending ? "New listings are checked before they go public. You'll see it in My listings meanwhile." : "Share it on WhatsApp to sell faster."}</p>
         <div className="row" style={{ justifyContent: "center" }}>
           <a className="btn btn-primary" href={share} target="_blank" rel="noopener">Share on WhatsApp</a>
           <Link className="btn" href={`/listing/${done.id}`}>View listing</Link>
-          {!existing ? <button type="button" className="btn btn-ghost" onClick={() => { setDone(null); setPics([]); setKeep([]); setF({ title: "", category: "", condition: "good", price: "", is_free: false, negotiable: false, town: f.town, area: f.area, description: "" }); }}>Post another</button> : null}
+          {!existing ? <button type="button" className="btn btn-ghost" onClick={() => { setDone(null); setPics([]); setKeep([]); setF({ title: "", category: "", condition: "good", price: "", is_free: false, negotiable: false, town: f.town, area: f.area, description: "", video_url: "" }); setAttrs({}); }}>Post another</button> : null}
         </div>
       </div>
     );
@@ -207,6 +226,28 @@ export default function SellForm({ editId }) {
         </div>
       </div>
 
+
+      {f.category && ATTRS[f.category] ? (
+        <fieldset className="card stack" style={{ padding: "var(--space-2)" }}>
+          <legend className="label" style={{ padding: "0 var(--space-1)" }}>Details</legend>
+          <div className="two">
+            {ATTRS[f.category].map((d) => (
+              <div className="field" key={d.key}>
+                <label htmlFor={"at-" + d.key}>{d.label}</label>
+                {d.type === "select" ? (
+                  <select id={"at-" + d.key} value={attrs[d.key] || ""} onChange={(e) => setAttrs({ ...attrs, [d.key]: e.target.value })}>
+                    <option value="">—</option>
+                    {d.options.map((o) => <option key={o} value={o}>{o}</option>)}
+                  </select>
+                ) : (
+                  <input id={"at-" + d.key} inputMode={d.type === "number" ? "numeric" : undefined} value={attrs[d.key] ?? ""} placeholder={d.placeholder || ""} maxLength={60} onChange={(e) => setAttrs({ ...attrs, [d.key]: e.target.value })} />
+                )}
+              </div>
+            ))}
+          </div>
+          <span className="help">Optional, but buyers find items faster when these are filled in.</span>
+        </fieldset>
+      ) : null}
       <div className="two">
         <div className="field">
           <label htmlFor="s-price">Price (K)</label>
@@ -239,6 +280,32 @@ export default function SellForm({ editId }) {
         <textarea id="s-desc" maxLength={3000} value={f.description} onChange={set("description")} placeholder="Tell buyers about it: how old it is, any faults, what comes with it." />
       </div>
 
+
+      <div className="field">
+        <span className="label">Location on the map (optional)</span>
+        {showMap ? (
+          <>
+            <MapView mode="pick" center={TOWN_COORDS[f.town] || TOWN_COORDS.other} zoom={12} value={pin} onPick={setPin} height={240} label="Tap the map to mark your area" />
+            <span className="help">Tap your neighbourhood — not your house. Buyers only see an approximate circle.</span>
+            <div className="row">
+              {pin ? <button type="button" className="btn btn-sm btn-ghost" onClick={() => setPin(null)}>Remove pin</button> : null}
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => {
+                if (!navigator.geolocation) return;
+                navigator.geolocation.getCurrentPosition((p) => setPin([+p.coords.latitude.toFixed(3), +p.coords.longitude.toFixed(3)]), () => {}, { timeout: 8000 });
+              }}>Use my location</button>
+            </div>
+          </>
+        ) : (
+          <button type="button" className="btn btn-sm" onClick={() => setShowMap(true)}>Add on the map</button>
+        )}
+      </div>
+
+      <div className="field">
+        <label htmlFor="s-video">YouTube video (optional)</label>
+        <input id="s-video" type="url" inputMode="url" value={f.video_url} onChange={set("video_url")} placeholder="https://youtu.be/…" aria-invalid={!!errors.video_url} />
+        {errors.video_url ? <span className="err">{errors.video_url}</span> : <span className="help">Show the item working — great for cars, phones and electronics.</span>}
+      </div>
+      {needsApproval && !existing ? <p className="notice">New listings are checked by Msika before they go public.</p> : null}
       <div className="notice">
         {user.phone && waLink(user.phone) ? <>Buyers will contact you on <strong className="phone">{prettyPhone(user.phone)}</strong>. <Link href="/account/profile">Change</Link></>
           : <>Add your WhatsApp number so buyers can reach you. <Link href="/account/profile">Add number</Link></>}

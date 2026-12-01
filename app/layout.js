@@ -3,14 +3,15 @@ import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AccountNav, SearchBox, TabBar, Toaster, FocusSearch } from "@/components/Chrome";
+import { AccountNav, SearchBox, TabBar, Toaster, FocusSearch, PWA } from "@/components/Chrome";
 import { SITE_URL, CATEGORIES, TOWNS } from "@/lib/labels";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Msika — Buy & sell second-hand in Zambia", template: "%s | Msika" },
   description: "Free classifieds for Zambia. Find phones, furniture, cars, clothes and more in your town, priced in Kwacha. Contact sellers directly on WhatsApp.",
-  icons: { icon: [{ url: "/logo-mark.svg", type: "image/svg+xml" }] },
+  icons: { icon: [{ url: "/logo-mark.svg", type: "image/svg+xml" }], apple: [{ url: "/pwa-icon/180" }] },
+  appleWebApp: { capable: true, title: "Msika", statusBarStyle: "default" },
   openGraph: { siteName: "Msika", type: "website", locale: "en_ZM" },
   twitter: { card: "summary_large_image" },
 };
@@ -54,6 +55,7 @@ export default function RootLayout({ children }) {
               <ul>
                 <li><Link href="/about">About</Link></li>
                 <li><Link href="/safety">Safety tips</Link></li>
+                <li><Link href="/blog">Blog</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
               </ul>
             </div>
@@ -82,6 +84,7 @@ export default function RootLayout({ children }) {
         </footer>
         <TabBar />
         <Toaster />
+        <PWA />
         <Suspense fallback={null}><FocusSearch /></Suspense>
       </body>
     </html>

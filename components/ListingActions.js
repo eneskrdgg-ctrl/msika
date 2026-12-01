@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth, toast, copyText, viewerId } from "@/lib/client";
 import { getPB, errorMessage } from "@/lib/pb";
-import { kwacha, waLink, telLink, prettyPhone, firstName, REPORT_REASONS, SITE_URL } from "@/lib/labels";
+import { kwacha, waLink, telLink, prettyPhone, firstName, REPORT_REASONS, SITE_URL, pbDate, daysLeft, parseDate, RENEW_AFTER_HOURS } from "@/lib/labels";
+import { openConversation } from "@/lib/chat";
 import FavButton from "./FavButton";
 import { WhatsAppIcon, PhoneIcon, ShareIcon, FlagIcon } from "./Icons";
 
@@ -15,7 +16,16 @@ export default function ListingActions({ listing, seller }) {
   const url = `${SITE_URL}/listing/${listing.id}`;
   const numRef = useRef(null);
   const [confirmDel, setConfirmDel] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    try {
+      const k = "msika:recent";
+      const ids = JSON.parse(localStorage.getItem(k) || "[]").filter((x) => x !== listing.id);
+      localStorage.setItem(k, JSON.stringify([listing.id, ...ids].slice(0, 20)));
+    } catch {}
+  }, [listing.id]);
 
   useEffect(() => {
     const v = viewerId();
@@ -33,9 +43,10 @@ export default function ListingActions({ listing, seller }) {
     const sold = listing.status === "sold";
     return (
       <div className="stack">
-        <p className="small muted">This is your listing.</p>
+        <p className="small muted">This is your listing.{listing.pending ? " It's waiting for approval and isn't public yet." : daysLeft(listing) > 0 ? ` It stays up for ${daysLeft(listing)} more ${daysLeft(listing) === 1 ? "day" : "days"}.` : " It has expired — renew it to show it again."}</p>
         <div className="row">
           <Link className="btn" href={`/sell/${listing.id}/edit`}>Edit</Link>
+          <RenewButton listing={listing} onDone={() => router.refresh()} />
           <button type="button" className="btn" disabled={busy} onClick={async () => {
             setBusy(true);
             try {
@@ -62,6 +73,7 @@ export default function ListingActions({ listing, seller }) {
   }
 
   const phone = seller && seller.phone;
+  const expired = daysLeft(listing) <= 0;
   const msg = `Hi ${firstName(seller && seller.name) || "there"}, I saw your "${listing.title}" on Msika${listing.is_free ? "" : " for " + kwacha(listing.price)}. Is it still available? ${url}`;
   const wa = phone ? waLink(phone, msg) : null;
   const tel = phone ? telLink(phone) : null;
@@ -76,9 +88,17 @@ export default function ListingActions({ listing, seller }) {
 
   return (
     <div className="stack">
-      {listing.status === "sold" ? null : wa ? (
+      {listing.status === "sold" || expired ? null : (
+        <button type="button" className="btn btn-primary btn-block" disabled={opening} onClick={async () => {
+          if (!user) { toast("Sign in to message the seller"); router.push("/signin?next=" + encodeURIComponent(`/listing/${listing.id}`)); return; }
+          setOpening(true);
+          try { const cid = await openConversation(listing, user.id); router.push(`/messages/${cid}`); }
+          catch (e) { toast(errorMessage(e, "Couldn't open the chat. Try again.")); setOpening(false); }
+        }}>{opening ? "Opening chat…" : "Message seller"}</button>
+      )}
+      {listing.status === "sold" || expired ? null : wa ? (
         <>
-          <a className="btn btn-primary btn-block" href={wa} target="_blank" rel="noopener"><WhatsAppIcon /> Chat on WhatsApp</a>
+          <a className="btn btn-block" href={wa} target="_blank" rel="noopener"><WhatsAppIcon style={{ color: "#25D366" }} /> Chat on WhatsApp</a>
           <div className="row" style={{ justifyContent: "space-between" }}>
             <span className="phone" ref={numRef}>{prettyPhone(phone)}</span>
             <div className="row">
@@ -157,5 +177,28 @@ function ReportButton({ listingId, userId }) {
         </div>
       </dialog>
     </>
+  );
+}
+
+export function RenewButton({ listing, onDone, small }) {
+  const [busy, setBusy] = useState(false);
+  const last = parseDate(listing.refreshed_at) || parseDate(listing.created);
+  const waitMs = last + RENEW_AFTER_HOURS * 3600000 - Date.now();
+  const can = waitMs <= 0;
+  const left = daysLeft(listing);
+  return (
+    <button type="button" className={"btn" + (small ? " btn-sm" : "")} disabled={busy || !can}
+      title={can ? "Move to the top and keep it up for another 60 days" : "You can renew once a day"}
+      onClick={async () => {
+        setBusy(true);
+        try {
+          await getPB().collection("listings").update(listing.id, { refreshed_at: pbDate(Date.now() - 2000) });
+          toast(left <= 0 ? "Listing is live again" : "Moved to the top");
+          onDone && onDone();
+        } catch (e) { toast(errorMessage(e)); }
+        finally { setBusy(false); }
+      }}>
+      {left <= 0 ? "Renew" : can ? "Move to top" : `Renew in ${Math.ceil(waitMs / 3600000)} h`}
+    </button>
   );
 }
