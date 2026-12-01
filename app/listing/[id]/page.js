@@ -5,7 +5,7 @@ import Gallery from "@/components/Gallery";
 import ListingActions from "@/components/ListingActions";
 import { Avatar } from "@/components/Chrome";
 import { fetchListing, fetchViews, fetchRating, getPB, photoURL, withRetry, publicBase, LIST_FIELDS } from "@/lib/pb";
-import { CATEGORY_LABEL, CONDITION_LABEL, TOWN_LABEL, priceText, ago, memberSince, SITE_URL, ATTRS, daysLeft, listingPoint, youtubeId } from "@/lib/labels";
+import { CATEGORY_LABEL, CONDITION_LABEL, TOWN_LABEL, priceText, ago, memberSince, SITE_URL, ATTRS, daysLeft, listingPoint, youtubeId, SUBCAT_LABEL } from "@/lib/labels";
 import ListingMap from "@/components/ListingMap";
 import MemberDescription from "@/components/MemberDescription";
 import DetailTabs from "@/components/DetailTabs";
@@ -87,7 +87,7 @@ export default async function ListingPage({ params }) {
     <div className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav className="small muted" aria-label="Breadcrumb" style={{ paddingTop: "var(--space-2)" }}>
-        <Link href="/">Home</Link> · <Link href={`/?category=${l.category}`}>{CATEGORY_LABEL[l.category]}</Link> · <Link href={`/?category=${l.category}&town=${l.town}`}>{town}</Link>
+        <Link href="/">Home</Link> · <Link href={`/?category=${l.category}`}>{CATEGORY_LABEL[l.category]}</Link>{SUBCAT_LABEL[l.subcategory] ? <> · <Link href={`/?category=${l.category}&sub=${l.subcategory}`}>{SUBCAT_LABEL[l.subcategory]}</Link></> : null} · <Link href={`/?category=${l.category}&town=${l.town}`}>{town}</Link>
       </nav>
       <h1 className="d-title">{l.title}</h1>
       <div className="detail-top">
@@ -103,7 +103,7 @@ export default async function ListingPage({ params }) {
             <tbody>
               <tr><th scope="row">Listing no.</th><td className="listing-no">{l.id.toUpperCase()}</td></tr>
               <tr><th scope="row">Posted</th><td>{new Date(String(l.refreshed_at || l.created).replace(" ", "T")).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} <span className="muted">({ago(l.refreshed_at || l.created)})</span></td></tr>
-              <tr><th scope="row">Category</th><td><Link href={`/?category=${l.category}`}>{CATEGORY_LABEL[l.category]}</Link></td></tr>
+              <tr><th scope="row">Category</th><td><Link href={`/?category=${l.category}`}>{CATEGORY_LABEL[l.category]}</Link>{SUBCAT_LABEL[l.subcategory] ? <> › <Link href={`/?category=${l.category}&sub=${l.subcategory}`}>{SUBCAT_LABEL[l.subcategory]}</Link></> : null}</td></tr>
               <tr><th scope="row">Condition</th><td>{CONDITION_LABEL[l.condition]}</td></tr>
               {attrs.map((d) => (
                 <tr key={d.key}><th scope="row">{d.label}</th><td>{d.key === "mileage" ? Number(l.attrs[d.key]).toLocaleString("en-US") + " km" : String(l.attrs[d.key])}</td></tr>

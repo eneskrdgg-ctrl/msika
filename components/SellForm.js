@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth, compressPhoto, toast, usePhone } from "@/lib/client";
 import { getPB, photoURL, errorMessage } from "@/lib/pb";
 import dynamic from "next/dynamic";
-import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, ATTRS, cleanAttrs, TOWN_COORDS, pbDate, youtubeId } from "@/lib/labels";
+import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, ATTRS, cleanAttrs, TOWN_COORDS, pbDate, youtubeId, SUBCATS, SUBCAT_PARENT } from "@/lib/labels";
 import { fetchSettings } from "@/lib/pb";
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="map skel" style={{ height: 240, aspectRatio: "auto" }} /> });
 
@@ -30,7 +30,7 @@ export default function SellForm({ editId }) {
   const [pics, setPics] = useState([]); // { file, url }
   const [picNote, setPicNote] = useState("");
   const [busyPic, setBusyPic] = useState(false);
-  const [f, setF] = useState({ title: "", category: "", condition: "good", price: "", is_free: false, negotiable: false, town: "", area: "", description: "", video_url: "" });
+  const [f, setF] = useState({ title: "", category: "", subcategory: "", condition: "good", price: "", is_free: false, negotiable: false, town: "", area: "", description: "", video_url: "" });
   const [attrs, setAttrs] = useState({});
   const [pin, setPin] = useState(null);
   const [showMap, setShowMap] = useState(false);
@@ -52,7 +52,7 @@ export default function SellForm({ editId }) {
       if (r.seller !== user.id) { setNotAllowed(true); return; }
       setExisting(r);
       setKeep(r.photos || []);
-      setF({ title: r.title, category: r.category, condition: r.condition, price: r.is_free ? "" : String(r.price ?? ""), is_free: !!r.is_free, negotiable: !!r.negotiable, town: r.town, area: r.area || "", description: "", video_url: r.video_url || "" });
+      setF({ title: r.title, category: r.category, subcategory: r.subcategory || "", condition: r.condition, price: r.is_free ? "" : String(r.price ?? ""), is_free: !!r.is_free, negotiable: !!r.negotiable, town: r.town, area: r.area || "", description: "", video_url: r.video_url || "" });
       getPB().collection("listing_details").getOne(r.id, { fields: "description" }).then((d) => setF((x) => ({ ...x, description: d.description || "" }))).catch(() => {});
       setAttrs(r.attrs && typeof r.attrs === "object" ? r.attrs : {});
       const tc = TOWN_COORDS[r.town];
@@ -109,6 +109,7 @@ export default function SellForm({ editId }) {
     if (total < 1) e.photos = "Add at least one photo.";
     if (f.title.trim().length < 3) e.title = "Add a title of at least 3 letters.";
     if (!f.category) e.category = "Choose a category.";
+    else if ((SUBCATS[f.category] || []).length && !f.subcategory) e.subcategory = "Choose the type.";
     if (!f.town) e.town = "Choose your town.";
     if (!f.is_free && !(/^\d{1,9}$/.test(String(f.price).replace(/[,\s]/g, "")))) e.price = "Add a price, or choose Free.";
     if (f.video_url.trim() && !youtubeId(f.video_url)) e.video_url = "Paste a YouTube link, e.g. https://youtu.be/…";
@@ -127,6 +128,7 @@ export default function SellForm({ editId }) {
     const fd = new FormData();
     fd.append("title", f.title.trim());
     fd.append("category", f.category);
+    fd.append("subcategory", SUBCAT_PARENT[f.subcategory] === f.category ? f.subcategory : "");
     fd.append("condition", f.condition);
     fd.append("price", f.is_free ? "0" : String(parseInt(String(f.price).replace(/[,\s]/g, ""), 10)));
     fd.append("is_free", f.is_free ? "true" : "false");
@@ -160,7 +162,7 @@ export default function SellForm({ editId }) {
     } catch (ex) {
       const data = ex && ex.response && ex.response.data;
       const fe = {};
-      if (data) for (const k of ["title", "category", "condition", "price", "town", "area", "description", "photos"]) if (data[k] && data[k].message) fe[k] = k === "photos" ? "That photo is too big or not a picture. Try another one." : data[k].message;
+      if (data) for (const k of ["title", "category", "subcategory", "condition", "price", "town", "area", "description", "photos"]) if (data[k] && data[k].message) fe[k] = k === "photos" ? "That photo is too big or not a picture. Try another one." : data[k].message;
       setErrors(fe);
       setFormErr(ex && ex.status === 429 ? "You're posting a lot. Please wait a bit and try again." : Object.keys(fe).length ? "Check the highlighted fields." : errorMessage(ex, "Couldn't save your listing. Check your connection and try again."));
     } finally {
@@ -178,7 +180,7 @@ export default function SellForm({ editId }) {
         <div className="row" style={{ justifyContent: "center" }}>
           <a className="btn btn-primary" href={share} target="_blank" rel="noopener">Share on WhatsApp</a>
           <Link className="btn" href={`/listing/${done.id}`}>View listing</Link>
-          {!existing ? <button type="button" className="btn btn-ghost" onClick={() => { setDone(null); setPics([]); setKeep([]); setF({ title: "", category: "", condition: "good", price: "", is_free: false, negotiable: false, town: f.town, area: f.area, description: "", video_url: "" }); setAttrs({}); }}>Post another</button> : null}
+          {!existing ? <button type="button" className="btn btn-ghost" onClick={() => { setDone(null); setPics([]); setKeep([]); setF({ title: "", category: "", subcategory: "", condition: "good", price: "", is_free: false, negotiable: false, town: f.town, area: f.area, description: "", video_url: "" }); setAttrs({}); }}>Post another</button> : null}
         </div>
       </div>
     );
@@ -224,12 +226,22 @@ export default function SellForm({ editId }) {
       <div className="two">
         <div className="field">
           <label htmlFor="s-cat">Category</label>
-          <select id="s-cat" value={f.category} onChange={set("category")} aria-invalid={!!errors.category}>
+          <select id="s-cat" value={f.category} onChange={(e) => setF({ ...f, category: e.target.value, subcategory: "" })} aria-invalid={!!errors.category}>
             <option value="">Choose…</option>
             {CATEGORIES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
           {errors.category ? <span className="err">{errors.category}</span> : null}
         </div>
+        {(SUBCATS[f.category] || []).length ? (
+          <div className="field">
+            <label htmlFor="s-sub">Type</label>
+            <select id="s-sub" value={f.subcategory} onChange={set("subcategory")} aria-invalid={!!errors.subcategory}>
+              <option value="">Choose…</option>
+              {SUBCATS[f.category].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
+            {errors.subcategory ? <span className="err">{errors.subcategory}</span> : null}
+          </div>
+        ) : null}
         <div className="field">
           <label htmlFor="s-cond">Condition</label>
           <select id="s-cond" value={f.condition} onChange={set("condition")}>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CATEGORIES, ATTRS, TOWNS } from "@/lib/labels";
+import { CATEGORIES, TOWNS, SUBCATS } from "@/lib/labels";
 import { paramsToQuery } from "@/lib/params";
 import CategoryIcon from "./CategoryIcon";
 
@@ -29,10 +29,9 @@ export function MobileCategoryList({ counts = {} }) {
 /** Phone browse: shortcut chips for the current category (types/brands, then towns). */
 export function MobileQuickLinks({ params }) {
   if (!params.category) return null;
-  const quick = (ATTRS[params.category] || []).find((d) => d.type === "select" && d.filter);
   const links = [];
-  if (quick) for (const o of quick.options) links.push([o, href({ category: params.category, attrs: { [quick.key]: o } }), params.attrs && params.attrs[quick.key] === o]);
-  for (const t of ["lusaka", "kitwe", "ndola", "livingstone", "kabwe", "chingola"]) links.push([TOWN_LABEL[t], href({ category: params.category, town: t }), params.town === t]);
+  for (const [sv, sl] of SUBCATS[params.category] || []) links.push([sl, href({ category: params.category, sub: sv }), params.sub === sv]);
+  for (const t of ["lusaka", "kitwe", "ndola", "livingstone", "kabwe", "chingola"]) links.push(["in " + TOWN_LABEL[t], href({ category: params.category, sub: params.sub, town: t }), params.town === t]);
   return (
     <nav className="chips mobile-only" aria-label="Shortcuts">
       <Link className="chip" href={href({})}>‹ All categories</Link>

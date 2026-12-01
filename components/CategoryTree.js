@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CATEGORIES, ATTRS, TOWNS } from "@/lib/labels";
+import { CATEGORIES, TOWNS, SUBCATS } from "@/lib/labels";
 import { paramsToQuery } from "@/lib/params";
 
 const TOP_TOWNS = ["lusaka", "kitwe", "ndola", "livingstone", "kabwe"];
@@ -23,7 +23,7 @@ export default function CategoryTree({ counts = {}, current = {} }) {
           </Link>
         </li>
         {CATEGORIES.map(([v, label]) => {
-          const quick = (ATTRS[v] || []).find((d) => d.type === "select" && d.filter);
+          const subs = SUBCATS[v] || [];
           const open = current.category === v;
           return (
             <li key={v}>
@@ -33,12 +33,12 @@ export default function CategoryTree({ counts = {}, current = {} }) {
                   {counts[v] ? <span className="n">{counts[v].toLocaleString("en-US")}</span> : null}
                 </summary>
                 <ul className="sub">
-                  <li><Link href={href({ category: v })} aria-current={open && !current.attrs && !current.town ? "true" : undefined}>All in {label}</Link></li>
-                  {quick ? quick.options.map((o) => (
-                    <li key={o}><Link href={href({ category: v, attrs: { [quick.key]: o } })} aria-current={open && current.attrs && current.attrs[quick.key] === o ? "true" : undefined}>{o}</Link></li>
-                  )) : null}
+                  <li><Link href={href({ category: v })} aria-current={open && !current.sub && !current.town ? "true" : undefined}>All in {label}</Link></li>
+                  {subs.map(([sv, sl]) => (
+                    <li key={sv}><Link href={href({ category: v, sub: sv })} aria-current={open && current.sub === sv ? "true" : undefined}>{sl}</Link></li>
+                  ))}
                   {TOP_TOWNS.map((t) => (
-                    <li key={t}><Link className="muted" href={href({ category: v, town: t })} aria-current={open && current.town === t && !current.attrs ? "true" : undefined}>in {TOWN_LABEL[t]}</Link></li>
+                    <li key={t}><Link className="muted" href={href({ category: v, sub: open ? current.sub : undefined, town: t })} aria-current={open && current.town === t ? "true" : undefined}>in {TOWN_LABEL[t]}</Link></li>
                   ))}
                 </ul>
               </details>

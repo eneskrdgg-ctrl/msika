@@ -10,7 +10,7 @@ import ResultsMap from "@/components/ResultsMap";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { MarketStall } from "@/components/Icons";
 import { fetchListings, fetchFeatured, fetchPopular, fetchSettings, fetchCategoryCounts } from "@/lib/pb";
-import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL, priceText, listingPoint } from "@/lib/labels";
+import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL, SUBCAT_LABEL, priceText, listingPoint } from "@/lib/labels";
 import { cleanParams, paramsToQuery } from "@/lib/params";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +29,7 @@ function chipHref(p, cat) {
 }
 
 function resultsTitle(p) {
-  const what = p.q ? `“${p.q}”` : p.category ? CATEGORY_LABEL[p.category] : "All listings";
+  const what = p.q ? `“${p.q}”` : p.sub ? SUBCAT_LABEL[p.sub] : p.category ? CATEGORY_LABEL[p.category] : "All listings";
   const where = p.town ? ` in ${TOWN_LABEL[p.town]}` : p.near ? " near you" : "";
   return what + where;
 }

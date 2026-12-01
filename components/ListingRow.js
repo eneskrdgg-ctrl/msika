@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { photoURL } from "@/lib/pb";
-import { priceText, TOWN_LABEL, ATTRS, CONDITION_LABEL, parseDate } from "@/lib/labels";
+import { priceText, TOWN_LABEL, ATTRS, CONDITION_LABEL, SUBCAT_LABEL, parseDate } from "@/lib/labels";
 import FavButton from "./FavButton";
 
 function shortDate(s) {
@@ -21,7 +21,7 @@ export default function ListingRow({ l }) {
         <span className="lrow-ph">{img ? <img src={img} alt="" loading="lazy" width="120" height="96" /> : <span className="noimg" aria-hidden="true">{(l.title || "?")[0]}</span>}</span>
         <span className="lrow-main">
           <span className="lrow-title">{l.featured ? <span className="badge-inline featured">Featured</span> : null}{l.title}</span>
-          <span className="lrow-specs muted small">{[CONDITION_LABEL[l.condition], ...specs].filter(Boolean).join(" · ")}</span>
+          <span className="lrow-specs muted small">{[SUBCAT_LABEL[l.subcategory], CONDITION_LABEL[l.condition], ...specs].filter(Boolean).join(" · ")}</span>
         </span>
         <span className="lrow-price price">{priceText(l)}{l.negotiable && !l.is_free ? <span className="tag">Neg.</span> : null}</span>
         <span className="lrow-place small"><span>{TOWN_LABEL[l.town] || "Zambia"}</span>{l.area ? <span className="muted">{l.area}</span> : null}</span>

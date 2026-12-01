@@ -14,6 +14,8 @@ const P = {
   farming: "M12 22V10M12 10c0-4 3-7 7-7 0 4-3 7-7 7ZM12 14c0-3-2-6-6-6 0 3 2 6 6 6Z",
   books: "M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z",
   music_games: "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+  property: "M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6",
+  livestock: "M7 8c-2 0-3-2-3-4 2 0 3 1 4 2M17 8c2 0 3-2 3-4-2 0-3 1-4 2M7 8h10l1 6a6 6 0 0 1-12 0zM10 13h.01M14 13h.01M10 17h4",
   other: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
 };
 export default function CategoryIcon({ cat, size = 22 }) {

@@ -17,7 +17,7 @@ export default function Filters({ params, view }) {
   const defs = (params.category && ATTRS[params.category] || []).filter((d) => d.filter);
 
   function build() {
-    const p = { q: params.q, category: params.category, sort: params.sort, near: params.near };
+    const p = { q: params.q, category: params.category, sub: params.sub, sort: params.sort, near: params.near };
     if (town) p.town = town;
     if (min) p.min = String(min).replace(/\D/g, "");
     if (max) p.max = String(max).replace(/\D/g, "");
@@ -37,7 +37,7 @@ export default function Filters({ params, view }) {
   }
   function clear() {
     setTown(""); setMin(""); setMax(""); setFree(false); setCond(""); setDays(""); setAttrs({});
-    const qs = paramsToQuery({ q: params.q, category: params.category });
+    const qs = paramsToQuery({ q: params.q, category: params.category, sub: params.sub });
     router.push("/" + (qs ? "?" + qs : ""));
     document.documentElement.classList.remove("side-open");
   }

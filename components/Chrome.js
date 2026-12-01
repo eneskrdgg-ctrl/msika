@@ -62,6 +62,7 @@ export function AccountNav() {
             <Link href="/account/profile">Edit profile</Link>
             <Link href="/saved">Saved</Link>
             <Link href={`/seller/${user.id}`}>My public page</Link>
+            {user.is_admin ? <Link href="/admin">Admin</Link> : null}
             <button type="button" onClick={() => { signOut(); toast("Signed out"); router.push("/"); }}>Sign out</button>
           </div>
         </details>
