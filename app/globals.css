@@ -491,6 +491,7 @@ dialog.sheet::backdrop { background: var(--color-scrim); }
   .drawer-open .drawer { transform: none; visibility: visible; }
   .drawer-open .drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 105; background: var(--color-scrim); }
   .drawer-open body { overflow: hidden; }
+  .drawer-open .tabbar { display: none; }
 }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--space-1); border-bottom: 1px solid var(--color-line); }
 .drawer-head .close { font-size: 28px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: var(--color-text); }
