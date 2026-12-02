@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.getmsika.twa",
+      "sha256_cert_fingerprints": ["A7:F3:BF:9A:EB:AD:CC:49:01:B1:C2:2F:68:47:E5:30:62:58:0B:6F:69:C6:FB:2F:FE:90:EF:C3:4E:E0:6D:E0"]
+    }
+  }
+]
