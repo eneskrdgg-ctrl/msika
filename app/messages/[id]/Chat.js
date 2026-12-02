@@ -88,6 +88,7 @@ export default function Chat({ id }) {
         .then(() => fetch("/server/notify", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + pb.authStore.token }, body: JSON.stringify({ conversation: id }) }))
         .catch(() => {});
     } catch (ex) {
+      if (ex && ex.status === 400 && !user.verified && !user.phone_verified) { window.location.href = "/verify"; return; }
       toast(ex && ex.status === 429 ? "You're sending a lot of messages. Wait a minute." : errorMessage(ex, "Couldn't send. Try again."));
     } finally {
       setBusy(false);

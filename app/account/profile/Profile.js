@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useAuth, toast, signOut, compressPhoto, fetchPhone, savePhone } from "@/lib/client";
 import { getPB, errorMessage } from "@/lib/pb";
 import { TOWNS, normalisePhone, prettyPhone } from "@/lib/labels";
+import VerifyPhone from "@/components/VerifyPhone";
 import { Avatar } from "@/components/Chrome";
 
 export default function Profile() {
@@ -51,7 +52,7 @@ export default function Profile() {
       const pb = getPB();
       const rec = await pb.collection("users").update(user.id, fd);
       pb.authStore.save(pb.authStore.token, rec);
-      await savePhone(user.id, phone ? "+" + normalisePhone(phone) : "");
+      if (!user.phone_verified) await savePhone(user.id, phone ? "+" + normalisePhone(phone) : "");
       setAvatar(null);
       toast("Profile saved.");
     } catch (ex) {
@@ -94,8 +95,9 @@ export default function Profile() {
       </div>
       <div className="field">
         <label htmlFor="p-phone">Phone / WhatsApp</label>
-        <input id="p-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 097 123 4567" maxLength={20} />
-        <span className="help">Shown on your listings to signed-in members, so buyers can reach you.</span>
+        <input id="p-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 097 123 4567" maxLength={20} readOnly={!!user.phone_verified} />
+        <span className="help">{user.phone_verified ? "Verified with WhatsApp. To change it, verify the new number below." : "Shown on your listings to signed-in members, so buyers can reach you."}</span>
+        <VerifyPhone />
       </div>
       <div className="field">
         <label htmlFor="p-town">Town</label>

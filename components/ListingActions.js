@@ -99,7 +99,7 @@ export default function ListingActions({ listing, seller }) {
           if (!user) { toast("Sign in to message the seller"); router.push("/signin?next=" + encodeURIComponent(`/listing/${listing.id}`)); return; }
           setOpening(true);
           try { const cid = await openConversation(listing, user.id); router.push(`/messages/${cid}`); }
-          catch (e) { toast(errorMessage(e, "Couldn't open the chat. Try again.")); setOpening(false); }
+          catch (e) { if (e && e.status === 400 && !user.verified && !user.phone_verified) { router.push("/verify"); return; } toast(errorMessage(e, "Couldn't open the chat. Try again.")); setOpening(false); }
         }}>{opening ? "Opening chat…" : "Message seller"}</button>
       )}
       {listing.status === "sold" || expired ? null : phone === null ? <p className="small muted">Loading contact details…</p> : wa ? (

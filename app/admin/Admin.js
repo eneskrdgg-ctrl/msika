@@ -209,6 +209,7 @@ function Users({ me }) {
                 <div className="admin-flags small">
                   {u.is_admin ? <span className="tag">Admin</span> : null}
                   {u.trusted ? <span className="tag">Trusted</span> : null}
+                  {u.phone_verified ? <span className="tag">Phone ✓</span> : null}
                   {u.banned ? <span className="tag">Banned</span> : null}
                   {!u.verified ? <span className="tag">Email not confirmed</span> : null}
                 </div>
@@ -240,13 +241,14 @@ function Settings() {
   async function save(e) {
     e.preventDefault();
     setBusy(true);
-    try { setS(await call("updateSettings", { data: { require_approval: !!s.require_approval, announcement: s.announcement || "" } })); toast("Settings saved"); }
+    try { setS(await call("updateSettings", { data: { require_approval: !!s.require_approval, require_verified: !!s.require_verified, announcement: s.announcement || "" } })); toast("Settings saved"); }
     catch (err) { toast(err.message); }
     setBusy(false);
   }
   return (
     <form className="card stack" onSubmit={save} style={{ maxWidth: 560 }}>
       <label className="check"><input type="checkbox" checked={!!s.require_approval} onChange={(e) => setS({ ...s, require_approval: e.target.checked })} /> New listings wait for approval before they go live</label>
+      <label className="check"><input type="checkbox" checked={!!s.require_verified} onChange={(e) => setS({ ...s, require_verified: e.target.checked })} /> Members must verify their phone (WhatsApp) or email before posting or messaging</label>
       <div className="field">
         <label htmlFor="ad-ann">Announcement bar</label>
         <input id="ad-ann" maxLength={300} value={s.announcement || ""} onChange={(e) => setS({ ...s, announcement: e.target.value })} placeholder="Shown at the top of the home page. Leave empty to hide." />

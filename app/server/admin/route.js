@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 const ID = /^[a-z0-9]{15}$/;
 const LISTING_FIELDS = "id,title,price,is_free,town,category,subcategory,status,hidden,pending,featured,created,refreshed_at,seller,photos,collectionId,expand.seller.id,expand.seller.name";
-const USER_FIELDS = "id,name,email,town,banned,trusted,is_admin,created,verified";
+const USER_FIELDS = "id,name,email,town,banned,trusted,is_admin,created,verified,phone_verified";
 
 async function whoIs(req) {
   const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
@@ -98,6 +98,7 @@ export async function POST(req) {
       case "updateSettings": {
         const data = {};
         if (typeof b.data?.require_approval === "boolean") data.require_approval = b.data.require_approval;
+        if (typeof b.data?.require_verified === "boolean") data.require_verified = b.data.require_verified;
         if (typeof b.data?.announcement === "string") data.announcement = b.data.announcement.trim().slice(0, 300);
         const S = admin.collection("settings");
         const cur = (await S.getList(1, 1)).items[0];

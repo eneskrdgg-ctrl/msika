@@ -11,7 +11,7 @@ import MemberDescription from "@/components/MemberDescription";
 import { publicDescription } from "@/lib/server/details";
 import { HIDDEN } from "@/lib/contactMask";
 import DetailTabs from "@/components/DetailTabs";
-import { Stars, TrustedBadge } from "@/components/Badges";
+import { Stars, TrustedBadge, PhoneBadge } from "@/components/Badges";
 
 export const dynamic = "force-dynamic";
 
@@ -127,6 +127,7 @@ export default async function ListingPage({ params }) {
               <div>
                 {seller ? <Link href={`/seller/${seller.id}`}>{seller.name || "Seller"}</Link> : <strong>Seller</strong>}
                 {seller && seller.trusted ? <TrustedBadge /> : null}
+                {seller && seller.phone_verified ? <div><PhoneBadge /></div> : null}
                 {rating.count ? <div><Stars value={rating.avg} /> <span className="small muted">{rating.avg.toFixed(1)} · {rating.count} {rating.count === 1 ? "review" : "reviews"}</span></div> : null}
                 <div className="small muted">{seller && seller.town ? TOWN_LABEL[seller.town] + " · " : ""}{seller ? "Member since " + memberSince(seller.created) : ""}</div>
                 {seller ? <Link className="small" href={`/seller/${seller.id}`}>See all their items</Link> : null}

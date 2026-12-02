@@ -11,6 +11,9 @@ export function Stars({ value = 0, size = 16 }) {
     </span>
   );
 }
+export function PhoneBadge() {
+  return <span className="phone-ok" title="This member verified their phone number with WhatsApp"><span aria-hidden="true">✓</span> Phone verified</span>;
+}
 export function TrustedBadge() {
   return (
     <span className="trusted" title="Msika has checked this seller">

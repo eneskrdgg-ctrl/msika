@@ -1,0 +1,59 @@
+// WhatsApp Cloud API webhook.
+// GET: Meta's one-time subscription check. POST: incoming messages; "MSIKA 123456" verifies the sender's number.
+import { getAdmin } from "@/lib/server/admin";
+import { signatureOk, waReply, waConfigured } from "@/lib/server/whatsapp";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(req) {
+  const u = new URL(req.url);
+  if (u.searchParams.get("hub.mode") === "subscribe" && process.env.WA_VERIFY_TOKEN && u.searchParams.get("hub.verify_token") === process.env.WA_VERIFY_TOKEN) {
+    return new Response(u.searchParams.get("hub.challenge") || "", { status: 200 });
+  }
+  return new Response("Forbidden", { status: 403 });
+}
+
+const nowPb = () => new Date().toISOString().replace("T", " ");
+
+async function handle(admin, msg) {
+  const from = String(msg.from || "").replace(/\D/g, "");
+  if (!from) return;
+  const text = msg.type === "text" ? String(msg.text?.body || "") : "";
+  const m = text.match(/\b(\d{6})\b/);
+  if (!m) {
+    await waReply(from, "Hi from Msika 👋 This number is only for checking phone numbers. To chat with a seller, use the Messages page on getmsika.com.");
+    return;
+  }
+  const C = admin.collection("phone_codes");
+  const hit = await C.getList(1, 1, { filter: admin.filter("code = {:c} && expires >= {:n}", { c: m[1], n: nowPb() }), sort: "-created" });
+  const rec = hit.items[0];
+  if (!rec) {
+    await waReply(from, "That code didn't work or has expired. Tap \"Verify with WhatsApp\" on getmsika.com again to get a new one.");
+    return;
+  }
+  const phone = "+" + from;
+  const U = admin.collection("users");
+  // One number belongs to one account: un-verify anyone else who verified this number before.
+  // (Filter on the number alone: the host's firewall blocks "x = .. && id != ..".)
+  const others = await U.getFullList({ filter: admin.filter("verified_phone = {:p}", { p: phone }), fields: "id" });
+  for (const o of others) if (o.id !== rec.user) await U.update(o.id, { phone_verified: false, verified_phone: "" });
+  await U.update(rec.user, { phone_verified: true, verified_phone: phone });
+  const K = admin.collection("contacts");
+  try { await K.update(rec.user, { phone }); } catch { await K.create({ id: rec.user, user: rec.user, phone }).catch(() => {}); }
+  const all = await C.getFullList({ filter: admin.filter("user = {:u}", { u: rec.user }), fields: "id" });
+  for (const c of all) await C.delete(c.id).catch(() => {});
+  await waReply(from, "✅ Your phone number is verified on Msika. You can go back to the site now.");
+}
+
+export async function POST(req) {
+  const raw = await req.text();
+  if (!waConfigured() || !signatureOk(raw, req.headers.get("x-hub-signature-256"))) return new Response("Forbidden", { status: 403 });
+  let body = {};
+  try { body = JSON.parse(raw); } catch { return new Response("ok"); }
+  const admin = await getAdmin().catch(() => null);
+  if (!admin) return new Response("retry", { status: 503 });
+  for (const entry of body.entry || []) for (const ch of entry.changes || []) for (const msg of ch.value?.messages || []) {
+    try { await handle(admin, msg); } catch (e) { console.error("wa webhook:", e && e.status, e && JSON.stringify(e.response || e.message)); }
+  }
+  return new Response("ok");
+}

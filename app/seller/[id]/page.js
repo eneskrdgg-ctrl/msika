@@ -5,7 +5,7 @@ import { Avatar } from "@/components/Chrome";
 import { fetchUser, fetchRating, getPB, withRetry, publicBase, LIST_FIELDS } from "@/lib/pb";
 import { TOWN_LABEL, memberSince, waLink, SITE_URL } from "@/lib/labels";
 import { WhatsAppIcon } from "@/components/Icons";
-import { Stars, TrustedBadge } from "@/components/Badges";
+import { Stars, TrustedBadge, PhoneBadge } from "@/components/Badges";
 import ReviewForm from "@/components/ReviewForm";
 import SellerContact from "@/components/SellerContact";
 import { ago } from "@/lib/labels";
@@ -56,6 +56,7 @@ export default async function SellerPage({ params }) {
           <h1 style={{ fontSize: "var(--text-h2)" }}>{name}</h1>
           <div className="row">
             {u.trusted ? <TrustedBadge /> : null}
+            {u.phone_verified ? <PhoneBadge /> : null}
             {rating.count ? <span><Stars value={rating.avg} /> <span className="small muted">{rating.avg.toFixed(1)} · {rating.count} {rating.count === 1 ? "review" : "reviews"}</span></span> : <span className="small muted">No reviews yet</span>}
           </div>
           <p className="small muted">

@@ -6,8 +6,8 @@
       "rules": {
         "list": "id = @request.auth.id",
         "view": "",
-        "create": "@request.body.banned:isset = false && @request.body.trusted:isset = false && @request.body.is_admin:isset = false && @request.body.website = \"\"",
-        "update": "id = @request.auth.id && @request.body.banned:isset = false && @request.body.trusted:isset = false && @request.body.is_admin:isset = false",
+        "create": "@request.body.banned:isset = false && @request.body.trusted:isset = false && @request.body.is_admin:isset = false && @request.body.website = \"\" && @request.body.phone_verified:isset = false && @request.body.verified_phone:isset = false",
+        "update": "id = @request.auth.id && @request.body.banned:isset = false && @request.body.trusted:isset = false && @request.body.is_admin:isset = false && @request.body.phone_verified:isset = false && @request.body.verified_phone:isset = false",
         "delete": "id = @request.auth.id",
         "auth": "banned = false"
       },
@@ -66,6 +66,17 @@
         {
           "name": "is_admin",
           "type": "bool"
+        },
+        {
+          "name": "phone_verified",
+          "type": "bool"
+        },
+        {
+          "name": "verified_phone",
+          "type": "text",
+          "max": 20,
+          "pattern": "^[0-9+ ]*$",
+          "hidden": true
         }
       ],
       "authOptions": {
@@ -82,7 +93,7 @@
       "rules": {
         "list": "(hidden = false && pending = false && seller.banned = false) || seller = @request.auth.id",
         "view": "(hidden = false && pending = false && seller.banned = false) || seller = @request.auth.id",
-        "create": "@request.auth.id != \"\" && @request.auth.banned = false && @request.body.seller = @request.auth.id && @request.body.hidden:isset = false && @request.body.featured:isset = false && @request.body.refreshed_at != \"\" && @request.body.refreshed_at <= @now && ((@request.body.pending:isset = false && @collection.settings.require_approval ?= false) || (@request.body.pending = true && @collection.settings.require_approval ?= true))",
+        "create": "@request.auth.id != \"\" && @request.auth.banned = false && @request.body.seller = @request.auth.id && @request.body.hidden:isset = false && @request.body.featured:isset = false && @request.body.refreshed_at != \"\" && @request.body.refreshed_at <= @now && ((@request.body.pending:isset = false && @collection.settings.require_approval ?= false) || (@request.body.pending = true && @collection.settings.require_approval ?= true)) && (@collection.settings.require_verified ?= false || @request.auth.verified = true || @request.auth.phone_verified = true)",
         "update": "seller = @request.auth.id && @request.auth.banned = false && @request.body.seller:changed = false && @request.body.hidden:isset = false && @request.body.featured:isset = false && @request.body.pending:isset = false && (@request.body.refreshed_at:isset = false || @request.body.refreshed_at <= @now)",
         "delete": "seller = @request.auth.id"
       },
@@ -569,6 +580,10 @@
           "name": "announcement",
           "type": "text",
           "max": 300
+        },
+        {
+          "name": "require_verified",
+          "type": "bool"
         }
       ],
       "seed": [
@@ -583,7 +598,7 @@
       "rules": {
         "list": "buyer = @request.auth.id || seller = @request.auth.id",
         "view": "buyer = @request.auth.id || seller = @request.auth.id",
-        "create": "@request.auth.id != \"\" && @request.body.buyer = @request.auth.id && @request.body.seller = @request.body.listing.seller && @request.body.seller != @request.auth.id",
+        "create": "@request.auth.id != \"\" && @request.body.buyer = @request.auth.id && @request.body.seller = @request.body.listing.seller && @request.body.seller != @request.auth.id && (@collection.settings.require_verified ?= false || @request.auth.verified = true || @request.auth.phone_verified = true)",
         "update": "(buyer = @request.auth.id || seller = @request.auth.id) && @request.body.listing:changed = false && @request.body.buyer:changed = false && @request.body.seller:changed = false && (@request.body.last_sender:isset = false || @request.body.last_sender = @request.auth.id)",
         "delete": null
       },
@@ -652,7 +667,7 @@
       "rules": {
         "list": "conversation.buyer = @request.auth.id || conversation.seller = @request.auth.id",
         "view": "conversation.buyer = @request.auth.id || conversation.seller = @request.auth.id",
-        "create": "@request.auth.id != \"\" && @request.body.sender = @request.auth.id && (@request.body.conversation.buyer = @request.auth.id || @request.body.conversation.seller = @request.auth.id)",
+        "create": "@request.auth.id != \"\" && @request.body.sender = @request.auth.id && (@request.body.conversation.buyer = @request.auth.id || @request.body.conversation.seller = @request.auth.id) && (@collection.settings.require_verified ?= false || @request.auth.verified = true || @request.auth.phone_verified = true)",
         "update": null,
         "delete": null
       },
@@ -841,8 +856,8 @@
       "rules": {
         "list": "id = @request.auth.id",
         "view": "@request.auth.id != \"\"",
-        "create": "@request.auth.id != \"\" && @request.body.id = @request.auth.id && @request.body.user = @request.auth.id",
-        "update": "id = @request.auth.id && @request.body.user:changed = false",
+        "create": "@request.auth.id != \"\" && @request.body.id = @request.auth.id && @request.body.user = @request.auth.id && (@request.auth.phone_verified = false || @request.body.phone:isset = false)",
+        "update": "id = @request.auth.id && @request.body.user:changed = false && (@request.auth.phone_verified = false || @request.body.phone:isset = false)",
         "delete": "id = @request.auth.id"
       },
       "fields": [
@@ -882,6 +897,36 @@
           "name": "description",
           "type": "text",
           "max": 3000
+        }
+      ]
+    },
+    {
+      "name": "phone_codes",
+      "type": "base",
+      "rules": {
+        "list": null,
+        "view": null,
+        "create": null,
+        "update": null,
+        "delete": null
+      },
+      "fields": [
+        {
+          "name": "user",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "max": 20,
+          "pattern": "^[0-9+ ]*$"
+        },
+        {
+          "name": "expires",
+          "type": "date"
         }
       ]
     }

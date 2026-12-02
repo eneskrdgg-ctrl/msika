@@ -558,3 +558,10 @@ dialog.sheet::backdrop { background: var(--color-scrim); }
 .m-subs { font-size: var(--text-small); color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .m-dir .m-chev { padding-right: var(--space-2); }
 @media (max-width: 767px) { .welcome { display: none; } }
+.btn-wa { background: #1FA855; border-color: #1FA855; color: #FFFFFF; }
+.btn-wa:hover { background: #1FA855; filter: brightness(1.06); }
+.verify-wa { display: grid; gap: var(--space-1); padding: var(--space-2); border: var(--border); border-radius: var(--radius-card); background: var(--color-surface); }
+.verify-wa.compact { padding: 0; border: 0; background: none; }
+.verified-line { color: var(--color-ok); font-weight: 600; }
+.phone-ok { display: inline-flex; align-items: center; gap: 4px; color: var(--color-ok); font-size: var(--text-small); font-weight: 600; }
+.linklike { border: 0; background: none; padding: 0; color: var(--color-link); text-decoration: underline; font: inherit; cursor: pointer; }

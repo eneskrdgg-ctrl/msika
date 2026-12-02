@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, attrsFor, cleanAttrs, TOWN_COORDS, pbDate, youtubeId, SUBCATS, SUBCAT_PARENT } from "@/lib/labels";
 import { fetchSettings } from "@/lib/pb";
 import { hasContact } from "@/lib/contactMask";
+import VerifyGate from "./VerifyGate";
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="map skel" style={{ height: 240, aspectRatio: "auto" }} /> });
 
 const MAX = 3;
@@ -36,6 +37,7 @@ export default function SellForm({ editId }) {
   const [pin, setPin] = useState(null);
   const [showMap, setShowMap] = useState(false);
   const [needsApproval, setNeedsApproval] = useState(false);
+  const [needsVerify, setNeedsVerify] = useState(false);
   const [errors, setErrors] = useState({});
   const [formErr, setFormErr] = useState("");
   const [saving, setSaving] = useState(false);
@@ -44,7 +46,7 @@ export default function SellForm({ editId }) {
   useEffect(() => {
     if (user && !editId) setF((x) => ({ ...x, town: x.town || user.town || "" }));
   }, [user, editId]);
-  useEffect(() => { fetchSettings().then((st) => setNeedsApproval(!!st.require_approval)); }, []);
+  useEffect(() => { fetchSettings().then((st) => { setNeedsApproval(!!st.require_approval); setNeedsVerify(!!st.require_verified); }); }, []);
 
   useEffect(() => {
     if (!editId || !ready) return;
@@ -72,6 +74,9 @@ export default function SellForm({ editId }) {
         <Link className="btn btn-primary" href={"/signin?next=" + encodeURIComponent(editId ? `/sell/${editId}/edit` : "/sell")}>Sign in or join</Link>
       </div>
     );
+  }
+  if (needsVerify && !editId && !user.verified && !user.phone_verified) {
+    return <VerifyGate what="post a listing" />;
   }
   if (notAllowed) {
     return (
