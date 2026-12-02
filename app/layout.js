@@ -4,6 +4,7 @@ import "./globals.css";
 import Link from "next/link";
 import { Suspense } from "react";
 import Drawer from "@/components/Drawer";
+import IdleLogout from "@/components/IdleLogout";
 import { AccountNav, SearchBox, TabBar, Toaster, FocusSearch, PWA } from "@/components/Chrome";
 import { SITE_URL, CATEGORIES, TOWNS } from "@/lib/labels";
 
@@ -87,6 +88,7 @@ export default function RootLayout({ children }) {
         <TabBar />
         <Toaster />
         <PWA />
+        <IdleLogout />
         <Suspense fallback={null}><FocusSearch /></Suspense>
       </body>
     </html>
