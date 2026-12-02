@@ -4,6 +4,7 @@
 import PocketBase from "pocketbase";
 import { getAdmin } from "@/lib/server/admin";
 import { SITE_URL } from "@/lib/labels";
+import { waGraph } from "@/lib/server/whatsapp";
 
 export const dynamic = "force-dynamic";
 
@@ -90,6 +91,19 @@ export async function POST(req) {
           for (const l of mine) await L.update(l.id, { hidden: true });
         }
         return Response.json(u);
+      }
+      case "waCheck": {
+        // WhatsApp health check; with fix: true also subscribes the app to the WhatsApp account's webhooks.
+        const pid = process.env.WA_PHONE_NUMBER_ID;
+        if (!pid || !process.env.WA_TOKEN) return Response.json({ error: "WhatsApp is not set up" }, { status: 503 });
+        const phone = await waGraph(`${pid}?fields=display_phone_number,verified_name,status,name_status,code_verification_status,platform_type,quality_rating,throughput`);
+        const waba = /^\d{5,20}$/.test(String(b.waba || "")) ? String(b.waba) : "";
+        let subscribed = null, fixed = null;
+        if (waba) {
+          if (b.fix) fixed = await waGraph(`${waba}/subscribed_apps`, "POST");
+          subscribed = await waGraph(`${waba}/subscribed_apps`);
+        }
+        return Response.json({ phone, subscribed, fixed });
       }
       case "settings": {
         const r = await admin.collection("settings").getList(1, 1);

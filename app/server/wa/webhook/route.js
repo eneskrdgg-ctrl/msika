@@ -47,9 +47,15 @@ async function handle(admin, msg) {
 
 export async function POST(req) {
   const raw = await req.text();
-  if (!waConfigured() || !signatureOk(raw, req.headers.get("x-hub-signature-256"))) return new Response("Forbidden", { status: 403 });
+  if (!waConfigured()) return new Response("Forbidden", { status: 403 });
+  if (!signatureOk(raw, req.headers.get("x-hub-signature-256"))) {
+    console.error("wa webhook: bad signature (check WA_APP_SECRET)");
+    return new Response("Forbidden", { status: 403 });
+  }
   let body = {};
   try { body = JSON.parse(raw); } catch { return new Response("ok"); }
+  const n = (body.entry || []).reduce((a, e) => a + (e.changes || []).reduce((b, c) => b + (c.value?.messages?.length || 0), 0), 0);
+  console.log("wa webhook: received", n, "message(s)");
   const admin = await getAdmin().catch(() => null);
   if (!admin) return new Response("retry", { status: 503 });
   for (const entry of body.entry || []) for (const ch of entry.changes || []) for (const msg of ch.value?.messages || []) {
