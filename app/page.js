@@ -4,7 +4,7 @@ import ListingRow from "@/components/ListingRow";
 import LoadMore from "@/components/LoadMore";
 import Filters from "@/components/Filters";
 import CategoryTree from "@/components/CategoryTree";
-import { MobileQuickLinks } from "@/components/MobileCategories";
+import { MobileCategoryList, MobileQuickLinks } from "@/components/MobileCategories";
 import ResultsToolbar from "@/components/ResultsToolbar";
 import ResultsMap from "@/components/ResultsMap";
 import RecentlyViewed from "@/components/RecentlyViewed";
@@ -115,6 +115,8 @@ export default async function Home({ searchParams }) {
             </>
           ) : (
             <>
+              <MobileCategoryList counts={counts} />
+
               <section className="welcome">
                 <div>
                   <div className="eyebrow">Mwaiseni · Welcome</div>

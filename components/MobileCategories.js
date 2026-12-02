@@ -6,26 +6,30 @@ import CategoryIcon from "./CategoryIcon";
 const TOWN_LABEL = Object.fromEntries(TOWNS);
 const href = (p) => { const q = paramsToQuery(p); return "/" + (q ? "?" + q : ""); };
 
-/** Phone home: full-width category list with icons and counts. */
-const FIRST = 6;
+// Each category gets its own solid colour circle (Msika palette, not anyone else's).
+const COLORS = ["#E57B1E", "#C8262F", "#0E8A7E", "#5B5BD6", "#0D6B3F", "#8E44AD", "#2F80ED", "#27AE60", "#D35400", "#16A085", "#B7950B", "#C0392B", "#6D4C41", "#1E8449", "#2E86C1", "#7D3C98", "#AF601A", "#566573"];
 
-/** Phone home: the busiest categories first, the rest behind "All categories" so listings stay near the top. */
+/** Phone home: a directory of every category, each with its types listed underneath. */
 export function MobileCategoryList({ counts = {} }) {
-  const order = CATEGORIES.map((c, i) => [c, i]).sort((a, b) => (counts[b[0][0]] || 0) - (counts[a[0][0]] || 0) || a[1] - b[1]);
-  const row = ([[v, label], i]) => (
-    <li key={v}>
-      <Link href={href({ category: v })}>
-        <span className={"m-ico c-" + (i % 4)}><CategoryIcon cat={v} /></span>
-        <span className="m-name">{label}</span>
-        {counts[v] ? <span className="m-n">{counts[v].toLocaleString("en-US")}</span> : null}
-        <span className="m-chev" aria-hidden="true">›</span>
-      </Link>
-    </li>
-  );
   return (
-    <nav className="m-cats mobile-only" aria-label="Categories">
-      <ul>{order.slice(0, FIRST).map(row)}</ul>
-      <button type="button" className="m-all" data-open-drawer="1">All {CATEGORIES.length} categories ›</button>
+    <nav className="m-dir mobile-only" aria-label="Categories">
+      <ul>
+        {CATEGORIES.map(([v, label], i) => {
+          const subs = (SUBCATS[v] || []).map(([, l]) => l).join(", ");
+          return (
+            <li key={v}>
+              <Link href={href({ category: v })}>
+                <span className="m-circle" style={{ background: COLORS[i % COLORS.length] }}><CategoryIcon cat={v} size={24} /></span>
+                <span className="m-text">
+                  <span className="m-title">{label}{counts[v] ? <span className="m-n">{counts[v].toLocaleString("en-US")}</span> : null}</span>
+                  {subs ? <span className="m-subs">{subs}</span> : null}
+                </span>
+                <span className="m-chev" aria-hidden="true">›</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }
