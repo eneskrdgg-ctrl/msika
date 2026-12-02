@@ -25,10 +25,7 @@ export function MobileCategoryList({ counts = {} }) {
   return (
     <nav className="m-cats mobile-only" aria-label="Categories">
       <ul>{order.slice(0, FIRST).map(row)}</ul>
-      <details>
-        <summary>All {CATEGORIES.length} categories ▾</summary>
-        <ul>{order.slice(FIRST).map(row)}</ul>
-      </details>
+      <button type="button" className="m-all" data-open-drawer="1">All {CATEGORIES.length} categories ›</button>
     </nav>
   );
 }

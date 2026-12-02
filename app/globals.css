@@ -479,10 +479,35 @@ dialog.sheet::backdrop { background: var(--color-scrim); }
 .m-cats li + li { border-top: 1px solid var(--color-line); }
 .m-cats a { display: flex; align-items: center; gap: var(--space-2); min-height: 56px; padding: 0 var(--space-2); text-decoration: none; color: var(--color-text); }
 .m-cats a:active { background: var(--color-surface-2); }
-.m-cats details > summary { list-style: none; display: flex; justify-content: center; align-items: center; min-height: 48px; margin-top: var(--space-1); border: var(--border); border-radius: var(--radius-card); background: var(--color-surface); font-weight: 600; color: var(--color-primary); cursor: pointer; }
-.m-cats details > summary::-webkit-details-marker { display: none; }
-.m-cats details[open] > summary { display: none; }
-.m-cats details > ul { margin-top: var(--space-1); }
+.m-cats { flex-direction: column; gap: var(--space-1); }
+.m-all { width: 100%; min-height: 48px; border: var(--border); border-radius: var(--radius-card); background: var(--color-surface); font: inherit; font-weight: 700; color: var(--color-primary); cursor: pointer; }
+
+/* phone menu drawer */
+.menu-btn, .drawer, .drawer-backdrop { display: none; }
+@media (max-width: 767px) {
+  .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border: 0; background: none; color: var(--color-text); border-radius: var(--radius-pill); cursor: pointer; }
+  .menu-btn:active { background: var(--color-surface-2); }
+  .drawer { display: flex; flex-direction: column; gap: var(--space-1); position: fixed; inset: 0 auto 0 0; z-index: 110; width: min(340px, 86vw); height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--color-surface); padding: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--space-2) calc(var(--space-4) + env(safe-area-inset-bottom, 0px)); box-shadow: var(--shadow-hover); transform: translateX(-105%); transition: transform 220ms ease; visibility: hidden; }
+  .drawer-open .drawer { transform: none; visibility: visible; }
+  .drawer-open .drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 105; background: var(--color-scrim); }
+  .drawer-open body { overflow: hidden; }
+}
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--space-1); border-bottom: 1px solid var(--color-line); }
+.drawer-head .close { font-size: 28px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: var(--color-text); }
+.drawer-user { display: flex; gap: var(--space-2); align-items: center; padding: var(--space-1) 0; }
+.drawer-user > div { display: grid; }
+.drawer-join { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); padding-top: var(--space-1); }
+.drawer-sell { margin-top: var(--space-1); }
+.drawer ul { list-style: none; margin: 0; padding: 0; }
+.drawer-cats > li + li { border-top: 1px solid var(--color-line); }
+.drawer-cats summary { list-style: none; display: flex; align-items: center; gap: var(--space-2); min-height: 52px; cursor: pointer; font-weight: 600; }
+.drawer-cats summary::-webkit-details-marker { display: none; }
+.drawer-cats summary .m-name { flex: 1; }
+.drawer-cats summary .chev { color: var(--color-muted); transition: transform 150ms ease; font-size: 20px; }
+.drawer-cats details[open] summary .chev { transform: rotate(90deg); }
+.drawer-cats details ul { padding: 0 0 var(--space-1) 52px; }
+.drawer-cats details a { display: flex; align-items: center; min-height: 40px; text-decoration: none; color: var(--color-text); }
+.drawer-links a, .drawer-links button { display: flex; align-items: center; gap: var(--space-1); width: 100%; min-height: 44px; text-decoration: none; color: var(--color-text); border: 0; background: none; font: inherit; cursor: pointer; padding: 0; }
 .m-ico { width: 36px; height: 36px; border-radius: var(--radius-sm); display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--color-primary) 12%, transparent); color: var(--color-primary); }
 .m-ico.c-1 { background: color-mix(in srgb, var(--color-accent-2) 16%, transparent); color: var(--color-price); }
 .m-ico.c-2 { background: color-mix(in srgb, var(--color-accent-1) 12%, transparent); color: var(--color-accent-1); }

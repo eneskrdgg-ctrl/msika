@@ -3,6 +3,7 @@ import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import Link from "next/link";
 import { Suspense } from "react";
+import Drawer from "@/components/Drawer";
 import { AccountNav, SearchBox, TabBar, Toaster, FocusSearch, PWA } from "@/components/Chrome";
 import { SITE_URL, CATEGORIES, TOWNS } from "@/lib/labels";
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }) {
         <a href="#main" className="sr-only">Skip to content</a>
         <header className="site-header">
           <div className="wrap bar">
+            <Drawer />
             <Link className="logo" href="/" aria-label="Msika home">
               <img src="/logo-mark.svg" alt="" width="32" height="32" />
               Msika
