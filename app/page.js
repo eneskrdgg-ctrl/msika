@@ -4,7 +4,7 @@ import ListingRow from "@/components/ListingRow";
 import LoadMore from "@/components/LoadMore";
 import Filters from "@/components/Filters";
 import CategoryTree from "@/components/CategoryTree";
-import { MobileCategoryList, MobileQuickLinks } from "@/components/MobileCategories";
+import { MobileQuickLinks } from "@/components/MobileCategories";
 import ResultsToolbar from "@/components/ResultsToolbar";
 import ResultsMap from "@/components/ResultsMap";
 import RecentlyViewed from "@/components/RecentlyViewed";
@@ -123,8 +123,6 @@ export default async function Home({ searchParams }) {
                 </div>
                 <Link className="btn btn-primary" href="/sell">Post a free listing</Link>
               </section>
-
-              <MobileCategoryList counts={counts} />
 
               {featured.length ? (
                 <section className="showcase">
