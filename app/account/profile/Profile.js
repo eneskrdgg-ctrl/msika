@@ -4,8 +4,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth, toast, signOut, compressPhoto, fetchPhone, savePhone, checkContact, phoneNotUnique, PHONE_TAKEN } from "@/lib/client";
 import { getPB, errorMessage } from "@/lib/pb";
-import { TOWNS, normalisePhone, prettyPhone } from "@/lib/labels";
+import { TOWNS } from "@/lib/labels";
 import VerifyPhone from "@/components/VerifyPhone";
+import PhoneInput from "@/components/PhoneInput";
+import { joinPhone, splitPhone, DEFAULT_COUNTRY } from "@/lib/countries";
 import { Avatar } from "@/components/Chrome";
 
 export default function Profile() {
@@ -13,6 +15,7 @@ export default function Profile() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [cc, setCc] = useState(DEFAULT_COUNTRY);
   const [town, setTown] = useState("");
   const [avatar, setAvatar] = useState(null);
   const [err, setErr] = useState("");
@@ -23,7 +26,7 @@ export default function Profile() {
   useEffect(() => {
     if (user) {
       setName(user.name || ""); setTown(user.town || ""); setEmailOn(!user.email_off);
-      fetchPhone(user.id).then((p) => setPhone(p ? prettyPhone(p) : ""));
+      fetchPhone(user.id).then((p) => { const sp = splitPhone(p); setCc(sp.iso); setPhone(sp.local); });
     }
   }, [user && user.id]); // eslint-disable-line
 
@@ -41,11 +44,12 @@ export default function Profile() {
     e.preventDefault();
     setErr("");
     if (name.trim().length < 2) { setErr("Add your name."); return; }
-    if (phone && !normalisePhone(phone)) { setErr("Check your phone number, e.g. 097 123 4567."); return; }
+    const full = phone ? joinPhone(cc, phone) : "";
+    if (phone && !full) { setErr("Check your phone number, e.g. 097 123 4567."); return; }
     setBusy(true);
     try {
       if (phone && !user.phone_verified) {
-        const chk = await checkContact({ phone });
+        const chk = await checkContact({ phone: "+" + full });
         if (chk.phone === "taken") { setErr(PHONE_TAKEN); return; }
       }
       const fd = new FormData();
@@ -56,7 +60,7 @@ export default function Profile() {
       const pb = getPB();
       const rec = await pb.collection("users").update(user.id, fd);
       pb.authStore.save(pb.authStore.token, rec);
-      if (!user.phone_verified) await savePhone(user.id, phone ? "+" + normalisePhone(phone) : "");
+      if (!user.phone_verified) await savePhone(user.id, full ? "+" + full : "");
       setAvatar(null);
       toast("Profile saved.");
     } catch (ex) {
@@ -97,10 +101,9 @@ export default function Profile() {
         <label htmlFor="p-name">Name</label>
         <input id="p-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
       </div>
-      <div className="field">
-        <label htmlFor="p-phone">Phone / WhatsApp</label>
-        <input id="p-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 097 123 4567" maxLength={20} readOnly={!!user.phone_verified} />
-        <span className="help">{user.phone_verified ? "Verified with WhatsApp. To change it, verify the new number below." : "Shown on your listings to signed-in members, so buyers can reach you."}</span>
+      <div className="stack" style={{ gap: "var(--space-1)" }}>
+        <PhoneInput id="p-phone" label="Phone / WhatsApp" iso={cc} onIso={setCc} value={phone} onChange={setPhone} readOnly={!!user.phone_verified}
+          help={user.phone_verified ? "Verified with WhatsApp. To change it, verify the new number below." : "Shown on your listings to signed-in members, so buyers can reach you."} />
         <VerifyPhone />
       </div>
       <div className="field">

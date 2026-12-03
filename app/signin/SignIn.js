@@ -5,8 +5,10 @@ import { useEffect, useState } from "react";
 import { ClientResponseError } from "pocketbase";
 import { getPB } from "@/lib/pb";
 import { useAuth, toast, savePhone, checkContact, EMAIL_TAKEN, PHONE_TAKEN } from "@/lib/client";
-import { TOWNS, normalisePhone, passwordMissing, PASSWORD_HINT } from "@/lib/labels";
+import { TOWNS, passwordMissing, PASSWORD_HINT } from "@/lib/labels";
 import PasswordField from "@/components/PasswordField";
+import PhoneInput from "@/components/PhoneInput";
+import { joinPhone, DEFAULT_COUNTRY } from "@/lib/countries";
 import GoogleButton from "@/components/GoogleButton";
 
 function safeNext(n) {
@@ -32,6 +34,7 @@ export default function SignIn() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [cc, setCc] = useState(DEFAULT_COUNTRY);
   const [town, setTown] = useState("");
   const [agree, setAgree] = useState(false);
   const [hp, setHp] = useState("");
@@ -68,12 +71,13 @@ export default function SignIn() {
     if (name.trim().length < 2) { setErr("Add your name so buyers know who you are."); return; }
     if (!/^\S+@\S+\.\S+$/.test(em)) { setErr("Enter a valid email address."); return; }
     if (passwordMissing(password).length) { setErr(PASSWORD_HINT); return; }
-    if (phone && !normalisePhone(phone)) { setErr("Check your phone number, e.g. 097 123 4567."); return; }
+    const full = phone ? joinPhone(cc, phone) : "";
+    if (phone && !full) { setErr("Check your phone number, e.g. 097 123 4567."); return; }
     if (!agree) { setErr("Please agree to the Terms and Privacy policy."); return; }
     setBusy(true);
     const pb = getPB();
     try {
-      const chk = await checkContact({ email: em, ...(phone ? { phone } : {}) });
+      const chk = await checkContact({ email: em, ...(full ? { phone: "+" + full } : {}) });
       if (chk.email === "taken") throw new Error(EMAIL_TAKEN);
       if (chk.email === "invalid") throw new Error("Enter a valid email address.");
       if (chk.phone === "taken") throw new Error(PHONE_TAKEN);
@@ -84,7 +88,7 @@ export default function SignIn() {
         throw ex;
       }
       await pb.collection("users").authWithPassword(em, password);
-      if (phone) { try { await savePhone(pb.authStore.record.id, "+" + normalisePhone(phone)); } catch {} }
+      if (full) { try { await savePhone(pb.authStore.record.id, "+" + full); } catch {} }
       toast("Your account is ready. Mwaiseni!");
       router.replace(next === "/" ? "/sell" : next);
     } catch (ex) {
@@ -116,11 +120,8 @@ export default function SignIn() {
             <input id="a-email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <PasswordField id="a-pass" value={password} onChange={setPassword} />
-          <div className="field">
-            <label htmlFor="a-phone">Phone / WhatsApp (optional)</label>
-            <input id="a-phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 097 123 4567" maxLength={20} />
-            <span className="help">Needed if you want to sell. Only signed-in members can see it. We add +260 for you.</span>
-          </div>
+          <PhoneInput id="a-phone" label="Phone / WhatsApp (optional)" iso={cc} onIso={setCc} value={phone} onChange={setPhone}
+            help="Needed if you want to sell. Only signed-in members can see it." />
           <div className="field">
             <label htmlFor="a-town">Town</label>
             <select id="a-town" value={town} onChange={(e) => setTown(e.target.value)}>

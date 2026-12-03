@@ -876,7 +876,7 @@
           "name": "phone",
           "type": "text",
           "max": 20,
-          "pattern": "^(\\+[0-9]{11,15})?$"
+          "pattern": "^(\\+[0-9]{8,15})?$"
         }
       ],
       "indexes": [

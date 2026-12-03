@@ -573,3 +573,8 @@ dialog.sheet::backdrop { background: var(--color-scrim); }
 .pw-rules { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; font-size: var(--text-small); color: var(--color-muted); }
 .pw-rules li span[aria-hidden] { display: inline-block; width: 1.1em; }
 .pw-rules li.ok { color: var(--color-ok); }
+
+/* phone with country code */
+.phone-row { display: flex; gap: var(--space-1); }
+.phone-row select { flex: 0 0 auto; width: 138px; padding-inline: 10px 26px; text-overflow: ellipsis; }
+.phone-row input { flex: 1 1 auto; min-width: 0; }
