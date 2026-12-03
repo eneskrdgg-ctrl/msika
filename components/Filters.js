@@ -109,7 +109,7 @@ export default function Filters({ params, view }) {
         <div className="panel-body">
           <fieldset className="radios">
             <legend className="sr-only">Date posted</legend>
-            {[["", "Any time"], ["1", "Last 24 hours"], ["7", "Last 7 days"], ["30", "Last 30 days"]].map(([v, l]) => (
+            {[["", "Any time"], ["1", "Last 24 hours"], ["2", "Last 48 hours"], ["7", "Last 7 days"], ["30", "Last 30 days"]].map(([v, l]) => (
               <label className="check" key={v || "any"}><input type="radio" name="f-days" checked={days === v} onChange={() => setDays(v)} /> {l}</label>
             ))}
           </fieldset>

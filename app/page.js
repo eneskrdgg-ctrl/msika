@@ -8,6 +8,8 @@ import { MobileCategoryList, MobileQuickLinks } from "@/components/MobileCategor
 import ResultsToolbar from "@/components/ResultsToolbar";
 import ResultsMap from "@/components/ResultsMap";
 import RecentlyViewed from "@/components/RecentlyViewed";
+import HomeFeeds, { RememberSearch } from "@/components/HomeFeeds";
+import { MSection, MRows, MShowcase, MQuickLinks } from "@/components/HomeSections";
 import { MarketStall } from "@/components/Icons";
 import { fetchListings, fetchFeatured, fetchPopular, fetchSettings, fetchCategoryCounts } from "@/lib/pb";
 import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL, SUBCAT_LABEL, priceText, listingPoint } from "@/lib/labels";
@@ -88,6 +90,7 @@ export default async function Home({ searchParams }) {
             </div>
           ) : browsing ? (
             <>
+              <RememberSearch query={paramsToQuery(p)} />
               <ResultsToolbar params={p} view={view} total={total} title={resultsTitle(p)} />
               {res.items.length === 0 ? (
                 <div className="empty">
@@ -117,6 +120,29 @@ export default async function Home({ searchParams }) {
             <>
               <MobileCategoryList counts={counts} />
 
+              {/* Phone: sahibinden-style sections under the categories. */}
+              <div className="m-home">
+                <MQuickLinks />
+                {res.items.length ? (() => {
+                  const seen = new Set(featured.map((l) => l.id));
+                  const strip = [...featured, ...res.items.filter((l) => !seen.has(l.id))].slice(0, 12);
+                  return (
+                    <MSection title={featured.length ? "Homepage showcase" : "Showcase: latest listings"} more="/?view=grid">
+                      <MShowcase items={strip} />
+                    </MSection>
+                  );
+                })() : null}
+                <HomeFeeds />
+                {popular.length >= 3 ? (
+                  <MSection title="Popular right now"><MRows items={popular.slice(0, 4)} /></MSection>
+                ) : null}
+                {res.items.length ? (
+                  <MSection title="Newest listings" more="/?view=list" moreLabel={`Show all ${total.toLocaleString("en-US")}`}>
+                    <MRows items={res.items.slice(0, 5)} />
+                  </MSection>
+                ) : null}
+              </div>
+
               <section className="welcome">
                 <div>
                   <div className="eyebrow">Mwaiseni · Welcome</div>
@@ -127,13 +153,13 @@ export default async function Home({ searchParams }) {
               </section>
 
               {featured.length ? (
-                <section className="showcase">
+                <section className="showcase desktop-only">
                   <div className="section-head"><h2>Featured</h2></div>
                   <div className="grid">{featured.map((l) => <ListingCard key={l.id} l={l} />)}</div>
                 </section>
               ) : null}
 
-              <section className="showcase">
+              <section className={"showcase" + (res.items.length ? " desktop-only" : "")}>
                 <div className="section-head">
                   <h2>Showcase: latest listings</h2>
                   {res.items.length ? <Link href="/?view=list" className="small">See all {total.toLocaleString("en-US")} →</Link> : null}
@@ -150,10 +176,10 @@ export default async function Home({ searchParams }) {
                 )}
               </section>
 
-              <RecentlyViewed />
+              <div className="desktop-only"><RecentlyViewed /></div>
 
               {popular.length >= 4 ? (
-                <section className="showcase">
+                <section className="showcase desktop-only">
                   <div className="section-head"><h2>Popular right now</h2></div>
                   <div className="grid">{popular.map((l) => <ListingCard key={l.id} l={l} />)}</div>
                 </section>
