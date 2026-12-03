@@ -31,7 +31,7 @@ function CountryPicker({ iso, onPick, onClose }) {
       <button type="button" className={c.iso === iso ? "on" : ""} onClick={() => onPick(c.iso)} aria-current={c.iso === iso ? "true" : undefined}>
         <span className="cc-flag" aria-hidden="true">{c.flag}</span>
         <span className="cc-name">{c.name}</span>
-        <span className="cc-dial">+{c.dial}</span>
+        <span className="cc-dial" translate="no">{"+" + c.dial}</span>
       </button>
     </li>
   );
@@ -70,9 +70,11 @@ export default function PhoneInput({ id, label, help, iso, onIso, value, onChang
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <div className="phone-row">
+      <div className="phone-row" translate="no">
         <button type="button" className="cc-btn" onClick={() => setOpen(true)} disabled={readOnly} aria-haspopup="dialog" aria-label={`Country code: ${c.name} +${c.dial}. Change`}>
-          <span aria-hidden="true">{c.flag}</span> +{c.dial} <span className="cc-caret" aria-hidden="true">▾</span>
+          {/* Own element per country, so browser translation can't leave the old code on screen. */}
+          <span key={c.iso} className="cc-current"><span aria-hidden="true">{c.flag}</span> {"+" + c.dial}</span>
+          <span className="cc-caret" aria-hidden="true">▾</span>
         </button>
         <input id={id} type="tel" autoComplete="tel-national" inputMode="tel" value={value} onChange={(e) => onChange(e.target.value)}
           placeholder={c.iso === "ZM" ? "e.g. 97 123 4567" : "Phone number"} maxLength={20} readOnly={readOnly} />
