@@ -85,6 +85,10 @@
           "identityFields": [
             "email"
           ]
+        },
+        "resetPasswordTemplate": {
+          "subject": "Reset your Msika password",
+          "body": "<p>Hello,</p>\n<p>Someone asked to reset the password for your Msika account. Tap the button below to choose a new one.</p>\n<p>\n  <a class=\"btn\" href=\"{APP_URL}/reset?token={TOKEN}\" target=\"_blank\" rel=\"noopener\">Choose a new password</a>\n</p>\n<p><i>The link works for 30 minutes. If you didn't ask for this, you can ignore this email.</i></p>\n<p>\n  Thanks,<br/>\n  The Msika team\n</p>"
         }
       }
     },

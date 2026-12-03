@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { ClientResponseError } from "pocketbase";
 import { getPB } from "@/lib/pb";
 import { useAuth, toast, savePhone, checkContact, EMAIL_TAKEN, PHONE_TAKEN } from "@/lib/client";
-import { TOWNS, normalisePhone } from "@/lib/labels";
+import { TOWNS, normalisePhone, passwordMissing, PASSWORD_HINT } from "@/lib/labels";
+import PasswordField from "@/components/PasswordField";
 import GoogleButton from "@/components/GoogleButton";
 
 function safeNext(n) {
@@ -66,7 +67,7 @@ export default function SignIn() {
     const em = email.trim().toLowerCase();
     if (name.trim().length < 2) { setErr("Add your name so buyers know who you are."); return; }
     if (!/^\S+@\S+\.\S+$/.test(em)) { setErr("Enter a valid email address."); return; }
-    if (password.length < 8) { setErr("Use at least 8 characters for your password."); return; }
+    if (passwordMissing(password).length) { setErr(PASSWORD_HINT); return; }
     if (phone && !normalisePhone(phone)) { setErr("Check your phone number, e.g. 097 123 4567."); return; }
     if (!agree) { setErr("Please agree to the Terms and Privacy policy."); return; }
     setBusy(true);
@@ -114,11 +115,7 @@ export default function SignIn() {
             <label htmlFor="a-email">Email</label>
             <input id="a-email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
-          <div className="field">
-            <label htmlFor="a-pass">Password</label>
-            <input id="a-pass" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} />
-            <span className="help">At least 8 characters.</span>
-          </div>
+          <PasswordField id="a-pass" value={password} onChange={setPassword} />
           <div className="field">
             <label htmlFor="a-phone">Phone / WhatsApp (optional)</label>
             <input id="a-phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 097 123 4567" maxLength={20} />
@@ -131,7 +128,7 @@ export default function SignIn() {
               {TOWNS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
           </div>
-          <label className="check small"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> I agree to the <Link href="/terms" target="_blank">Terms</Link> and <Link href="/privacy" target="_blank">Privacy policy</Link>.</label>
+          <label className="check small"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> <span>I agree to the <Link href="/terms" target="_blank">Terms</Link> and <Link href="/privacy" target="_blank">Privacy policy</Link>.</span></label>
           <div className="hp" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} /></label></div>
           {err ? <p className="form-error" role="alert">{err}</p> : null}
           <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? "Creating your account…" : "Create my account"}</button>
