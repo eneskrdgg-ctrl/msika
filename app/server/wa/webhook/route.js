@@ -18,8 +18,11 @@ const nowPb = () => new Date().toISOString().replace("T", " ");
 async function handle(admin, msg) {
   const from = String(msg.from || "").replace(/\D/g, "");
   if (!from) return;
-  const text = msg.type === "text" ? String(msg.text?.body || "") : "";
-  const m = text.match(/\b(\d{6})\b/);
+  const text = msg.type === "text" ? String(msg.text?.body || "") : String(msg.button?.text || msg.interactive?.button_reply?.title || "");
+  // Some keyboards send other digit sets (e.g. Arabic-Indic); turn them into 0-9 first.
+  const plain = text.replace(/[\u0660-\u0669\u06f0-\u06f9\uff10-\uff19]/g, (ch) => String((ch.charCodeAt(0) & 0xf) % 10));
+  const m = plain.match(/(?:^|\D)(\d{6})(?!\d)/);
+  console.log("wa webhook: message", JSON.stringify({ type: msg.type, cc: from.slice(0, 3), hasCode: !!m }));
   if (!m) {
     await waReply(from, "Hi from Msika 👋 This number is only for checking phone numbers. To chat with a seller, use the Messages page on getmsika.com.");
     return;
@@ -28,6 +31,7 @@ async function handle(admin, msg) {
   const hit = await C.getList(1, 1, { filter: admin.filter("code = {:c} && expires >= {:n}", { c: m[1], n: nowPb() }), sort: "-created" });
   const rec = hit.items[0];
   if (!rec) {
+    console.log("wa webhook: code not found or expired");
     await waReply(from, "That code didn't work or has expired. Tap \"Verify with WhatsApp\" on getmsika.com again to get a new one.");
     return;
   }
@@ -59,6 +63,11 @@ export async function POST(req) {
   try { body = JSON.parse(raw); } catch { return new Response("ok"); }
   const n = (body.entry || []).reduce((a, e) => a + (e.changes || []).reduce((b, c) => b + (c.value?.messages?.length || 0), 0), 0);
   console.log("wa webhook: received", n, "message(s)");
+  // Delivery reports for our replies: log failures so they show in the runtime log.
+  for (const entry of body.entry || []) for (const ch of entry.changes || []) for (const st of ch.value?.statuses || []) {
+    if (st.status === "failed" || st.errors) console.error("wa status:", st.status, JSON.stringify(st.errors || []).slice(0, 400));
+    else console.log("wa status:", st.status);
+  }
   const admin = await getAdmin().catch(() => null);
   if (!admin) return new Response("retry", { status: 503 });
   for (const entry of body.entry || []) for (const ch of entry.changes || []) for (const msg of ch.value?.messages || []) {
