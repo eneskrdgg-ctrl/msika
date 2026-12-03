@@ -1,8 +1,10 @@
-// Phone category picker: "All <category> listings", its types with counts, then related categories.
+// Phone category picker, one step at a time:
+//   /category/vehicles            → All "Cars & Vehicles" listings, then each type (Cars, SUVs…) with counts
+//   /category/vehicles?sub=cars   → All "Cars" listings, then each make (Toyota, Nissan…) with counts
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { CATEGORIES, CATEGORY_LABEL, SUBCATS } from "@/lib/labels";
-import { fetchCategoryCounts, fetchSubCounts } from "@/lib/pb";
+import { notFound, redirect } from "next/navigation";
+import { CATEGORIES, CATEGORY_LABEL, SUBCATS, SUBCAT_PARENT, SUBCAT_LABEL, brandDef } from "@/lib/labels";
+import { fetchCategoryCounts, fetchSubCounts, fetchBrandCounts } from "@/lib/pb";
 
 export const dynamic = "force-dynamic";
 
@@ -27,16 +29,58 @@ const RELATED = {
   other: ["furniture", "electronics", "fashion"],
 };
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params, searchParams }) {
   const { cat } = await params;
-  return CATEGORY_LABEL[cat] ? { title: `${CATEGORY_LABEL[cat]} — choose a type`, robots: { index: false } } : {};
+  const { sub } = await searchParams;
+  const name = SUBCAT_PARENT[sub] === cat ? SUBCAT_LABEL[sub] : CATEGORY_LABEL[cat];
+  return name ? { title: `${name} — choose`, robots: { index: false } } : {};
 }
 
 const n = (x) => (typeof x === "number" ? `(${x.toLocaleString("en-US")})` : "");
+const results = (q) => "/?" + new URLSearchParams(q).toString();
 
-export default async function CategoryPicker({ params }) {
+function Row({ href, label, count, all }) {
+  return (
+    <li className={all ? "pick-all" : undefined}>
+      <Link href={href}><span>{label}</span><span className="pick-n">{n(count)}</span><span className="pick-chev" aria-hidden="true">›</span></Link>
+    </li>
+  );
+}
+
+export default async function CategoryPicker({ params, searchParams }) {
   const { cat } = await params;
+  const { sub: rawSub } = await searchParams;
   if (!CATEGORY_LABEL[cat]) notFound();
+  const sub = SUBCAT_PARENT[rawSub] === cat ? rawSub : null;
+
+  // Step 3: a type's makes / brands.
+  if (sub) {
+    const def = brandDef(cat, sub);
+    if (!def) redirect(results({ category: cat, sub }));
+    const [subCounts, brands] = await Promise.all([
+      fetchSubCounts(cat, (SUBCATS[cat] || []).map(([v]) => v)).catch(() => ({})),
+      fetchBrandCounts(cat, sub, def.key).catch(() => ({})),
+    ]);
+    return (
+      <div className="pick">
+        <div className="pick-bar">
+          <Link href={`/category/${cat}`} className="pick-back" aria-label={`Back to ${CATEGORY_LABEL[cat]}`}>‹</Link>
+          <div><p className="pick-crumb">{CATEGORY_LABEL[cat]}</p><h1>{SUBCAT_LABEL[sub]}</h1></div>
+        </div>
+        <ul className="pick-list">
+          <Row all href={results({ category: cat, sub })} label={`All “${SUBCAT_LABEL[sub]}” listings`} count={subCounts[sub]} />
+        </ul>
+        <h2 className="pick-h">{def.label === "Make" ? "Choose a make" : "Choose a brand"}</h2>
+        <ul className="pick-list">
+          {def.options.map((o) => (
+            <Row key={o} href={results({ category: cat, sub, ["a_" + def.key]: o })} label={o === "Other" ? `Other ${def.label.toLowerCase()}s` : o} count={brands[o] || 0} />
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  // Step 2: a category's types.
   const subs = SUBCATS[cat] || [];
   const [counts, subCounts] = await Promise.all([
     fetchCategoryCounts(CATEGORIES.map(([v]) => v)).catch(() => ({})),
@@ -50,18 +94,16 @@ export default async function CategoryPicker({ params }) {
         <h1>{CATEGORY_LABEL[cat]}</h1>
       </div>
       <ul className="pick-list">
-        <li className="pick-all"><Link href={`/?category=${cat}`}><span>All “{CATEGORY_LABEL[cat]}” listings</span><span className="pick-n">{n(counts[cat])}</span><span className="pick-chev" aria-hidden="true">›</span></Link></li>
+        <Row all href={results({ category: cat })} label={`All “${CATEGORY_LABEL[cat]}” listings`} count={counts[cat]} />
         {subs.map(([v, l]) => (
-          <li key={v}><Link href={`/?category=${cat}&sub=${v}`}><span>{l}</span><span className="pick-n">{n(subCounts[v])}</span><span className="pick-chev" aria-hidden="true">›</span></Link></li>
+          <Row key={v} href={brandDef(cat, v) ? `/category/${cat}?sub=${v}` : results({ category: cat, sub: v })} label={l} count={subCounts[v]} />
         ))}
       </ul>
       {related.length ? (
         <>
           <h2 className="pick-h">Related categories</h2>
           <ul className="pick-list">
-            {related.map((c) => (
-              <li key={c}><Link href={`/category/${c}`}><span>{CATEGORY_LABEL[c]}</span><span className="pick-n">{n(counts[c])}</span><span className="pick-chev" aria-hidden="true">›</span></Link></li>
-            ))}
+            {related.map((c) => <Row key={c} href={`/category/${c}`} label={CATEGORY_LABEL[c]} count={counts[c]} />)}
           </ul>
         </>
       ) : null}
