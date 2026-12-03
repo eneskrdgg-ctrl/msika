@@ -96,6 +96,8 @@ export default function Drawer() {
           <li><Link href="/blog" onClick={close}>Blog</Link></li>
           <li><Link href="/about" onClick={close}>About</Link></li>
           <li><Link href="/contact" onClick={close}>Contact</Link></li>
+          <li><Link href="/terms" onClick={close}>Terms</Link></li>
+          <li><Link href="/privacy" onClick={close}>Privacy policy</Link></li>
         </ul>
       </nav>
     </>
