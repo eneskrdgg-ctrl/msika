@@ -43,6 +43,7 @@ export async function POST(req) {
   try {
     await sendMail({
       to: rec.email,
+      userId: recipientId,
       subject: `New message from ${sender.name || "a Msika member"} about “${title}”`,
       heading: `${sender.name || "Someone"} sent you a message`,
       lines: [`About: ${title}`, `“${String(conv.last_text || "").slice(0, 160)}”`],

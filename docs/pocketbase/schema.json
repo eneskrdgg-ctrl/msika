@@ -102,6 +102,9 @@
       },
       "authToken": {
         "duration": 2592000
+      },
+      "authAlert": {
+        "enabled": false
       }
     },
     {
