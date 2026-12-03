@@ -629,5 +629,8 @@ dialog.sheet::backdrop { background: var(--color-scrim); }
   .m-tile-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .m-tile-t { font-size: 0.9375rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
-/* Phones and tablets: no footer; its links live in the ☰ menu. */
-@media (max-width: 1023px) { .site-footer { display: none; } }
+/* Phones and tablets: footer link columns hidden (they live in the ☰ menu); the bottom line stays. */
+@media (max-width: 1023px) {
+  .site-footer .cols { display: none; }
+  .site-footer .bottom { border-top: 0; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+}
