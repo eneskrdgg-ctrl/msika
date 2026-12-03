@@ -13,6 +13,8 @@ export default function VerifyPhone({ compact = false }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [redo, setRedo] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [slow, setSlow] = useState(false);
   const timer = useRef(null);
   useEffect(() => () => clearInterval(timer.current), []);
   useEffect(() => { if (user && user.phone_verified) clearInterval(timer.current); }, [user]);
@@ -33,17 +35,24 @@ export default function VerifyPhone({ compact = false }) {
       const res = await fetch("/server/wa/start", { method: "POST", headers: { authorization: "Bearer " + getPB().authStore.token } });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
-      setStep(data);
+      setStep(data); setHidden(false); setSlow(false);
       window.open(data.link, "_blank", "noopener");
       // Wait for the webhook to mark the account verified (up to 15 minutes).
       clearInterval(timer.current);
       const until = Date.now() + 15 * 60e3;
       const before = user.updated;
+      const began = Date.now();
+      let tick = 0;
       timer.current = setInterval(async () => {
         if (Date.now() > until) { clearInterval(timer.current); return; }
+        if (Date.now() - began > 60e3) setSlow(true);
         try {
           const r = await getPB().collection("users").authRefresh();
-          if (r.record.phone_verified && r.record.updated !== before) { clearInterval(timer.current); setStep(null); setRedo(false); toast("Phone number verified ✅"); }
+          if (r.record.phone_verified && r.record.updated !== before) { clearInterval(timer.current); setStep(null); setRedo(false); toast("Phone number verified ✅"); return; }
+          if (++tick % 2 === 0) {
+            const st = await fetch("/server/wa/status", { method: "POST", headers: { authorization: "Bearer " + getPB().authStore.token } }).then((x) => x.json()).catch(() => ({}));
+            if (st.hidden) { clearInterval(timer.current); setHidden(true); }
+          }
         } catch {}
       }, 4000);
     } catch (e) { setErr(e.message); }
@@ -58,7 +67,11 @@ export default function VerifyPhone({ compact = false }) {
           <p>WhatsApp should have opened with <strong>{step.text}</strong>. Just tap <strong>Send</strong>, then come back here.</p>
           <p className="muted">Didn't open? Send <strong>{step.text}</strong> on WhatsApp to <strong>+{step.number}</strong>.</p>
           <a className="btn btn-sm" href={step.link} target="_blank" rel="noopener">Open WhatsApp again</a>
-          <p className="muted" aria-live="polite">Waiting for your message…</p>
+          {hidden ? (
+            <p className="form-error" role="alert">We got your message, but your WhatsApp keeps your phone number private from businesses, so we can't confirm it this way. Your account still works: confirm your email instead.</p>
+          ) : (
+            <p className="muted" aria-live="polite">Waiting for your message…{slow ? " Taking long? Make sure you sent it to +" + step.number + " without changing the text." : ""}</p>
+          )}
         </div>
       ) : (
         <button type="button" className="btn btn-wa" onClick={start} disabled={busy}>

@@ -20,7 +20,17 @@ async function handle(admin, msg, value) {
   const contact = (value?.contacts || []).find((c) => !msg.from_user_id || c.user_id === msg.from_user_id) || (value?.contacts || [])[0];
   const from = String(msg.from || contact?.wa_id || "").replace(/\D/g, "");
   if (!from) {
-    console.error("wa webhook: no sender number", JSON.stringify({ msgKeys: Object.keys(msg), contactKeys: contact ? Object.keys(contact) : null }));
+    // WhatsApp keeps this person's number private (username / business-scoped id only), so we can't verify it.
+    const uid = msg.from_user_id || contact?.user_id;
+    console.log("wa webhook: number hidden by WhatsApp", JSON.stringify({ hasUserId: !!uid }));
+    const t = msg.type === "text" ? String(msg.text?.body || "") : "";
+    const code = (t.match(/(?:^|\D)(\d{6})(?!\d)/) || [])[1];
+    if (code) {
+      const C = admin.collection("phone_codes");
+      const hit = await C.getList(1, 1, { filter: admin.filter("code = {:c} && expires >= {:n}", { c: code, n: nowPb() }), sort: "-created" });
+      if (hit.items[0]) await C.update(hit.items[0].id, { note: "hidden" });
+    }
+    if (uid) await waReply({ userId: uid }, "Thanks! Your WhatsApp keeps your phone number private from businesses, so we can't confirm it this way. Your Msika account still works: you can confirm your email instead.");
     return;
   }
   const text = msg.type === "text" ? String(msg.text?.body || "") : String(msg.button?.text || msg.interactive?.button_reply?.title || "");

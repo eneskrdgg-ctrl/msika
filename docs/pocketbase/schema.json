@@ -943,6 +943,11 @@
         {
           "name": "expires",
           "type": "date"
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "max": 40
         }
       ]
     },
