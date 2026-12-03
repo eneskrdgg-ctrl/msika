@@ -15,9 +15,14 @@ export async function GET(req) {
 
 const nowPb = () => new Date().toISOString().replace("T", " ");
 
-async function handle(admin, msg) {
-  const from = String(msg.from || "").replace(/\D/g, "");
-  if (!from) return;
+async function handle(admin, msg, value) {
+  // The sender's number is normally msg.from; with WhatsApp usernames it can come only in value.contacts.
+  const contact = (value?.contacts || []).find((c) => !msg.from_user_id || c.user_id === msg.from_user_id) || (value?.contacts || [])[0];
+  const from = String(msg.from || contact?.wa_id || "").replace(/\D/g, "");
+  if (!from) {
+    console.error("wa webhook: no sender number", JSON.stringify({ msgKeys: Object.keys(msg), contactKeys: contact ? Object.keys(contact) : null }));
+    return;
+  }
   const text = msg.type === "text" ? String(msg.text?.body || "") : String(msg.button?.text || msg.interactive?.button_reply?.title || "");
   // Some keyboards send other digit sets (e.g. Arabic-Indic); turn them into 0-9 first.
   const plain = text.replace(/[\u0660-\u0669\u06f0-\u06f9\uff10-\uff19]/g, (ch) => String((ch.charCodeAt(0) & 0xf) % 10));
@@ -71,7 +76,7 @@ export async function POST(req) {
   const admin = await getAdmin().catch(() => null);
   if (!admin) return new Response("retry", { status: 503 });
   for (const entry of body.entry || []) for (const ch of entry.changes || []) for (const msg of ch.value?.messages || []) {
-    try { await handle(admin, msg); } catch (e) { console.error("wa webhook:", e && e.status, e && JSON.stringify(e.response || e.message)); }
+    try { await handle(admin, msg, ch.value); } catch (e) { console.error("wa webhook:", e && e.status, e && JSON.stringify(e.response || e.message)); }
   }
   return new Response("ok");
 }
