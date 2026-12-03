@@ -39,6 +39,9 @@ async function handle(admin, msg) {
   for (const o of others) if (o.id !== rec.user) await U.update(o.id, { phone_verified: false, verified_phone: "" });
   await U.update(rec.user, { phone_verified: true, verified_phone: phone });
   const K = admin.collection("contacts");
+  // The number can sit on only one account (unique index): take it off anyone else who typed it in.
+  const typed = await K.getFullList({ filter: admin.filter("phone = {:p}", { p: phone }), fields: "id" });
+  for (const o of typed) if (o.id !== rec.user) await K.update(o.id, { phone: "" }).catch(() => {});
   try { await K.update(rec.user, { phone }); } catch { await K.create({ id: rec.user, user: rec.user, phone }).catch(() => {}); }
   const all = await C.getFullList({ filter: admin.filter("user = {:u}", { u: rec.user }), fields: "id" });
   for (const c of all) await C.delete(c.id).catch(() => {});

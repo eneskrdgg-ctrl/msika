@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useAuth, toast, signOut, compressPhoto, fetchPhone, savePhone } from "@/lib/client";
+import { useAuth, toast, signOut, compressPhoto, fetchPhone, savePhone, checkContact, phoneNotUnique, PHONE_TAKEN } from "@/lib/client";
 import { getPB, errorMessage } from "@/lib/pb";
 import { TOWNS, normalisePhone, prettyPhone } from "@/lib/labels";
 import VerifyPhone from "@/components/VerifyPhone";
@@ -44,6 +44,10 @@ export default function Profile() {
     if (phone && !normalisePhone(phone)) { setErr("Check your phone number, e.g. 097 123 4567."); return; }
     setBusy(true);
     try {
+      if (phone && !user.phone_verified) {
+        const chk = await checkContact({ phone });
+        if (chk.phone === "taken") { setErr(PHONE_TAKEN); return; }
+      }
       const fd = new FormData();
       fd.append("name", name.trim());
       fd.append("town", town);
@@ -56,7 +60,7 @@ export default function Profile() {
       setAvatar(null);
       toast("Profile saved.");
     } catch (ex) {
-      setErr(errorMessage(ex, "Couldn't save your profile. Try again."));
+      setErr(phoneNotUnique(ex) ? PHONE_TAKEN : errorMessage(ex, "Couldn't save your profile. Try again."));
     } finally {
       setBusy(false);
     }

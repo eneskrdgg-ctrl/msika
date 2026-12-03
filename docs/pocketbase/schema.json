@@ -872,8 +872,11 @@
           "name": "phone",
           "type": "text",
           "max": 20,
-          "pattern": "^[0-9+ ]*$"
+          "pattern": "^(\\+[0-9]{11,15})?$"
         }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_contacts_phone ON contacts (phone) WHERE phone != ''"
       ]
     },
     {

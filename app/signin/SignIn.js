@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ClientResponseError } from "pocketbase";
 import { getPB } from "@/lib/pb";
-import { useAuth, toast, savePhone } from "@/lib/client";
+import { useAuth, toast, savePhone, checkContact, EMAIL_TAKEN, PHONE_TAKEN } from "@/lib/client";
 import { TOWNS, normalisePhone } from "@/lib/labels";
 import GoogleButton from "@/components/GoogleButton";
 
@@ -72,13 +72,14 @@ export default function SignIn() {
     setBusy(true);
     const pb = getPB();
     try {
+      const chk = await checkContact({ email: em, ...(phone ? { phone } : {}) });
+      if (chk.email === "taken") throw new Error(EMAIL_TAKEN);
+      if (chk.email === "invalid") throw new Error("Enter a valid email address.");
+      if (chk.phone === "taken") throw new Error(PHONE_TAKEN);
       try {
         await pb.collection("users").create({ email: em, password, passwordConfirm: password, name: name.trim(), town: town || "", website: hp });
       } catch (ex) {
-        if (ex instanceof ClientResponseError && ex.response?.data?.email?.code === "validation_not_unique") {
-          setMode("signin");
-          throw new Error("You already have an account with this email. Sign in instead.");
-        }
+        if (ex instanceof ClientResponseError && ex.response?.data?.email?.code === "validation_not_unique") throw new Error(EMAIL_TAKEN);
         throw ex;
       }
       await pb.collection("users").authWithPassword(em, password);
