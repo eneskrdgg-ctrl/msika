@@ -634,3 +634,24 @@ dialog.sheet::backdrop { background: var(--color-scrim); }
   .site-footer .cols { display: none; }
   .site-footer .bottom { border-top: 0; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
 }
+
+/* ---------- phone category picker (/category/[cat]) ---------- */
+.pick { max-width: 720px; margin: 0 auto; padding-bottom: var(--space-4); }
+.pick-bar { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-2); background: var(--color-surface); border-bottom: var(--border); }
+.pick-bar h1 { margin: 0; font-size: 1.125rem; font-weight: 700; }
+.pick-back { display: grid; place-items: center; width: 40px; height: 40px; margin-left: calc(-1 * var(--space-1)); font-size: 2rem; line-height: 1; text-decoration: none; color: var(--color-text); border-radius: 50%; }
+.pick-back:active { background: var(--color-surface-2); }
+.pick-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; background: var(--color-surface); border-block: var(--border); }
+.pick-list li + li a { border-top: 1px solid var(--color-line); }
+.pick-list li { padding-left: var(--space-2); }
+.pick-list li.pick-all { padding-left: 0; }
+.pick-list li.pick-all a { padding-left: var(--space-2); }
+.pick-list li.pick-all + li a { border-top-color: var(--color-line); }
+.pick-list a { display: flex; align-items: center; gap: var(--space-1); min-height: 56px; padding-right: var(--space-2); text-decoration: none; color: var(--color-text); font-size: 1.0625rem; }
+.pick-list a:active { background: var(--color-surface-2); }
+.pick-list a > span:first-child { flex: 1; min-width: 0; }
+.pick-all a { color: var(--color-link); font-weight: 700; }
+.pick-all .pick-n { color: var(--color-link); font-weight: 700; }
+.pick-n { color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pick-chev { color: var(--color-muted); font-size: 1.4rem; line-height: 1; width: 12px; text-align: right; }
+.pick-h { margin: var(--space-3) 0 0; padding: 0 var(--space-2); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-muted); }

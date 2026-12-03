@@ -18,7 +18,7 @@ export function MobileCategoryList({ counts = {} }) {
           const subs = (SUBCATS[v] || []).map(([, l]) => l).join(", ");
           return (
             <li key={v}>
-              <Link href={href({ category: v })}>
+              <Link href={`/category/${v}`}>
                 <span className="m-circle" style={{ background: COLORS[i % COLORS.length] }}><CategoryIcon cat={v} size={24} /></span>
                 <span className="m-text">
                   <span className="m-title">{label}{counts[v] ? <span className="m-n">{counts[v].toLocaleString("en-US")}</span> : null}</span>
