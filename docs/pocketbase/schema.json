@@ -99,6 +99,9 @@
           "subject": "Confirm your Msika email",
           "body": "<p>Hello,</p>\n<p>Thanks for joining Msika! Tap the button below to confirm your email address.</p>\n<p>\n  <a class=\"btn\" href=\"{APP_URL}/verify-email?token={TOKEN}\" target=\"_blank\" rel=\"noopener\">Confirm my email</a>\n</p>\n<p><i>If you didn't create a Msika account, you can ignore this email.</i></p>\n<p>\n  Thanks,<br/>\n  The Msika team\n</p>"
         }
+      },
+      "authToken": {
+        "duration": 2592000
       }
     },
     {

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { getPB } from "@/lib/pb";
 import { toast } from "@/lib/client";
-import { inApp, idleExpired, lastActive, markActive } from "@/lib/idle";
+import { inApp, idleExpired, lastActive, markActive, remembered } from "@/lib/idle";
 
 export default function IdleLogout() {
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function IdleLogout() {
       markActive(now);
     };
     const check = () => {
-      if (!pb.authStore.isValid) return;
+      if (!pb.authStore.isValid || remembered()) return;
       if (!lastActive()) { markActive(); return; }
       if (idleExpired()) {
         pb.authStore.clear();

@@ -8,6 +8,7 @@ import { useAuth, toast, savePhone, saveStreet, sendEmailConfirm, checkContact, 
 import AddressFields from "@/components/AddressFields";
 import { areasFor } from "@/lib/areas";
 import { passwordMissing, PASSWORD_HINT } from "@/lib/labels";
+import { setRemember } from "@/lib/idle";
 import PasswordField from "@/components/PasswordField";
 import PhoneInput from "@/components/PhoneInput";
 import { joinPhone, DEFAULT_COUNTRY } from "@/lib/countries";
@@ -41,6 +42,7 @@ export default function SignIn() {
   const [area, setArea] = useState("");
   const [street, setStreet] = useState("");
   const [agree, setAgree] = useState(false);
+  const [keep, setKeep] = useState(true);
   const [hp, setHp] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -56,6 +58,7 @@ export default function SignIn() {
     if (!password) { setErr("Enter your password."); return; }
     setBusy(true);
     try {
+      setRemember(keep);
       await getPB().collection("users").authWithPassword(em, password);
       toast("Signed in. Mwaiseni!");
       router.replace(next);
@@ -93,6 +96,7 @@ export default function SignIn() {
         if (ex instanceof ClientResponseError && ex.response?.data?.email?.code === "validation_not_unique") throw new Error(EMAIL_TAKEN);
         throw ex;
       }
+      setRemember(keep);
       await pb.collection("users").authWithPassword(em, password);
       const uid = pb.authStore.record.id;
       if (full) { try { await savePhone(uid, "+" + full); } catch {} }
@@ -133,6 +137,7 @@ export default function SignIn() {
             help="Needed if you want to sell. Only signed-in members can see it." />
           <AddressFields prefix="a" town={town} setTown={setTown} area={area} setArea={setArea} street={street} setStreet={setStreet} />
           <label className="check small"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> <span>I agree to the <Link href="/terms" target="_blank">Terms</Link> and <Link href="/privacy" target="_blank">Privacy policy</Link>.</span></label>
+          <label className="check small"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} /> <span>Keep me signed in on this device</span></label>
           <div className="hp" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} /></label></div>
           {err ? <p className="form-error" role="alert">{err}</p> : null}
           <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? "Creating your account…" : "Create my account"}</button>
@@ -148,6 +153,7 @@ export default function SignIn() {
             <label htmlFor="b-pass">Password</label>
             <input id="b-pass" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
+          <label className="check small"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} /> <span>Keep me signed in on this device</span></label>
           {err ? <p className="form-error" role="alert">{err}</p> : null}
           <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
           <p className="small muted">New to Msika? <button type="button" className="linkish" onClick={() => setMode("signup")}>Join free</button></p>
