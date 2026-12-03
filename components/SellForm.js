@@ -7,7 +7,8 @@ import dynamic from "next/dynamic";
 import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, attrsFor, cleanAttrs, TOWN_COORDS, pbDate, youtubeId, SUBCATS, SUBCAT_PARENT } from "@/lib/labels";
 import { fetchSettings } from "@/lib/pb";
 import { hasContact } from "@/lib/contactMask";
-import VerifyGate from "./VerifyGate";
+import EmailGate from "./EmailGate";
+import { areasFor } from "@/lib/areas";
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="map skel" style={{ height: 240, aspectRatio: "auto" }} /> });
 
 const MAX = 3;
@@ -37,16 +38,15 @@ export default function SellForm({ editId }) {
   const [pin, setPin] = useState(null);
   const [showMap, setShowMap] = useState(false);
   const [needsApproval, setNeedsApproval] = useState(false);
-  const [needsVerify, setNeedsVerify] = useState(false);
   const [errors, setErrors] = useState({});
   const [formErr, setFormErr] = useState("");
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(null);
 
   useEffect(() => {
-    if (user && !editId) setF((x) => ({ ...x, town: x.town || user.town || "" }));
+    if (user && !editId) setF((x) => ({ ...x, town: x.town || user.town || "", area: x.area || (x.town && x.town !== user.town ? "" : user.area || "") }));
   }, [user, editId]);
-  useEffect(() => { fetchSettings().then((st) => { setNeedsApproval(!!st.require_approval); setNeedsVerify(!!st.require_verified); }); }, []);
+  useEffect(() => { fetchSettings().then((st) => { setNeedsApproval(!!st.require_approval); }); }, []);
 
   useEffect(() => {
     if (!editId || !ready) return;
@@ -75,8 +75,8 @@ export default function SellForm({ editId }) {
       </div>
     );
   }
-  if (needsVerify && !editId && !user.verified && !user.phone_verified) {
-    return <VerifyGate what="post a listing" />;
+  if (!editId && !user.verified) {
+    return <EmailGate />;
   }
   if (notAllowed) {
     return (
@@ -302,7 +302,8 @@ export default function SellForm({ editId }) {
         </div>
         <div className="field">
           <label htmlFor="s-area">Area / neighbourhood</label>
-          <input id="s-area" maxLength={80} value={f.area} onChange={set("area")} placeholder="e.g. Kabulonga, Chelstone, Parklands" />
+          <input id="s-area" maxLength={80} value={f.area} onChange={set("area")} placeholder="e.g. Kabulonga, Chelstone, Parklands" list={areasFor(f.town) ? "s-area-list" : undefined} autoComplete="off" />
+          {areasFor(f.town) ? <datalist id="s-area-list">{areasFor(f.town).map((a) => <option key={a} value={a} />)}</datalist> : null}
         </div>
       </div>
 

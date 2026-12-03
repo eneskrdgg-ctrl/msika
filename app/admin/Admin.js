@@ -248,7 +248,7 @@ function Settings() {
   return (
     <form className="card stack" onSubmit={save} style={{ maxWidth: 560 }}>
       <label className="check"><input type="checkbox" checked={!!s.require_approval} onChange={(e) => setS({ ...s, require_approval: e.target.checked })} /> New listings wait for approval before they go live</label>
-      <label className="check"><input type="checkbox" checked={!!s.require_verified} onChange={(e) => setS({ ...s, require_verified: e.target.checked })} /> Members must verify their phone (WhatsApp) or email before posting or messaging</label>
+      <label className="check"><input type="checkbox" checked={!!s.require_verified} onChange={(e) => setS({ ...s, require_verified: e.target.checked })} /> Members must verify their phone (WhatsApp) or email before messaging (posting always needs a confirmed email)</label>
       <div className="field">
         <label htmlFor="ad-ann">Announcement bar</label>
         <input id="ad-ann" maxLength={300} value={s.announcement || ""} onChange={(e) => setS({ ...s, announcement: e.target.value })} placeholder="Shown at the top of the home page. Leave empty to hide." />

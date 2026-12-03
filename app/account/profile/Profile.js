@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useAuth, toast, signOut, compressPhoto, fetchPhone, savePhone, checkContact, phoneNotUnique, PHONE_TAKEN } from "@/lib/client";
+import { useAuth, toast, signOut, compressPhoto, fetchPhone, savePhone, fetchStreet, saveStreet, sendEmailConfirm, checkContact, phoneNotUnique, PHONE_TAKEN } from "@/lib/client";
+import AddressFields from "@/components/AddressFields";
 import { getPB, errorMessage } from "@/lib/pb";
-import { TOWNS } from "@/lib/labels";
 import VerifyPhone from "@/components/VerifyPhone";
 import PhoneInput from "@/components/PhoneInput";
 import { joinPhone, splitPhone, DEFAULT_COUNTRY } from "@/lib/countries";
@@ -17,6 +17,9 @@ export default function Profile() {
   const [phone, setPhone] = useState("");
   const [cc, setCc] = useState(DEFAULT_COUNTRY);
   const [town, setTown] = useState("");
+  const [area, setArea] = useState("");
+  const [street, setStreet] = useState("");
+  const [sent, setSent] = useState(false);
   const [avatar, setAvatar] = useState(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -25,7 +28,8 @@ export default function Profile() {
 
   useEffect(() => {
     if (user) {
-      setName(user.name || ""); setTown(user.town || ""); setEmailOn(!user.email_off);
+      setName(user.name || ""); setTown(user.town || ""); setArea(user.area || "");
+      fetchStreet(user.id).then(setStreet); setEmailOn(!user.email_off);
       fetchPhone(user.id).then((p) => { const sp = splitPhone(p); setCc(sp.iso); setPhone(sp.local); });
     }
   }, [user && user.id]); // eslint-disable-line
@@ -55,12 +59,14 @@ export default function Profile() {
       const fd = new FormData();
       fd.append("name", name.trim());
       fd.append("town", town);
+      fd.append("area", area.trim());
       fd.append("email_off", emailOn ? "false" : "true");
       if (avatar) fd.append("avatar", avatar);
       const pb = getPB();
       const rec = await pb.collection("users").update(user.id, fd);
       pb.authStore.save(pb.authStore.token, rec);
       if (!user.phone_verified) await savePhone(user.id, full ? "+" + full : "");
+      await saveStreet(user.id, street.trim());
       setAvatar(null);
       toast("Profile saved.");
     } catch (ex) {
@@ -106,14 +112,12 @@ export default function Profile() {
           help={user.phone_verified ? "Verified with WhatsApp. To change it, verify the new number below." : "Shown on your listings to signed-in members, so buyers can reach you."} />
         <VerifyPhone />
       </div>
-      <div className="field">
-        <label htmlFor="p-town">Town</label>
-        <select id="p-town" value={town} onChange={(e) => setTown(e.target.value)}>
-          <option value="">Choose…</option>
-          {TOWNS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
-      </div>
-      <p className="small muted">Email: {user.email}</p>
+      <AddressFields prefix="p" town={town} setTown={setTown} area={area} setArea={setArea} street={street} setStreet={setStreet} />
+      <p className="small muted">
+        Email: {user.email} {user.verified ? <span className="phone-ok">✓ Confirmed</span> : (
+          <>· not confirmed · {sent ? "link sent, check your email" : <button type="button" className="linklike" onClick={async () => { try { await sendEmailConfirm(user.email); setSent(true); } catch { toast("Couldn't send the email. Try again later."); } }}>send confirmation link</button>}</>
+        )}
+      </p>
       <label className="check"><input type="checkbox" checked={emailOn} onChange={(e) => setEmailOn(e.target.checked)} /> Email me about new messages and saved-search alerts</label>
       {err ? <p className="form-error" role="alert">{err}</p> : null}
       <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? "Saving…" : "Save"}</button>

@@ -4,8 +4,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ClientResponseError } from "pocketbase";
 import { getPB } from "@/lib/pb";
-import { useAuth, toast, savePhone, checkContact, EMAIL_TAKEN, PHONE_TAKEN } from "@/lib/client";
-import { TOWNS, passwordMissing, PASSWORD_HINT } from "@/lib/labels";
+import { useAuth, toast, savePhone, saveStreet, sendEmailConfirm, checkContact, EMAIL_TAKEN, PHONE_TAKEN } from "@/lib/client";
+import AddressFields from "@/components/AddressFields";
+import { areasFor } from "@/lib/areas";
+import { passwordMissing, PASSWORD_HINT } from "@/lib/labels";
 import PasswordField from "@/components/PasswordField";
 import PhoneInput from "@/components/PhoneInput";
 import { joinPhone, DEFAULT_COUNTRY } from "@/lib/countries";
@@ -36,6 +38,8 @@ export default function SignIn() {
   const [phone, setPhone] = useState("");
   const [cc, setCc] = useState(DEFAULT_COUNTRY);
   const [town, setTown] = useState("");
+  const [area, setArea] = useState("");
+  const [street, setStreet] = useState("");
   const [agree, setAgree] = useState(false);
   const [hp, setHp] = useState("");
   const [err, setErr] = useState("");
@@ -73,6 +77,8 @@ export default function SignIn() {
     if (passwordMissing(password).length) { setErr(PASSWORD_HINT); return; }
     const full = phone ? joinPhone(cc, phone) : "";
     if (phone && !full) { setErr("Check your phone number, e.g. 097 123 4567."); return; }
+    if (!town) { setErr("Choose your town."); return; }
+    if (areasFor(town) && !area.trim()) { setErr("Choose your area in " + (town === "lusaka" ? "Lusaka" : "your town") + "."); return; }
     if (!agree) { setErr("Please agree to the Terms and Privacy policy."); return; }
     setBusy(true);
     const pb = getPB();
@@ -82,14 +88,17 @@ export default function SignIn() {
       if (chk.email === "invalid") throw new Error("Enter a valid email address.");
       if (chk.phone === "taken") throw new Error(PHONE_TAKEN);
       try {
-        await pb.collection("users").create({ email: em, password, passwordConfirm: password, name: name.trim(), town: town || "", website: hp });
+        await pb.collection("users").create({ email: em, password, passwordConfirm: password, name: name.trim(), town: town || "", area: area.trim(), website: hp });
       } catch (ex) {
         if (ex instanceof ClientResponseError && ex.response?.data?.email?.code === "validation_not_unique") throw new Error(EMAIL_TAKEN);
         throw ex;
       }
       await pb.collection("users").authWithPassword(em, password);
-      if (full) { try { await savePhone(pb.authStore.record.id, "+" + full); } catch {} }
-      toast("Your account is ready. Mwaiseni!");
+      const uid = pb.authStore.record.id;
+      if (full) { try { await savePhone(uid, "+" + full); } catch {} }
+      if (street.trim()) { try { await saveStreet(uid, street.trim()); } catch {} }
+      try { await sendEmailConfirm(em); } catch {}
+      toast("Account ready! Check your email to confirm it.");
       router.replace(next === "/" ? "/sell" : next);
     } catch (ex) {
       setErr(messageFor(ex, "Couldn't create your account. Try again."));
@@ -122,13 +131,7 @@ export default function SignIn() {
           <PasswordField id="a-pass" value={password} onChange={setPassword} />
           <PhoneInput id="a-phone" label="Phone / WhatsApp (optional)" iso={cc} onIso={setCc} value={phone} onChange={setPhone}
             help="Needed if you want to sell. Only signed-in members can see it." />
-          <div className="field">
-            <label htmlFor="a-town">Town</label>
-            <select id="a-town" value={town} onChange={(e) => setTown(e.target.value)}>
-              <option value="">Choose…</option>
-              {TOWNS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
-          </div>
+          <AddressFields prefix="a" town={town} setTown={setTown} area={area} setArea={setArea} street={street} setStreet={setStreet} />
           <label className="check small"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> <span>I agree to the <Link href="/terms" target="_blank">Terms</Link> and <Link href="/privacy" target="_blank">Privacy policy</Link>.</span></label>
           <div className="hp" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} /></label></div>
           {err ? <p className="form-error" role="alert">{err}</p> : null}

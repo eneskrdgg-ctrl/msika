@@ -77,6 +77,11 @@
           "max": 20,
           "pattern": "^[0-9+ ]*$",
           "hidden": true
+        },
+        {
+          "name": "area",
+          "type": "text",
+          "max": 60
         }
       ],
       "authOptions": {
@@ -89,6 +94,10 @@
         "resetPasswordTemplate": {
           "subject": "Reset your Msika password",
           "body": "<p>Hello,</p>\n<p>Someone asked to reset the password for your Msika account. Tap the button below to choose a new one.</p>\n<p>\n  <a class=\"btn\" href=\"{APP_URL}/reset?token={TOKEN}\" target=\"_blank\" rel=\"noopener\">Choose a new password</a>\n</p>\n<p><i>The link works for 30 minutes. If you didn't ask for this, you can ignore this email.</i></p>\n<p>\n  Thanks,<br/>\n  The Msika team\n</p>"
+        },
+        "verificationTemplate": {
+          "subject": "Confirm your Msika email",
+          "body": "<p>Hello,</p>\n<p>Thanks for joining Msika! Tap the button below to confirm your email address.</p>\n<p>\n  <a class=\"btn\" href=\"{APP_URL}/verify-email?token={TOKEN}\" target=\"_blank\" rel=\"noopener\">Confirm my email</a>\n</p>\n<p><i>If you didn't create a Msika account, you can ignore this email.</i></p>\n<p>\n  Thanks,<br/>\n  The Msika team\n</p>"
         }
       }
     },
@@ -97,7 +106,7 @@
       "rules": {
         "list": "(hidden = false && pending = false && seller.banned = false) || seller = @request.auth.id",
         "view": "(hidden = false && pending = false && seller.banned = false) || seller = @request.auth.id",
-        "create": "@request.auth.id != \"\" && @request.auth.banned = false && @request.body.seller = @request.auth.id && @request.body.hidden:isset = false && @request.body.featured:isset = false && @request.body.refreshed_at != \"\" && @request.body.refreshed_at <= @now && ((@request.body.pending:isset = false && @collection.settings.require_approval ?= false) || (@request.body.pending = true && @collection.settings.require_approval ?= true)) && (@collection.settings.require_verified ?= false || @request.auth.verified = true || @request.auth.phone_verified = true)",
+        "create": "@request.auth.id != \"\" && @request.auth.banned = false && @request.body.seller = @request.auth.id && @request.body.hidden:isset = false && @request.body.featured:isset = false && @request.body.refreshed_at != \"\" && @request.body.refreshed_at <= @now && ((@request.body.pending:isset = false && @collection.settings.require_approval ?= false) || (@request.body.pending = true && @collection.settings.require_approval ?= true)) && @request.auth.verified = true",
         "update": "seller = @request.auth.id && @request.auth.banned = false && @request.body.seller:changed = false && @request.body.hidden:isset = false && @request.body.featured:isset = false && @request.body.pending:isset = false && (@request.body.refreshed_at:isset = false || @request.body.refreshed_at <= @now)",
         "delete": "seller = @request.auth.id"
       },
@@ -934,6 +943,31 @@
         {
           "name": "expires",
           "type": "date"
+        }
+      ]
+    },
+    {
+      "name": "addresses",
+      "type": "base",
+      "rules": {
+        "list": "id = @request.auth.id",
+        "view": "id = @request.auth.id",
+        "create": "@request.auth.id != \"\" && @request.body.id = @request.auth.id && @request.body.user = @request.auth.id",
+        "update": "id = @request.auth.id && @request.body.user:changed = false",
+        "delete": "id = @request.auth.id"
+      },
+      "fields": [
+        {
+          "name": "user",
+          "type": "relation",
+          "collection": "users",
+          "required": true,
+          "cascadeDelete": true
+        },
+        {
+          "name": "street",
+          "type": "text",
+          "max": 160
         }
       ]
     }
