@@ -68,7 +68,11 @@ export default function VerifyPhone({ compact = false }) {
           <p className="muted">Didn't open? Send <strong>{step.text}</strong> on WhatsApp to <strong>+{step.number}</strong>.</p>
           <a className="btn btn-sm" href={step.link} target="_blank" rel="noopener">Open WhatsApp again</a>
           {hidden ? (
-            <p className="form-error" role="alert">We got your message, but your WhatsApp keeps your phone number private from businesses, so we can't confirm it this way. Your account still works: confirm your email instead.</p>
+            <div className="form-error" role="alert">
+              <p style={{ margin: 0 }}>We got your message, but your WhatsApp has a <strong>username</strong>, so WhatsApp hides your phone number from us.</p>
+              <p style={{ margin: "var(--space-1) 0 0" }}>To verify: in WhatsApp go to <strong>Settings → Profile → Username</strong>, remove it, then tap below. You can add it back afterwards.</p>
+              <button type="button" className="btn btn-sm" style={{ marginTop: "var(--space-1)" }} onClick={start}>Try again</button>
+            </div>
           ) : (
             <p className="muted" aria-live="polite">Waiting for your message…{slow ? " Taking long? Make sure you sent it to +" + step.number + " without changing the text." : ""}</p>
           )}

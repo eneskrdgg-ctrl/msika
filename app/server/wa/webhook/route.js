@@ -30,7 +30,7 @@ async function handle(admin, msg, value) {
       const hit = await C.getList(1, 1, { filter: admin.filter("code = {:c} && expires >= {:n}", { c: code, n: nowPb() }), sort: "-created" });
       if (hit.items[0]) await C.update(hit.items[0].id, { note: "hidden" });
     }
-    if (uid) await waReply({ userId: uid }, "Thanks! Your WhatsApp keeps your phone number private from businesses, so we can't confirm it this way. Your Msika account still works: you can confirm your email instead.");
+    if (uid) await waReply({ userId: uid }, "Thanks! Because your WhatsApp has a username, WhatsApp hides your phone number from businesses, so we can't confirm it.\n\nTo verify: open WhatsApp → Settings → Profile → Username, remove it, then tap \"Verify with WhatsApp\" on getmsika.com again. You can add your username back afterwards.\n\nYour Msika account works either way.");
     return;
   }
   const text = msg.type === "text" ? String(msg.text?.body || "") : String(msg.button?.text || msg.interactive?.button_reply?.title || "");
