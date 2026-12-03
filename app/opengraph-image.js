@@ -15,7 +15,7 @@ export default function OG() {
           <div style={{ fontSize: 140, fontWeight: 800, letterSpacing: -6 }}>Msika</div>
         </div>
         <div style={{ fontSize: 48, marginTop: 16 }}>Zambia's second-hand market</div>
-        <div style={{ fontSize: 32, marginTop: 24, opacity: 0.85 }}>Buy and sell near you. In Kwacha. On WhatsApp.</div>
+        <div style={{ fontSize: 32, marginTop: 24, opacity: 0.85 }}>Buy and sell near you. In Kwacha.</div>
       </div>
     ),
     size

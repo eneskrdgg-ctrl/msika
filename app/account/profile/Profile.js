@@ -108,8 +108,8 @@ export default function Profile() {
         <input id="p-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
       </div>
       <div className="stack" style={{ gap: "var(--space-1)" }}>
-        <PhoneInput id="p-phone" label="Phone / WhatsApp" iso={cc} onIso={setCc} value={phone} onChange={setPhone} readOnly={!!user.phone_verified}
-          help={user.phone_verified ? "Verified with WhatsApp. To change it, verify the new number below." : "Shown on your listings to signed-in members, so buyers can reach you."} />
+        <PhoneInput id="p-phone" label="Phone" iso={cc} onIso={setCc} value={phone} onChange={setPhone} readOnly={!!user.phone_verified}
+          help={user.phone_verified ? "Verified with WhatsApp. To change it, verify the new number below." : "Shown on your listings to signed-in members, so buyers can call you."} />
         <VerifyPhone />
       </div>
       <AddressFields prefix="p" town={town} setTown={setTown} area={area} setArea={setArea} street={street} setStreet={setStreet} />

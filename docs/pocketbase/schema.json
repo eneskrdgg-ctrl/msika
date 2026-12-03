@@ -98,13 +98,16 @@
         "verificationTemplate": {
           "subject": "Confirm your Msika email",
           "body": "<p>Hello,</p>\n<p>Thanks for joining Msika! Tap the button below to confirm your email address.</p>\n<p>\n  <a class=\"btn\" href=\"{APP_URL}/verify-email?token={TOKEN}\" target=\"_blank\" rel=\"noopener\">Confirm my email</a>\n</p>\n<p><i>If you didn't create a Msika account, you can ignore this email.</i></p>\n<p>\n  Thanks,<br/>\n  The Msika team\n</p>"
+        },
+        "authToken": {
+          "duration": 2592000
+        },
+        "authAlert": {
+          "enabled": false
+        },
+        "fileToken": {
+          "duration": 3600
         }
-      },
-      "authToken": {
-        "duration": 2592000
-      },
-      "authAlert": {
-        "enabled": false
       }
     },
     {
@@ -708,8 +711,39 @@
         {
           "name": "body",
           "type": "text",
-          "required": true,
+          "required": false,
           "max": 2000
+        },
+        {
+          "name": "files",
+          "type": "file",
+          "maxSelect": 4,
+          "maxSize": 20971520,
+          "protected": true,
+          "mimeTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "video/mp4",
+            "video/quicktime",
+            "video/webm",
+            "video/3gpp"
+          ],
+          "thumbs": [
+            "400x400"
+          ]
+        },
+        {
+          "name": "lat",
+          "type": "number",
+          "min": -90,
+          "max": 90
+        },
+        {
+          "name": "lng",
+          "type": "number",
+          "min": -180,
+          "max": 180
         }
       ],
       "indexes": [

@@ -74,7 +74,7 @@ export default function Account() {
           <Link className="btn btn-primary" href="/sell">Sell something</Link>
         </div>
       </div>
-      {myPhone === "" ? <p className="notice">Add your WhatsApp number in <Link href="/account/profile">your profile</Link> so buyers can reach you.</p> : null}
+      {myPhone === "" ? <p className="notice">Add your phone number in <Link href="/account/profile">your profile</Link> so buyers can call you too.</p> : null}
       <div className="tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "active"} onClick={() => setTab("active")}>Active ({active.length})</button>
         {expired.length ? <button type="button" role="tab" aria-selected={tab === "expired"} onClick={() => setTab("expired")}>Expired ({expired.length})</button> : null}

@@ -133,7 +133,7 @@ export default function SignIn() {
             <input id="a-email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <PasswordField id="a-pass" value={password} onChange={setPassword} />
-          <PhoneInput id="a-phone" label="Phone / WhatsApp (optional)" iso={cc} onIso={setCc} value={phone} onChange={setPhone}
+          <PhoneInput id="a-phone" label="Phone (optional)" iso={cc} onIso={setCc} value={phone} onChange={setPhone}
             help="Needed if you want to sell. Only signed-in members can see it." />
           <AddressFields prefix="a" town={town} setTown={setTown} area={area} setArea={setArea} street={street} setStreet={setStreet} />
           <label className="check small"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> <span>I agree to the <Link href="/terms" target="_blank">Terms</Link> and <Link href="/privacy" target="_blank">Privacy policy</Link>.</span></label>

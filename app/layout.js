@@ -11,7 +11,7 @@ import { SITE_URL, CATEGORIES, TOWNS } from "@/lib/labels";
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Msika — Buy & sell second-hand in Zambia", template: "%s | Msika" },
-  description: "Free classifieds for Zambia. Find phones, furniture, cars, clothes and more in your town, priced in Kwacha. Contact sellers directly on WhatsApp.",
+  description: "Free classifieds for Zambia. Find phones, furniture, cars, clothes and more in your town, priced in Kwacha. Chat with sellers safely on Msika.",
   icons: { icon: [{ url: "/logo-mark.svg", type: "image/svg+xml" }], apple: [{ url: "/pwa-icon/180" }] },
   appleWebApp: { capable: true, title: "Msika", statusBarStyle: "default" },
   openGraph: { siteName: "Msika", type: "website", locale: "en_ZM" },

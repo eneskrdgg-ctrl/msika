@@ -179,13 +179,16 @@ export default function SellForm({ editId }) {
 
   if (done) {
     const url = `${SITE_URL}/listing/${done.id}`;
-    const share = "https://wa.me/?text=" + encodeURIComponent(`${done.title} for sale on Msika: ${url}`);
+    const share = async () => {
+      if (navigator.share) { try { await navigator.share({ title: done.title, text: `${done.title} for sale on Msika`, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+      try { await navigator.clipboard.writeText(url); toast("Link copied"); } catch { toast(url); }
+    };
     return (
       <div className="narrow card stack" style={{ textAlign: "center", alignItems: "center" }}>
         <h1 style={{ fontSize: "var(--text-h2)" }}>{existing ? "Your changes are saved." : done.pending ? "Thanks! We'll check your item soon." : "Your item is live."}</h1>
-        <p className="muted">{done.pending ? "New listings are checked before they go public. You'll see it in My listings meanwhile." : "Share it on WhatsApp to sell faster."}</p>
+        <p className="muted">{done.pending ? "New listings are checked before they go public. You'll see it in My listings meanwhile." : "Share the link with friends to sell faster."}</p>
         <div className="row" style={{ justifyContent: "center" }}>
-          <a className="btn btn-primary" href={share} target="_blank" rel="noopener">Share on WhatsApp</a>
+          <button type="button" className="btn btn-primary" onClick={share}>Share listing</button>
           <Link className="btn" href={`/listing/${done.id}`}>View listing</Link>
           {!existing ? <button type="button" className="btn btn-ghost" onClick={() => { setDone(null); setPics([]); setKeep([]); setF({ title: "", category: "", subcategory: "", condition: "good", price: "", is_free: false, negotiable: false, town: f.town, area: f.area, description: "", video_url: "" }); setAttrs({}); }}>Post another</button> : null}
         </div>
@@ -340,8 +343,9 @@ export default function SellForm({ editId }) {
       </div>
       {needsApproval && !existing ? <p className="notice">New listings are checked by Msika before they go public.</p> : null}
       <div className="notice">
-        {myPhone && waLink(myPhone) ? <>Buyers will contact you on <strong className="phone">{prettyPhone(myPhone)}</strong>. <Link href="/account/profile">Change</Link></>
-          : <>Add your WhatsApp number so buyers can reach you. <Link href="/account/profile">Add number</Link></>}
+        Buyers message you in your <Link href="/messages">Msika chats</Link>.{" "}
+        {myPhone ? <>Signed-in members can also call you on <strong className="phone">{prettyPhone(myPhone)}</strong>. <Link href="/account/profile">Change</Link></>
+          : <>Add a phone number if you'd like buyers to call you too. <Link href="/account/profile">Add number</Link></>}
       </div>
 
       {formErr ? <p className="form-error" role="alert">{formErr}</p> : null}

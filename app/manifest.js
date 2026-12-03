@@ -2,7 +2,7 @@ export default function manifest() {
   return {
     name: "Msika — Zambia's second-hand market",
     short_name: "Msika",
-    description: "Buy and sell near you. In Kwacha. On WhatsApp.",
+    description: "Buy and sell near you. In Kwacha.",
     start_url: "/?source=app",
     scope: "/",
     display: "standalone",

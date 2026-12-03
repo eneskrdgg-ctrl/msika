@@ -73,26 +73,45 @@ export default function Chat({ id }) {
 
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs.length]);
 
+  async function post(data, preview) {
+    const pb = getPB();
+    const m = await pb.collection("chat_messages").create({ conversation: id, sender: user.id, ...data });
+    setMsgs((x) => (x.some((y) => y.id === m.id) ? x : [...x, m]));
+    const mine = conv.buyer === user.id ? "buyer_read_at" : "seller_read_at";
+    pb.collection("conversations").update(id, { last_text: preview.slice(0, 200), last_sender: user.id, last_at: pbDate(), [mine]: pbDate() })
+      .then(() => fetch("/server/notify", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + pb.authStore.token }, body: JSON.stringify({ conversation: id }) }))
+      .catch(() => {});
+  }
+
+  function failed(ex) {
+    if (ex && ex.status === 400 && !user.verified && !user.phone_verified) { window.location.href = "/verify"; return; }
+    toast(ex && ex.status === 429 ? "You're sending a lot of messages. Wait a minute." : errorMessage(ex, "Couldn't send. Try again."));
+  }
+
   async function send(e) {
     e.preventDefault();
     const body = text.trim();
     if (!body || busy) return;
     setBusy(true);
-    const pb = getPB();
     try {
-      const m = await pb.collection("chat_messages").create({ conversation: id, sender: user.id, body: body.slice(0, 2000) });
-      setMsgs((x) => (x.some((y) => y.id === m.id) ? x : [...x, m]));
+      await post({ body: body.slice(0, 2000) }, body);
       setText("");
-      const mine = conv.buyer === user.id ? "buyer_read_at" : "seller_read_at";
-      pb.collection("conversations").update(id, { last_text: body.slice(0, 200), last_sender: user.id, last_at: pbDate(), [mine]: pbDate() })
-        .then(() => fetch("/server/notify", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + pb.authStore.token }, body: JSON.stringify({ conversation: id }) }))
-        .catch(() => {});
     } catch (ex) {
-      if (ex && ex.status === 400 && !user.verified && !user.phone_verified) { window.location.href = "/verify"; return; }
-      toast(ex && ex.status === 429 ? "You're sending a lot of messages. Wait a minute." : errorMessage(ex, "Couldn't send. Try again."));
+      failed(ex);
     } finally {
       setBusy(false);
     }
+  }
+
+  function shareLocation() {
+    if (!navigator.geolocation) { toast("Your phone can't share its location here."); return; }
+    toast("Finding your location…");
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      setBusy(true);
+      try {
+        await post({ body: "", lat: Number(pos.coords.latitude.toFixed(5)), lng: Number(pos.coords.longitude.toFixed(5)) }, "📍 Location");
+      } catch (ex) { failed(ex); } finally { setBusy(false); }
+    }, () => toast("Allow location access to share where you are."), { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
   }
 
   if (!ready) return null;
@@ -134,7 +153,12 @@ export default function Chat({ id }) {
         ) : null}
         {msgs.map((m) => (
           <div key={m.id} className={"bubble" + (m.sender === user.id ? " me" : "")}>
-            <p>{m.body}</p>
+            {m.lat || m.lng ? (
+              <a className="chat-loc" href={`https://www.google.com/maps?q=${m.lat},${m.lng}`} target="_blank" rel="noopener">
+                <span className="pin" aria-hidden="true">📍</span><span><strong>Shared location</strong><span className="small">Open in Maps</span></span>
+              </a>
+            ) : null}
+            {m.body ? <p>{m.body}</p> : null}
             <span className="t">{timeOf(m.created)}</span>
           </div>
         ))}
@@ -145,10 +169,15 @@ export default function Chat({ id }) {
       </div>
 
       <form className="chat-form" onSubmit={send}>
-        <label htmlFor="chat-input" className="sr-only">Message</label>
-        <textarea id="chat-input" rows={1} value={text} maxLength={2000} placeholder="Write a message…" onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(min-width: 768px)").matches) { e.preventDefault(); send(e); } }} />
-        <button type="submit" className="btn btn-primary" disabled={busy || !text.trim()}>Send</button>
+        <div className="chat-row">
+          <button type="button" className="btn btn-ghost chat-clip" aria-label="Share my location" title="Share my location" onClick={shareLocation} disabled={busy}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>
+          </button>
+          <label htmlFor="chat-input" className="sr-only">Message</label>
+          <textarea id="chat-input" rows={1} value={text} maxLength={2000} placeholder="Write a message…" onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(min-width: 768px)").matches) { e.preventDefault(); send(e); } }} />
+          <button type="submit" className="btn btn-primary" disabled={busy || !text.trim()}>Send</button>
+        </div>
       </form>
     </div>
   );

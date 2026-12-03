@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth, toast, copyText, viewerId, usePhone } from "@/lib/client";
 import MemberGate from "./MemberGate";
 import { getPB, errorMessage } from "@/lib/pb";
-import { kwacha, waLink, telLink, prettyPhone, firstName, REPORT_REASONS, SITE_URL, pbDate, daysLeft, parseDate, RENEW_AFTER_HOURS } from "@/lib/labels";
+import { telLink, prettyPhone, firstName, REPORT_REASONS, SITE_URL, pbDate, daysLeft, parseDate, RENEW_AFTER_HOURS } from "@/lib/labels";
 import { openConversation } from "@/lib/chat";
 import FavButton from "./FavButton";
-import { WhatsAppIcon, PhoneIcon, ShareIcon, FlagIcon } from "./Icons";
+import { PhoneIcon, ShareIcon, FlagIcon } from "./Icons";
 
 export default function ListingActions({ listing, seller }) {
   const { user, ready } = useAuth();
@@ -76,8 +76,6 @@ export default function ListingActions({ listing, seller }) {
 
   const phone = sellerPhone;
   const expired = daysLeft(listing) <= 0;
-  const msg = `Hi ${firstName(seller && seller.name) || "there"}, I saw your "${listing.title}" on Msika${listing.is_free ? "" : " for " + kwacha(listing.price)}. Is it still available? ${url}`;
-  const wa = phone ? waLink(phone, msg) : null;
   const tel = phone ? telLink(phone) : null;
 
   async function share() {
@@ -102,24 +100,19 @@ export default function ListingActions({ listing, seller }) {
           catch (e) { if (e && e.status === 400 && !user.verified && !user.phone_verified) { router.push("/verify"); return; } toast(errorMessage(e, "Couldn't open the chat. Try again.")); setOpening(false); }
         }}>{opening ? "Opening chat…" : "Message seller"}</button>
       )}
-      {listing.status === "sold" || expired ? null : phone === null ? <p className="small muted">Loading contact details…</p> : wa ? (
-        <>
-          <a className="btn btn-block" href={wa} target="_blank" rel="noopener"><WhatsAppIcon style={{ color: "#25D366" }} /> Chat on WhatsApp</a>
-          <div className="row" style={{ justifyContent: "space-between" }}>
-            <span className="phone" ref={numRef}>{prettyPhone(phone)}</span>
-            <div className="row">
-              {tel ? <a className="btn btn-sm" href={tel}><PhoneIcon /> Call</a> : null}
-              <button type="button" className="btn btn-sm" onClick={async () => {
-                const ok = await copyText(prettyPhone(phone), () => {
-                  const r = document.createRange(); r.selectNodeContents(numRef.current); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-                });
-                toast(ok ? "Number copied" : "Number selected — copy it from here");
-              }}>Copy number</button>
-            </div>
+      {listing.status === "sold" || expired || !phone || !tel ? null : (
+        <div className="row" style={{ justifyContent: "space-between" }}>
+          <span className="phone" ref={numRef}>{prettyPhone(phone)}</span>
+          <div className="row">
+            <a className="btn btn-sm" href={tel}><PhoneIcon /> Call</a>
+            <button type="button" className="btn btn-sm" onClick={async () => {
+              const ok = await copyText(prettyPhone(phone), () => {
+                const r = document.createRange(); r.selectNodeContents(numRef.current); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+              });
+              toast(ok ? "Number copied" : "Number selected — copy it from here");
+            }}>Copy number</button>
           </div>
-        </>
-      ) : (
-        <p className="small muted">This seller hasn't added a phone number yet.</p>
+        </div>
       )}
         </>
       )}

@@ -4,7 +4,6 @@ import ListingCard from "@/components/ListingCard";
 import { Avatar } from "@/components/Chrome";
 import { fetchUser, fetchRating, getPB, withRetry, publicBase, LIST_FIELDS } from "@/lib/pb";
 import { TOWN_LABEL, memberSince, waLink, SITE_URL } from "@/lib/labels";
-import { WhatsAppIcon } from "@/components/Icons";
 import { Stars, TrustedBadge, PhoneBadge } from "@/components/Badges";
 import ReviewForm from "@/components/ReviewForm";
 import SellerContact from "@/components/SellerContact";
