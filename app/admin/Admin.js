@@ -61,6 +61,20 @@ function Overview({ go }) {
       {box(s.users, "Members", "users")}
       {box(s.sold, "Sold")}
       {box(s.hidden, "Hidden")}
+      {s.sources && Object.keys(s.sources).length ? (
+        <div className="card" style={{ gridColumn: "1 / -1" }}>
+          <h2 style={{ fontSize: "var(--text-h3)", marginBottom: 8 }}>Where members come from</h2>
+          <table className="src-table">
+            <thead><tr><th>Channel</th><th>Members</th><th>Last 30 days</th><th>Listings</th></tr></thead>
+            <tbody>
+              {Object.entries(s.sources).sort((a, b) => b[1].members - a[1].members).map(([k, v]) => (
+                <tr key={k}><td>{k}</td><td>{v.members}</td><td>{v.recent}</td><td>{v.listings}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="small muted" style={{ marginTop: 8 }}>Add ?ref=name to links you share, e.g. getmsika.com/start?ref=tiktok. "unknown" = joined before tracking began.</p>
+        </div>
+      ) : null}
     </div>
   );
 }

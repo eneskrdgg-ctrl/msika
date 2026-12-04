@@ -1,4 +1,5 @@
 "use client";
+import { saveRef } from "@/lib/ref";
 import { useEffect, useState } from "react";
 import { getPB } from "@/lib/pb";
 
@@ -18,7 +19,9 @@ export default function GoogleButton({ onDone, onError }) {
       <button type="button" className="btn btn-block google" disabled={busy} onClick={async () => {
         setBusy(true);
         try {
-          const r = await getPB().collection("users").authWithOAuth2({ provider: "google", createData: { website: "" } });
+          const pb = getPB();
+          const r = await pb.collection("users").authWithOAuth2({ provider: "google", createData: { website: "" } });
+          if (r && r.meta && r.meta.isNew) await saveRef(pb);
           onDone && onDone(r);
         } catch (e) {
           if (!(e && e.isAbort)) onError && onError("Google sign-in didn't finish. Try again, or use email.");

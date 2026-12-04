@@ -45,7 +45,25 @@ export async function POST(req) {
           count("users", ""), count("listings", 'status = "active" && hidden = false && pending = false'),
           count("listings", 'status = "sold"'), count("listings", "pending = true"), count("listings", "hidden = true"), count("reports", 'status = "new"'),
         ]);
-        return Response.json({ users, active, sold, pending, hidden, reports });
+        // Members and listings per channel (users.signup_source, set from ?ref= on first visit).
+        const sources = {};
+        try {
+          const [us, ls] = await Promise.all([
+            admin.collection("users").getFullList({ fields: "id,signup_source,created", batch: 500 }),
+            L.getFullList({ fields: "seller", batch: 500 }),
+          ]);
+          const by = {};
+          const since = Date.now() - 30 * 86400000;
+          for (const u of us) {
+            const k = u.signup_source || "unknown";
+            by[u.id] = k;
+            const o = (sources[k] ||= { members: 0, recent: 0, listings: 0 });
+            o.members++;
+            if (Date.parse(u.created.replace(" ", "T")) > since) o.recent++;
+          }
+          for (const l of ls) { const k = by[l.seller]; if (k) sources[k].listings++; }
+        } catch {}
+        return Response.json({ users, active, sold, pending, hidden, reports, sources });
       }
       case "pending": {
         const r = await L.getList(1, 50, { filter: "pending = true", sort: "-created", expand: "seller", fields: LISTING_FIELDS });

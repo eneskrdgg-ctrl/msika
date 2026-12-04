@@ -668,3 +668,34 @@ dialog.sheet:not([open]) { display: none; }
 .chat-loc .pin { font-size: 1.6rem; }
 .chat-loc > span:last-child { display: flex; flex-direction: column; }
 .chat-loc .small { text-decoration: underline; opacity: .9; }
+
+/* Admin: members per channel */
+.src-table { width: 100%; border-collapse: collapse; font-size: var(--text-small, 14px); }
+.src-table th, .src-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line, #e5e5e5); }
+.src-table td:not(:first-child), .src-table th:not(:first-child) { text-align: right; }
+
+/* /start landing page (ads) */
+.start { display: flex; flex-direction: column; gap: var(--space-4); padding-block: var(--space-3) var(--space-5); }
+.start-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding-block: var(--space-3); }
+.start-kicker { font-weight: 700; color: var(--color-primary); text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
+.start-hero h1 { font-size: clamp(30px, 7vw, 48px); line-height: 1.08; max-width: 16ch; }
+.start-hero h1 em { font-style: normal; color: var(--color-primary); }
+.start-lead { max-width: 46ch; color: var(--color-text-muted, inherit); }
+.start-cta { min-height: 52px; padding-inline: var(--space-4); font-size: 17px; }
+.start-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.start-step { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.start-ico { font-size: 28px; line-height: 1; }
+.start-h { font-size: var(--text-h3, 20px); margin-bottom: var(--space-2); }
+.start-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.start-why { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+.start-why > div { display: flex; flex-direction: column; gap: 2px; border-left: 3px solid var(--color-primary); padding-left: 10px; }
+.start-faq { display: flex; flex-direction: column; gap: 8px; }
+.start-faq summary { font-weight: 600; cursor: pointer; }
+.start-faq details p { margin-top: 8px; }
+.start-end { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+@media (max-width: 639px) {
+  .start-steps { grid-template-columns: 1fr; }
+  .start-step { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+  .start-step .small { flex-basis: 100%; padding-left: 38px; }
+  .start-why { grid-template-columns: 1fr 1fr; }
+}

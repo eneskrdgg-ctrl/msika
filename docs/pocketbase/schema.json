@@ -82,6 +82,13 @@
           "name": "area",
           "type": "text",
           "max": 60
+        },
+        {
+          "name": "signup_source",
+          "type": "text",
+          "max": 30,
+          "pattern": "^[a-z0-9_-]*$",
+          "hidden": true
         }
       ],
       "authOptions": {

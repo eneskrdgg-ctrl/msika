@@ -1,4 +1,5 @@
 "use client";
+import { saveRef } from "@/lib/ref";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -99,6 +100,7 @@ export default function SignIn() {
       setRemember(keep);
       await pb.collection("users").authWithPassword(em, password);
       const uid = pb.authStore.record.id;
+      await saveRef(pb);
       if (full) { try { await savePhone(uid, "+" + full); } catch {} }
       if (street.trim()) { try { await saveStreet(uid, street.trim()); } catch {} }
       try { await sendEmailConfirm(em); } catch {}

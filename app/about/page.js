@@ -12,7 +12,7 @@ export default function Page() {
       <h2>How it works</h2>
       <ol>
         <li><strong>Post it.</strong> Take up to three photos, add a price in Kwacha and your town. It's free.</li>
-        <li><strong>Get a message.</strong> Buyers find your item and message you in Msika chat — they can send photos, videos and their location.</li>
+        <li><strong>Get a message.</strong> Buyers find your item and message you in Msika chat — they can also share their location to meet up.</li>
         <li><strong>Meet and sell.</strong> Agree the price, meet somewhere safe, and hand it over.</li>
       </ol>
       <p>No middleman, no fees, no complicated checkout. Just people buying and selling, like at the market.</p>
