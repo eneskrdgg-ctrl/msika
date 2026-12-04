@@ -1,0 +1,87 @@
+// Msika social posting (Facebook Page + Instagram) through the Graph API.
+// The Page token is injected by the session's network proxy; nothing secret lives here.
+// Run with: NODE_USE_ENV_PROXY=1 node marketing/social.mjs <command>
+//   upload <slidesDir>        upload every post's slides as unpublished Page photos → marketing/queue.json
+//   fb-now <key>              publish a Facebook post now
+//   fb-schedule <key> <iso>   schedule a Facebook post
+//   ig-now <key>              publish an Instagram carousel now
+//   ig-today                  publish the Instagram post queued for today (Africa/Lusaka), once
+import fs from "fs";
+import path from "path";
+
+const G = "https://graph.facebook.com/v21.0";
+const PAGE = "1462920000241341";
+const IG = "17841414969966239";
+const H = { Authorization: "Bearer proxy-injected" };
+const DIR = path.dirname(new URL(import.meta.url).pathname);
+const POSTS = JSON.parse(fs.readFileSync(path.join(DIR, "posts.json"), "utf8"));
+const QFILE = path.join(DIR, "queue.json");
+const queue = () => (fs.existsSync(QFILE) ? JSON.parse(fs.readFileSync(QFILE, "utf8")) : {});
+const save = (q) => fs.writeFileSync(QFILE, JSON.stringify(q, null, 2) + "\n");
+const post = (key) => { const p = POSTS.find((x) => x.key === key); if (!p) throw new Error("no post " + key); return p; };
+
+async function api(p, opt = {}) {
+  const r = await fetch(G + p, { ...opt, headers: { ...H, ...(opt.headers || {}) } });
+  const j = await r.json();
+  if (!r.ok || j.error) throw new Error(p + " → " + JSON.stringify(j.error || j));
+  return j;
+}
+const form = (o) => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.append(k, typeof v === "string" ? v : JSON.stringify(v)); return f; };
+
+const fbText = (p) => `${p.text}\n\n👉 Post your free ad: getmsika.com/start?ref=facebook\n\n${p.tags}`;
+const igText = (p) => `${p.text}\n\n👉 Link in bio: getmsika.com\n\n${p.tags}`;
+
+const [cmd, a, b] = process.argv.slice(2);
+const q = queue();
+
+if (cmd === "upload") {
+  for (const p of POSTS) {
+    if (q[p.key]?.photos?.length) continue;
+    const files = fs.readdirSync(path.join(a, p.key)).filter((f) => f.endsWith(".jpg")).sort();
+    const ids = [];
+    for (const f of files) {
+      const fd = new FormData();
+      fd.append("published", "false");
+      fd.append("temporary", "true");
+      fd.append("source", new Blob([fs.readFileSync(path.join(a, p.key, f))], { type: "image/jpeg" }), f);
+      ids.push((await api(`/${PAGE}/photos`, { method: "POST", body: fd })).id);
+    }
+    q[p.key] = { ...(q[p.key] || {}), photos: ids };
+    save(q);
+    console.log("uploaded", p.key, ids.length);
+  }
+} else if (cmd === "fb-now" || cmd === "fb-schedule") {
+  const p = post(a);
+  const body = { message: fbText(p), attached_media: q[a].photos.map((id) => ({ media_fbid: id })) };
+  if (cmd === "fb-schedule") { body.published = "false"; body.scheduled_publish_time = String(Math.floor(Date.parse(b) / 1000)); }
+  const r = await api(`/${PAGE}/feed`, { method: "POST", body: form(body) });
+  q[a].fb = { id: r.id, at: b || new Date().toISOString() };
+  save(q);
+  console.log(cmd, a, r.id);
+} else if (cmd === "ig-now" || cmd === "ig-today") {
+  let key = a;
+  if (cmd === "ig-today") {
+    const today = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10); // Africa/Lusaka (UTC+2)
+    key = Object.keys(q).find((k) => q[k].igDay === today && !q[k].ig);
+    if (!key) { console.log("nothing queued for Instagram on", today); process.exit(0); }
+  }
+  const p = post(key);
+  const kids = [];
+  for (const id of q[key].photos) {
+    const img = (await api(`/${id}?fields=images`)).images[0].source;
+    kids.push((await api(`/${IG}/media`, { method: "POST", body: form({ image_url: img, is_carousel_item: "true" }) })).id);
+  }
+  const car = await api(`/${IG}/media`, { method: "POST", body: form({ media_type: "CAROUSEL", children: kids.join(","), caption: igText(p) }) });
+  for (let i = 0; i < 20; i++) { // wait until Instagram has processed the carousel
+    const s = await api(`/${car.id}?fields=status_code`);
+    if (s.status_code === "FINISHED") break;
+    if (s.status_code === "ERROR") throw new Error("carousel failed");
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  const r = await api(`/${IG}/media_publish`, { method: "POST", body: form({ creation_id: car.id }) });
+  q[key].ig = { id: r.id, at: new Date().toISOString() };
+  save(q);
+  console.log("instagram", key, r.id);
+} else {
+  console.log("commands: upload | fb-now | fb-schedule | ig-now | ig-today");
+}
