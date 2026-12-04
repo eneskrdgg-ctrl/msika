@@ -1,0 +1,28 @@
+{
+  "note": "status: todo (find contact) | ready (email+text set, send next) | dm (owner sends by hand) | emailed | dmsent | replied | declined | skip. ref links: getmsika.com/start?ref=<ref>",
+  "targets": [
+    { "id": "kendumbo", "type": "influencer", "name": "Ken Dumbo", "handle": "@kendumbocomedy", "platform": "tiktok", "niche": "comedy", "ref": "kendumbo", "status": "todo" },
+    { "id": "bamatero", "type": "influencer", "name": "Ba Matero (Francis Nundwe)", "handle": "Ba Matero", "platform": "facebook", "niche": "comedy", "ref": "bamatero", "status": "todo" },
+    { "id": "zedlionness", "type": "influencer", "name": "Esther Chileshe", "handle": "@zedlionness", "platform": "tiktok", "niche": "lifestyle", "ref": "zedlionness", "status": "todo" },
+    { "id": "yourfavafrican", "type": "influencer", "name": "Rose Mwambayi", "handle": "@yourfavafrican", "platform": "instagram", "niche": "comedy/lifestyle", "ref": "yfa", "status": "todo" },
+    { "id": "mrhandsome", "type": "influencer", "name": "Mr Handsome Comedy", "handle": "@mrhandsomecomedy1", "platform": "tiktok", "niche": "comedy", "ref": "mrhandsome", "status": "todo" },
+    { "id": "doramoono", "type": "influencer", "name": "Dora Moono Nyambe", "handle": "@doramoononyambe", "platform": "tiktok", "niche": "lifestyle/charity", "ref": "dora", "status": "todo" },
+    { "id": "cleoicequeen", "type": "influencer", "name": "Frozie Froze", "handle": "@cleoicequeen", "platform": "instagram", "niche": "entertainment", "ref": "frozie", "status": "todo" },
+    { "id": "bosslady_alice", "type": "influencer", "name": "Alice Rowland's Musukwa", "handle": "@bosslady_alice", "platform": "instagram", "niche": "business/lifestyle", "ref": "alice", "status": "todo" },
+    { "id": "masiliso", "type": "influencer", "name": "Masiliso Mutumba", "handle": "", "platform": "tiktok", "niche": "beauty/health", "ref": "masiliso", "status": "todo" },
+    { "id": "techtrends", "type": "media", "name": "TechTrends Zambia", "handle": "techtrends.co.zm", "platform": "web", "niche": "tech news", "ref": "techtrends", "status": "todo", "note": "pitch a story: new Zambian marketplace" },
+    { "id": "ngosastyles", "type": "shop", "name": "Ngosa Styles", "handle": "", "platform": "instagram", "niche": "fashion, 5 shops in Lusaka", "ref": "ngosa", "status": "todo" },
+    { "id": "bizdeals", "type": "page", "name": "Zambian Business Deals", "handle": "facebook.com/zambianBinez", "platform": "facebook", "niche": "buy/sell page", "ref": "bizdeals", "status": "dm" },
+    { "id": "zmtrucks", "type": "page", "name": "Zambia Trucks & Trailers", "handle": "facebook.com/zambiatrucks", "platform": "facebook", "niche": "vehicles", "ref": "zmtrucks", "status": "dm" },
+    { "id": "amasampo", "type": "group", "name": "Let's Talk Ama Sampo", "handle": "", "platform": "facebook", "niche": "buy/sell group ~55k", "ref": "fbgroup", "status": "dm" },
+    { "id": "kitweforum", "type": "group", "name": "Kitwe Forum", "handle": "facebook.com/groups/kitweforum", "platform": "facebook", "niche": "Kitwe community", "ref": "fbgroup", "status": "dm" },
+    { "id": "grp-lusaka", "type": "group-search", "name": "Lusaka buy and sell groups", "handle": "search: Lusaka buy and sell", "platform": "facebook", "ref": "fbgroup", "status": "dm" },
+    { "id": "grp-kitwe", "type": "group-search", "name": "Kitwe buy and sell groups", "handle": "search: Kitwe buy and sell", "platform": "facebook", "ref": "fbgroup", "status": "dm" },
+    { "id": "grp-ndola", "type": "group-search", "name": "Ndola buy and sell groups", "handle": "search: Ndola buy and sell", "platform": "facebook", "ref": "fbgroup", "status": "dm" },
+    { "id": "grp-livingstone", "type": "group-search", "name": "Livingstone buy and sell groups", "handle": "search: Livingstone buy and sell", "platform": "facebook", "ref": "fbgroup", "status": "dm" },
+    { "id": "grp-kabwe", "type": "group-search", "name": "Kabwe buy and sell groups", "handle": "search: Kabwe buy and sell", "platform": "facebook", "ref": "fbgroup", "status": "dm" },
+    { "id": "grp-chipata", "type": "group-search", "name": "Chipata buy and sell groups", "handle": "search: Chipata buy and sell", "platform": "facebook", "ref": "fbgroup", "status": "dm" },
+    { "id": "sellers-marketplace", "type": "seller-task", "name": "Active sellers on FB Marketplace / groups", "handle": "10 a day, template 2", "platform": "facebook", "ref": "seller", "status": "dm", "repeat": true },
+    { "id": "sellers-ig", "type": "seller-task", "name": "Small Instagram shops (phones, fashion, furniture) in Zambia", "handle": "search #lusakavendor #zambiavendors #lusakashop; 5 a day", "platform": "instagram", "ref": "igshop", "status": "dm", "repeat": true }
+  ]
+}
