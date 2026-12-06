@@ -10,7 +10,8 @@
       "niche": "comedy",
       "ref": "kendumbo",
       "status": "todo",
-      "note": "2026-12-05 no public email found - try his IG/TikTok bio or Crown TV"
+      "note": "2026-12-05 no public email found - try his IG/TikTok bio or Crown TV",
+      "lastShown": "2026-12-06"
     },
     {
       "id": "bamatero",
@@ -20,7 +21,9 @@
       "platform": "facebook",
       "niche": "comedy",
       "ref": "bamatero",
-      "status": "todo"
+      "status": "todo",
+      "note": "2026-12-06 no public email found (works with MTN Zambia, GSB) - DM by hand",
+      "lastShown": "2026-12-06"
     },
     {
       "id": "zedlionness",
@@ -31,7 +34,8 @@
       "niche": "lifestyle",
       "ref": "zedlionness",
       "status": "todo",
-      "note": "2026-12-05 no public email found"
+      "note": "2026-12-05 no public email found",
+      "lastShown": "2026-12-06"
     },
     {
       "id": "yourfavafrican",
@@ -42,7 +46,8 @@
       "niche": "comedy/lifestyle",
       "ref": "yfa",
       "status": "todo",
-      "note": "2026-12-05 no public email found"
+      "note": "2026-12-05 no public email found",
+      "lastShown": "2026-12-06"
     },
     {
       "id": "mrhandsome",
@@ -52,7 +57,8 @@
       "platform": "tiktok",
       "niche": "comedy",
       "ref": "mrhandsome",
-      "status": "todo"
+      "status": "todo",
+      "lastShown": "2026-12-06"
     },
     {
       "id": "doramoono",
@@ -73,7 +79,8 @@
       "platform": "instagram",
       "niche": "entertainment",
       "ref": "frozie",
-      "status": "todo"
+      "status": "todo",
+      "lastShown": "2026-12-06"
     },
     {
       "id": "bosslady_alice",
@@ -200,7 +207,8 @@
       "handle": "search: Livingstone buy and sell",
       "platform": "facebook",
       "ref": "fbgroup",
-      "status": "dm"
+      "status": "dm",
+      "lastShown": "2026-12-06"
     },
     {
       "id": "grp-kabwe",
@@ -209,7 +217,8 @@
       "handle": "search: Kabwe buy and sell",
       "platform": "facebook",
       "ref": "fbgroup",
-      "status": "dm"
+      "status": "dm",
+      "lastShown": "2026-12-06"
     },
     {
       "id": "grp-chipata",
@@ -218,7 +227,8 @@
       "handle": "search: Chipata buy and sell",
       "platform": "facebook",
       "ref": "fbgroup",
-      "status": "dm"
+      "status": "dm",
+      "lastShown": "2026-12-06"
     },
     {
       "id": "sellers-marketplace",
@@ -229,7 +239,7 @@
       "ref": "seller",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-05"
+      "lastShown": "2026-12-06"
     },
     {
       "id": "sellers-ig",
@@ -240,7 +250,48 @@
       "ref": "igshop",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-05"
+      "lastShown": "2026-12-06"
+    },
+    {
+      "id": "newsdiggers",
+      "type": "media",
+      "name": "News Diggers!",
+      "handle": "diggers.news",
+      "platform": "web",
+      "niche": "national news",
+      "ref": "newsdiggers",
+      "status": "todo",
+      "note": "staff emails listed on site - find business/tech desk"
+    },
+    {
+      "id": "mwebantu",
+      "type": "media",
+      "name": "Mwebantu",
+      "handle": "",
+      "platform": "web/facebook",
+      "niche": "news & entertainment",
+      "ref": "mwebantu",
+      "status": "todo"
+    },
+    {
+      "id": "zambiamonitor",
+      "type": "media",
+      "name": "Zambia Monitor (Tech)",
+      "handle": "zambiamonitor.com",
+      "platform": "web",
+      "niche": "business/tech news",
+      "ref": "zmonitor",
+      "status": "todo"
+    },
+    {
+      "id": "zedads",
+      "type": "agency",
+      "name": "Zed Ads & Marketing",
+      "handle": "zedadsmarketing4.odoo.com",
+      "platform": "web",
+      "niche": "Lusaka digital marketing agency",
+      "ref": "zedads",
+      "status": "todo"
     }
   ]
 }
