@@ -91,7 +91,8 @@
       "niche": "business/lifestyle",
       "ref": "alice",
       "status": "todo",
-      "note": "2026-12-05 no public business email found"
+      "note": "2026-12-05 no public business email found",
+      "lastShown": "2026-12-07"
     },
     {
       "id": "masiliso",
@@ -101,7 +102,8 @@
       "platform": "tiktok",
       "niche": "beauty/health",
       "ref": "masiliso",
-      "status": "todo"
+      "status": "todo",
+      "lastShown": "2026-12-07"
     },
     {
       "id": "techtrends",
@@ -111,8 +113,9 @@
       "platform": "web",
       "niche": "tech news",
       "ref": "techtrends",
-      "status": "todo",
-      "note": "2026-12-05 no editor email in search - use the contact form on techtrends.co.zm"
+      "status": "dm",
+      "note": "2026-12-05 no editor email in search - use the contact form on techtrends.co.zm",
+      "lastShown": "2026-12-07"
     },
     {
       "id": "ngosastyles",
@@ -239,7 +242,7 @@
       "ref": "seller",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-06"
+      "lastShown": "2026-12-07"
     },
     {
       "id": "sellers-ig",
@@ -250,7 +253,7 @@
       "ref": "igshop",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-06"
+      "lastShown": "2026-12-07"
     },
     {
       "id": "newsdiggers",
@@ -260,8 +263,12 @@
       "platform": "web",
       "niche": "national news",
       "ref": "newsdiggers",
-      "status": "todo",
-      "note": "staff emails listed on site - find business/tech desk"
+      "status": "emailed",
+      "note": "2026-12-07 News Editor address from diggers.news staff page (published as ulande [at] diggers [dot] news)",
+      "email": "ulande@diggers.news",
+      "subject": "Story idea: Msika, a free buy & sell marketplace built for Zambia",
+      "text": "Dear Ulande,\n\nI follow News Diggers' business coverage and thought this might interest your readers.\n\nI'm Enes, founder of Msika (getmsika.com), a new online marketplace made for Zambia. Anyone can post things they no longer use, from phones and furniture to vehicles, for free and with no commission. Buyers chat with the seller directly, listings are moderated, and there are clear safety tips for meeting in person. It works on any phone and is live across Lusaka, the Copperbelt, Livingstone, Chipata and other towns.\n\nThe idea is simple: many households have money sitting in unused items, and selling locally should be safe and cost nothing.\n\nI'd be happy to share more details, numbers from our first weeks, or do a short interview. You can see the site at getmsika.com/start?ref=newsdiggers.\n\nThank you for your time,\nEnes\nMsika\ninfo@getmsika.com",
+      "emailedAt": "2026-12-07"
     },
     {
       "id": "mwebantu",
@@ -271,7 +278,9 @@
       "platform": "web/facebook",
       "niche": "news & entertainment",
       "ref": "mwebantu",
-      "status": "todo"
+      "status": "dm",
+      "note": "2026-12-07 no email in search - message their Facebook page by hand",
+      "lastShown": "2026-12-07"
     },
     {
       "id": "zambiamonitor",
@@ -281,7 +290,9 @@
       "platform": "web",
       "niche": "business/tech news",
       "ref": "zmonitor",
-      "status": "todo"
+      "status": "dm",
+      "note": "2026-12-07 contact page has no email in search - use form at zambiamonitor.com/contact-us",
+      "lastShown": "2026-12-07"
     },
     {
       "id": "zedads",
@@ -291,7 +302,48 @@
       "platform": "web",
       "niche": "Lusaka digital marketing agency",
       "ref": "zedads",
-      "status": "todo"
+      "status": "todo",
+      "lastShown": "2026-12-07"
+    },
+    {
+      "id": "grp-solwezi",
+      "type": "group-search",
+      "name": "Solwezi buy and sell groups",
+      "handle": "search: Solwezi buy and sell",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-07"
+    },
+    {
+      "id": "grp-kasama",
+      "type": "group-search",
+      "name": "Kasama buy and sell groups",
+      "handle": "search: Kasama buy and sell",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-07"
+    },
+    {
+      "id": "grp-mansa",
+      "type": "group-search",
+      "name": "Mansa buy and sell groups",
+      "handle": "search: Mansa buy and sell",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-07"
+    },
+    {
+      "id": "grp-mongu",
+      "type": "group-search",
+      "name": "Mongu buy and sell groups",
+      "handle": "search: Mongu buy and sell",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-07"
     }
   ]
 }
