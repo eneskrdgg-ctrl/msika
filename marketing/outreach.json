@@ -11,7 +11,7 @@
       "ref": "kendumbo",
       "status": "todo",
       "note": "2026-12-05 no public email found - try his IG/TikTok bio or Crown TV",
-      "lastShown": "2026-12-06"
+      "lastShown": "2026-12-08"
     },
     {
       "id": "bamatero",
@@ -23,7 +23,7 @@
       "ref": "bamatero",
       "status": "todo",
       "note": "2026-12-06 no public email found (works with MTN Zambia, GSB) - DM by hand",
-      "lastShown": "2026-12-06"
+      "lastShown": "2026-12-08"
     },
     {
       "id": "zedlionness",
@@ -35,7 +35,7 @@
       "ref": "zedlionness",
       "status": "todo",
       "note": "2026-12-05 no public email found",
-      "lastShown": "2026-12-06"
+      "lastShown": "2026-12-08"
     },
     {
       "id": "yourfavafrican",
@@ -344,6 +344,112 @@
       "ref": "fbgroup",
       "status": "dm",
       "lastShown": "2026-12-07"
+    },
+    {
+      "id": "bongohive",
+      "type": "media",
+      "name": "BongoHive (Lusaka tech hub)",
+      "handle": "bongohive.co.zm",
+      "platform": "web",
+      "niche": "startup community",
+      "ref": "bongohive",
+      "status": "emailed",
+      "email": "contactus@bongohive.co.zm",
+      "note": "2026-12-08 general contact listed on GOGLA directory and BongoHive podcast page",
+      "subject": "Msika: a Zambian-built marketplace, keen to connect with BongoHive",
+      "text": "Hello BongoHive team,\n\nI've followed BongoHive's work supporting Zambian founders and wanted to introduce what we're building.\n\nI'm Enes, founder of Msika (getmsika.com), a free buy & sell marketplace made for Zambia. People post things they no longer use, from phones to furniture, with no fees or commission, and buyers chat with the seller directly. It works on any phone and covers towns across the country.\n\nWe'd love to connect with the BongoHive community: a short demo at one of your events, feedback from your members, or a mention in your newsletter or podcast if it fits. I'm also happy to hear about any programmes we could apply to.\n\nYou can try it here: getmsika.com/start?ref=bongohive\n\nThank you,\nEnes\nMsika\ninfo@getmsika.com",
+      "emailedAt": "2026-12-08"
+    },
+    {
+      "id": "5fm",
+      "type": "media",
+      "name": "5FM Radio Zambia",
+      "handle": "5fm.co.zm",
+      "platform": "radio",
+      "niche": "Lusaka radio",
+      "ref": "5fm",
+      "status": "emailed",
+      "email": "5fm@zamtel.zm",
+      "note": "2026-12-08 station inbox listed on TuneIn",
+      "subject": "Listener tip: a free buy & sell site for Zambia",
+      "text": "Hello 5FM team,\n\nI'm Enes, founder of Msika (getmsika.com), a new free buy & sell marketplace made for Zambia. Anyone can post items they no longer use, from phones and furniture to vehicles, with no fees, and buyers chat with sellers directly. It works on any phone.\n\nI think it could be useful for your listeners, especially with the festive season and school costs coming up. I'd be happy to join a show for a short chat about selling safely online, or to discuss a sponsored mention. Could you tell me who handles this?\n\nThe site: getmsika.com/start?ref=5fm\n\nThank you,\nEnes\nMsika\ninfo@getmsika.com",
+      "emailedAt": "2026-12-08"
+    },
+    {
+      "id": "hotfm",
+      "type": "media",
+      "name": "Hot FM 87.7",
+      "handle": "hot877.com",
+      "platform": "radio",
+      "niche": "Lusaka radio",
+      "ref": "hotfm",
+      "status": "dm",
+      "note": "only an individual's address found - message their Facebook page",
+      "lastShown": "2026-12-08"
+    },
+    {
+      "id": "lusakatimes",
+      "type": "media",
+      "name": "Lusaka Times",
+      "handle": "lusakatimes.com",
+      "platform": "web",
+      "niche": "national news",
+      "ref": "lusakatimes",
+      "status": "dm",
+      "note": "editorial address hidden - use site contact page",
+      "lastShown": "2026-12-08"
+    },
+    {
+      "id": "zbt",
+      "type": "media",
+      "name": "Zambian Business Times",
+      "handle": "zambianbusinesstimes.com",
+      "platform": "web",
+      "niche": "business news",
+      "ref": "zbt",
+      "status": "dm",
+      "note": "no email found - contact page / WhatsApp",
+      "lastShown": "2026-12-08"
+    },
+    {
+      "id": "grp-phones",
+      "type": "group-search",
+      "name": "Phones for sale groups",
+      "handle": "search: Lusaka phones for sale",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-08"
+    },
+    {
+      "id": "grp-furniture",
+      "type": "group-search",
+      "name": "Furniture for sale groups",
+      "handle": "search: Lusaka furniture for sale",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-08"
+    },
+    {
+      "id": "grp-cars",
+      "type": "group-search",
+      "name": "Cars for sale Zambia groups",
+      "handle": "search: cars for sale Zambia",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-08"
+    },
+    {
+      "id": "grp-property",
+      "type": "group-search",
+      "name": "Houses for rent Lusaka groups",
+      "handle": "search: houses for rent Lusaka",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-08"
     }
   ]
 }
