@@ -1,20 +1,88 @@
 [
-  {"key": "1-sell-in-2-minutes",
-   "text": "Got something you don't use any more? Sell it on Msika in about 2 minutes 📸💰\n\n1️⃣ Open getmsika.com\n2️⃣ Snap a few photos\n3️⃣ Set your price in Kwacha and choose your town\n\nBuyers near you message you in Msika chat. Posting is free, no commission.",
-   "tags": "#Zambia #Lusaka #BuyAndSell #SecondHand #Msika"},
-  {"key": "2-money-in-your-house",
-   "text": "There's money hiding in your house 👀\n\nThat old phone in the drawer. The sofa nobody sits on. The bike the kids outgrew. Someone near you is looking for exactly that.\n\nTurn it into Kwacha: post it free on Msika.",
-   "tags": "#Zambia #Lusaka #Kitwe #Ndola #BuyAndSell #Msika"},
-  {"key": "3-zero-fees",
-   "text": "What does it cost to sell on Msika? K0. 🙌\n\nNo posting fee. No commission. No catch. Phones, cars, furniture, clothes and more, all over Zambia.",
-   "tags": "#Zambia #BuyAndSell #Free #Msika"},
-  {"key": "4-safety-rules",
-   "text": "3 rules for buying second-hand in Zambia 🇿🇲 Save this 🔖\n\n1. Never pay before you see it\n2. Meet in a busy public place\n3. Test it before you pay\n\nOn Msika you chat inside the app, share your location only when you want, and can report anything suspicious.",
-   "tags": "#Zambia #SafetyTips #BuyAndSell #Msika"},
-  {"key": "5-city-lusaka", "text": "Selling in Lusaka? 📍 Post it free on Msika and buyers near you in Lusaka find it. Photos, price in Kwacha, messages from buyers.", "tags": "#Lusaka #Zambia #BuyAndSell #Msika"},
-  {"key": "5-city-kitwe", "text": "Selling in Kitwe? 📍 Post it free on Msika and buyers near you in Kitwe find it. Photos, price in Kwacha, messages from buyers.", "tags": "#Kitwe #Copperbelt #Zambia #BuyAndSell #Msika"},
-  {"key": "5-city-ndola", "text": "Selling in Ndola? 📍 Post it free on Msika and buyers near you in Ndola find it. Photos, price in Kwacha, messages from buyers.", "tags": "#Ndola #Copperbelt #Zambia #BuyAndSell #Msika"},
-  {"key": "5-city-livingstone", "text": "Selling in Livingstone? 📍 Post it free on Msika and buyers near you in Livingstone find it. Photos, price in Kwacha, messages from buyers.", "tags": "#Livingstone #Zambia #BuyAndSell #Msika"},
-  {"key": "5-city-kabwe", "text": "Selling in Kabwe? 📍 Post it free on Msika and buyers near you in Kabwe find it. Photos, price in Kwacha, messages from buyers.", "tags": "#Kabwe #Zambia #BuyAndSell #Msika"},
-  {"key": "5-city-chipata", "text": "Selling in Chipata? 📍 Post it free on Msika and buyers near you in Chipata find it. Photos, price in Kwacha, messages from buyers.", "tags": "#Chipata #Zambia #BuyAndSell #Msika"}
+ {
+  "key": "1-sell-in-2-minutes",
+  "text": "Got something you don't use any more? Sell it on Msika in about 2 minutes 📸💰\n\n1️⃣ Open getmsika.com\n2️⃣ Snap a few photos\n3️⃣ Set your price in Kwacha and choose your town\n\nBuyers near you message you in Msika chat. Posting is free, no commission.",
+  "tags": "#Zambia #Lusaka #BuyAndSell #SecondHand #Msika"
+ },
+ {
+  "key": "2-money-in-your-house",
+  "text": "There's money hiding in your house 👀\n\nThat old phone in the drawer. The sofa nobody sits on. The bike the kids outgrew. Someone near you is looking for exactly that.\n\nTurn it into Kwacha: post it free on Msika.",
+  "tags": "#Zambia #Lusaka #Kitwe #Ndola #BuyAndSell #Msika"
+ },
+ {
+  "key": "3-zero-fees",
+  "text": "What does it cost to sell on Msika? K0. 🙌\n\nNo posting fee. No commission. No catch. Phones, cars, furniture, clothes and more, all over Zambia.",
+  "tags": "#Zambia #BuyAndSell #Free #Msika"
+ },
+ {
+  "key": "4-safety-rules",
+  "text": "3 rules for buying second-hand in Zambia 🇿🇲 Save this 🔖\n\n1. Never pay before you see it\n2. Meet in a busy public place\n3. Test it before you pay\n\nOn Msika you chat inside the app, share your location only when you want, and can report anything suspicious.",
+  "tags": "#Zambia #SafetyTips #BuyAndSell #Msika"
+ },
+ {
+  "key": "5-city-lusaka",
+  "text": "Selling in Lusaka? 📍 Post it free on Msika and buyers near you in Lusaka find it. Photos, price in Kwacha, messages from buyers.",
+  "tags": "#Lusaka #Zambia #BuyAndSell #Msika"
+ },
+ {
+  "key": "5-city-kitwe",
+  "text": "Selling in Kitwe? 📍 Post it free on Msika and buyers near you in Kitwe find it. Photos, price in Kwacha, messages from buyers.",
+  "tags": "#Kitwe #Copperbelt #Zambia #BuyAndSell #Msika"
+ },
+ {
+  "key": "5-city-ndola",
+  "text": "Selling in Ndola? 📍 Post it free on Msika and buyers near you in Ndola find it. Photos, price in Kwacha, messages from buyers.",
+  "tags": "#Ndola #Copperbelt #Zambia #BuyAndSell #Msika"
+ },
+ {
+  "key": "5-city-livingstone",
+  "text": "Selling in Livingstone? 📍 Post it free on Msika and buyers near you in Livingstone find it. Photos, price in Kwacha, messages from buyers.",
+  "tags": "#Livingstone #Zambia #BuyAndSell #Msika"
+ },
+ {
+  "key": "5-city-kabwe",
+  "text": "Selling in Kabwe? 📍 Post it free on Msika and buyers near you in Kabwe find it. Photos, price in Kwacha, messages from buyers.",
+  "tags": "#Kabwe #Zambia #BuyAndSell #Msika"
+ },
+ {
+  "key": "5-city-chipata",
+  "text": "Selling in Chipata? 📍 Post it free on Msika and buyers near you in Chipata find it. Photos, price in Kwacha, messages from buyers.",
+  "tags": "#Chipata #Zambia #BuyAndSell #Msika"
+ },
+ {
+  "key": "r1-money-hidden",
+  "video": "promo/r1-money-hidden.mp4",
+  "text": "STOP scrolling ✋ There's money hiding in your house 👀\n\nThat phone in the drawer, the sofa nobody uses, the bike the kids outgrew… it all adds up. Someone near you is looking for exactly that.\n\nPost it FREE on Msika in 2 minutes. No fees, no commission 💰",
+  "tags": "#Msika #Zambia #Lusaka #Kitwe #Ndola #ZambiaBusiness #BuyAndSell #SellOnline #ZedVibes #Africa #SecondHand #ExtraCash"
+ },
+ {
+  "key": "r2-zero-fees",
+  "video": "promo/r2-zero-fees.mp4",
+  "text": "Selling online shouldn't cost you money 🙅🏾‍♂️\n\n❌ No fees\n❌ No middlemen\n❌ No commission\n\nOn Msika you pay K 0 and keep 100% of your money 💯",
+  "tags": "#Msika #Zambia #Lusaka #Kitwe #Ndola #ZambiaBusiness #BuyAndSell #SellOnline #ZedVibes #Africa #ZeroFees #SmallBusinessZambia"
+ },
+ {
+  "key": "r3-sell-in-2-minutes",
+  "video": "promo/r3-sell-in-2-minutes.mp4",
+  "text": "Sell your phone in 2 minutes ⏱️\n\n3️⃣ Snap a photo\n2️⃣ Set your price in Kwacha\n1️⃣ Post it, free\n\nBuyers message you directly in Msika chat 💬",
+  "tags": "#Msika #Zambia #Lusaka #Kitwe #Ndola #ZambiaBusiness #BuyAndSell #SellOnline #ZedVibes #Africa #PhonesForSale #LusakaDeals"
+ },
+ {
+  "key": "r4-your-town",
+  "video": "promo/r4-your-town.mp4",
+  "text": "Which town are you in? 📍\n\nLusaka 🔥 Kitwe 🔥 Ndola 🔥 Livingstone 🔥 Kabwe 🔥 Chipata 🔥\n\nYour town is on Msika. Buy and sell with people near you 🇿🇲",
+  "tags": "#Msika #Zambia #Lusaka #Kitwe #Ndola #ZambiaBusiness #BuyAndSell #SellOnline #ZedVibes #Africa #Copperbelt #Livingstone #Kabwe #Chipata"
+ },
+ {
+  "key": "r5-festive-cash",
+  "video": "promo/r5-festive-cash.mp4",
+  "text": "December is here 🎄 Need extra cash for the holidays? 💸\n\nSell what you don't use, and buy gifts for less 🎁\n\nPosting is free on Msika.",
+  "tags": "#Msika #Zambia #Lusaka #Kitwe #Ndola #ZambiaBusiness #BuyAndSell #SellOnline #ZedVibes #Africa #Christmas #FestiveSeason"
+ },
+ {
+  "key": "r6-sofa-doing-nothing",
+  "video": "promo/r6-sofa-doing-nothing.mp4",
+  "text": "Your old sofa: doing nothing 😴\nOn Msika: K 2,500 in your pocket 💰\n\nSomeone near you needs it. Post it free today 👇",
+  "tags": "#Msika #Zambia #Lusaka #Kitwe #Ndola #ZambiaBusiness #BuyAndSell #SellOnline #ZedVibes #Africa #FurnitureForSale #HomeDeals"
+ }
 ]

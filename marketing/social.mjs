@@ -6,6 +6,9 @@
 //   fb-schedule <key> <iso>   schedule a Facebook post
 //   ig-now <key>              publish an Instagram carousel now
 //   ig-today                  publish the Instagram post queued for today (Africa/Lusaka), once
+//   fb-video-schedule <key> <iso>  schedule a Facebook video post (posts.json entry with .video, served from getmsika.com)
+//   fb-delete <key>           delete that key's scheduled Facebook post
+//   ig-day <key> <yyyy-mm-dd> queue a post for Instagram on that day
 import fs from "fs";
 import path from "path";
 
@@ -31,6 +34,7 @@ const form = (o) => { const f = new FormData(); for (const [k, v] of Object.entr
 const fbText = (p) => `${p.text}\n\n👉 Post your free ad: getmsika.com/start?ref=facebook\n\n${p.tags}`;
 const igText = (p) => `${p.text}\n\n👉 Link in bio: getmsika.com\n\n${p.tags}`;
 
+const SITE = "https://getmsika.com";
 const [cmd, a, b] = process.argv.slice(2);
 const q = queue();
 
@@ -58,6 +62,25 @@ if (cmd === "upload") {
   q[a].fb = { id: r.id, at: b || new Date().toISOString() };
   save(q);
   console.log(cmd, a, r.id);
+} else if (cmd === "fb-video-schedule") {
+  const p = post(a);
+  const body = { file_url: `${SITE}/${p.video}`, description: fbText(p), published: "false", scheduled_publish_time: String(Math.floor(Date.parse(b) / 1000)) };
+  const r = await api(`/${PAGE}/videos`, { method: "POST", body: form(body) });
+  q[a] = { ...(q[a] || {}), fb: { id: r.id, at: b, video: true } };
+  save(q);
+  console.log("fb video scheduled", a, r.id);
+} else if (cmd === "fb-delete") {
+  const id = q[a]?.fb?.id;
+  if (!id) throw new Error("no fb post for " + a);
+  await api(`/${id}`, { method: "DELETE" });
+  q[a].fb = { ...q[a].fb, deleted: new Date().toISOString() };
+  delete q[a].igDay;
+  save(q);
+  console.log("deleted", a, id);
+} else if (cmd === "ig-day") {
+  q[a] = { ...(q[a] || {}), igDay: b };
+  save(q);
+  console.log("ig day", a, b);
 } else if (cmd === "ig-now" || cmd === "ig-today") {
   let key = a;
   if (cmd === "ig-today") {
@@ -66,6 +89,20 @@ if (cmd === "upload") {
     if (!key) { console.log("nothing queued for Instagram on", today); process.exit(0); }
   }
   const p = post(key);
+  if (p.video) { // Instagram Reel
+    const c = await api(`/${IG}/media`, { method: "POST", body: form({ media_type: "REELS", video_url: `${SITE}/${p.video}`, caption: igText(p), share_to_feed: "true" }) });
+    for (let i = 0; i < 60; i++) {
+      const s = await api(`/${c.id}?fields=status_code,status`);
+      if (s.status_code === "FINISHED") break;
+      if (s.status_code === "ERROR") throw new Error("reel failed: " + (s.status || ""));
+      await new Promise((r) => setTimeout(r, 5000));
+    }
+    const r = await api(`/${IG}/media_publish`, { method: "POST", body: form({ creation_id: c.id }) });
+    q[key].ig = { id: r.id, at: new Date().toISOString() };
+    save(q);
+    console.log("instagram reel", key, r.id);
+    process.exit(0);
+  }
   const kids = [];
   for (const id of q[key].photos) {
     const img = (await api(`/${id}?fields=images`)).images[0].source;
