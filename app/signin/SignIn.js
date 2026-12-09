@@ -14,6 +14,7 @@ import PasswordField from "@/components/PasswordField";
 import PhoneInput from "@/components/PhoneInput";
 import { joinPhone, DEFAULT_COUNTRY } from "@/lib/countries";
 import GoogleButton from "@/components/GoogleButton";
+import AppDownload from "@/components/AppDownload";
 
 function safeNext(n) {
   return n && n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/api") && !n.startsWith("/_") ? n : "/";
@@ -145,7 +146,9 @@ export default function SignIn() {
           <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? "Creating your account…" : "Create my account"}</button>
           <p className="small muted">Already a member? <button type="button" className="linkish" onClick={() => setMode("signin")}>Sign in</button></p>
         </form>
-      ) : (
+      ) : null}
+      {mode === "signup" ? <AppDownload /> : null}
+      {mode === "signup" ? null : (
         <form className="stack" onSubmit={signin} noValidate>
           <div className="field">
             <label htmlFor="b-email">Email</label>

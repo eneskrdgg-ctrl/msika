@@ -699,3 +699,5 @@ dialog.sheet:not([open]) { display: none; }
   .start-step .small { flex-basis: 100%; padding-left: 38px; }
   .start-why { grid-template-columns: 1fr 1fr; }
 }
+.app-dl { display: flex; gap: var(--space-2); align-items: center; border: var(--border); border-radius: var(--radius-card); background: var(--color-surface); padding: var(--space-2); }
+.app-dl-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }

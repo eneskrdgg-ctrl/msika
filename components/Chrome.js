@@ -118,7 +118,7 @@ export function PWA() {
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") navigator.serviceWorker.register("/sw.js").catch(() => {});
     let dismissed = false;
     try { dismissed = localStorage.getItem("msika:install-dismissed") === "1"; } catch {}
-    const on = (e) => { e.preventDefault(); setPrompt(e); if (!dismissed) setHidden(false); };
+    const on = (e) => { e.preventDefault(); window.__msikaInstall = e; window.dispatchEvent(new Event("msika:installable")); setPrompt(e); if (!dismissed) setHidden(false); };
     window.addEventListener("beforeinstallprompt", on);
     return () => window.removeEventListener("beforeinstallprompt", on);
   }, []);
