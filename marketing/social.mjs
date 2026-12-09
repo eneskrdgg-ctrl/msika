@@ -62,11 +62,12 @@ if (cmd === "upload") {
   q[a].fb = { id: r.id, at: b || new Date().toISOString() };
   save(q);
   console.log(cmd, a, r.id);
-} else if (cmd === "fb-video-schedule") {
+} else if (cmd === "fb-video-schedule" || cmd === "fb-video-now") {
   const p = post(a);
-  const body = { file_url: `${SITE}/${p.video}`, description: fbText(p), published: "false", scheduled_publish_time: String(Math.floor(Date.parse(b) / 1000)) };
+  const body = { file_url: `${SITE}/${p.video}`, description: fbText(p) };
+  if (cmd === "fb-video-schedule") { body.published = "false"; body.scheduled_publish_time = String(Math.floor(Date.parse(b) / 1000)); }
   const r = await api(`/${PAGE}/videos`, { method: "POST", body: form(body) });
-  q[a] = { ...(q[a] || {}), fb: { id: r.id, at: b, video: true } };
+  q[a] = { ...(q[a] || {}), fb: { id: r.id, at: b || new Date().toISOString(), video: true } };
   save(q);
   console.log("fb video scheduled", a, r.id);
 } else if (cmd === "fb-delete") {
