@@ -242,7 +242,7 @@
       "ref": "seller",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-08"
+      "lastShown": "2026-12-09"
     },
     {
       "id": "sellers-ig",
@@ -253,7 +253,7 @@
       "ref": "igshop",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-08"
+      "lastShown": "2026-12-09"
     },
     {
       "id": "newsdiggers",
@@ -450,6 +450,92 @@
       "ref": "fbgroup",
       "status": "dm",
       "lastShown": "2026-12-08"
+    },
+    {
+      "id": "dailymail",
+      "type": "media",
+      "name": "Zambia Daily Mail",
+      "handle": "daily-mail.co.zm",
+      "platform": "web",
+      "niche": "national newspaper",
+      "ref": "dailymail",
+      "status": "dm",
+      "note": "2026-12-09 only an advertising address is public - message their Facebook page for a story",
+      "lastShown": "2026-12-09"
+    },
+    {
+      "id": "diamondtv",
+      "type": "media",
+      "name": "Diamond TV Zambia",
+      "handle": "diamondtvzambia.com",
+      "platform": "tv/facebook",
+      "niche": "TV news",
+      "ref": "diamondtv",
+      "status": "dm",
+      "note": "2026-12-09 no public email - message Facebook page",
+      "lastShown": "2026-12-09"
+    },
+    {
+      "id": "zcsmba",
+      "type": "page",
+      "name": "Zambia Chamber of Small & Medium Business Associations",
+      "handle": "ZCSMBA",
+      "platform": "facebook",
+      "niche": "small business network",
+      "ref": "zcsmba",
+      "status": "dm",
+      "note": "2026-12-09 no public email - message Facebook page",
+      "lastShown": "2026-12-09"
+    },
+    {
+      "id": "grp-unza",
+      "type": "group-search",
+      "name": "UNZA students buy and sell",
+      "handle": "search: UNZA buy and sell",
+      "platform": "facebook",
+      "ref": "students",
+      "status": "dm",
+      "lastShown": "2026-12-09"
+    },
+    {
+      "id": "grp-cbu",
+      "type": "group-search",
+      "name": "CBU students buy and sell",
+      "handle": "search: CBU buy and sell",
+      "platform": "facebook",
+      "ref": "students",
+      "status": "dm",
+      "lastShown": "2026-12-09"
+    },
+    {
+      "id": "grp-electronics",
+      "type": "group-search",
+      "name": "Electronics for sale Zambia",
+      "handle": "search: electronics for sale Lusaka",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-09"
+    },
+    {
+      "id": "grp-baby",
+      "type": "group-search",
+      "name": "Baby items Zambia",
+      "handle": "search: baby items for sale Lusaka",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-09"
+    },
+    {
+      "id": "grp-secondhand",
+      "type": "group-search",
+      "name": "Second hand Zambia",
+      "handle": "search: second hand Zambia",
+      "platform": "facebook",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-09"
     }
   ]
 }
