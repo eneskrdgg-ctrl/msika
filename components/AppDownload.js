@@ -47,7 +47,7 @@ export default function AppDownload() {
       ) : state === "prompt" ? (
         <button type="button" className="btn btn-primary btn-sm" onClick={install}>Install</button>
       ) : (
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setOpen(!open)} aria-expanded={open}>How?</button>
+        <button type="button" className="btn btn-primary btn-sm" onClick={() => setOpen(!open)} aria-expanded={open}>Download</button>
       )}
     </div>
   );

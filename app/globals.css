@@ -701,3 +701,6 @@ dialog.sheet:not([open]) { display: none; }
 }
 .app-dl { display: flex; gap: var(--space-2); align-items: center; border: var(--border); border-radius: var(--radius-card); background: var(--color-surface); padding: var(--space-2); }
 .app-dl-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.m-app-dl { padding: var(--space-2) var(--space-2) 0; }
+.m-app-dl:empty { display: none; }
+@media (min-width: 1024px) { .m-app-dl { display: none; } }

@@ -11,6 +11,7 @@ import RecentlyViewed from "@/components/RecentlyViewed";
 import HomeFeeds, { RememberSearch } from "@/components/HomeFeeds";
 import { MSection, MRows, MShowcase, MQuickLinks } from "@/components/HomeSections";
 import { MarketStall } from "@/components/Icons";
+import AppDownload from "@/components/AppDownload";
 import { fetchListings, fetchFeatured, fetchPopular, fetchSettings, fetchCategoryCounts } from "@/lib/pb";
 import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL, SUBCAT_LABEL, priceText, listingPoint } from "@/lib/labels";
 import { cleanParams, paramsToQuery } from "@/lib/params";
@@ -118,6 +119,7 @@ export default async function Home({ searchParams }) {
             </>
           ) : (
             <>
+              <div className="m-app-dl"><AppDownload /></div>
               <MobileCategoryList counts={counts} />
 
               {/* Phone: sahibinden-style sections under the categories. */}
