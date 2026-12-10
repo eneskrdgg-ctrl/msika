@@ -58,7 +58,8 @@
       "niche": "comedy",
       "ref": "mrhandsome",
       "status": "todo",
-      "lastShown": "2026-12-06"
+      "lastShown": "2026-12-06",
+      "note": "2026-12-10 no public email found"
     },
     {
       "id": "doramoono",
@@ -79,8 +80,12 @@
       "platform": "instagram",
       "niche": "entertainment",
       "ref": "frozie",
-      "status": "todo",
-      "lastShown": "2026-12-06"
+      "status": "emailed",
+      "lastShown": "2026-12-06",
+      "email": "cleoicequeen@gmail.com",
+      "subject": "Collab idea: Msika, Zambia's free buy & sell site",
+      "text": "Hi Cleo,\n\nI'm Enes, founder of Msika (getmsika.com), a new free marketplace where anyone in Zambia can buy and sell second-hand and new items, from phones to furniture, priced in Kwacha.\n\nI've followed your journey from Geminice to Leaders of the New School, and the way you rep Lusaka on and off the mic is exactly the energy we want behind a homegrown Zambian platform.\n\nWould you be open to a short paid collab, for example one Instagram story or reel showing how easy it is to post an item for free? Your personal link would be getmsika.com/start?ref=frozie so we can see everyone who joins through you.\n\nCould you share your rates, or would you consider a small trial post first?\n\nThank you,\nEnes, Msika\ngetmsika.com",
+      "emailedAt": "2026-12-10"
     },
     {
       "id": "bosslady_alice",
@@ -103,7 +108,8 @@
       "niche": "beauty/health",
       "ref": "masiliso",
       "status": "todo",
-      "lastShown": "2026-12-07"
+      "lastShown": "2026-12-07",
+      "note": "2026-12-10 no public email found"
     },
     {
       "id": "techtrends",
@@ -242,7 +248,7 @@
       "ref": "seller",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-09"
+      "lastShown": "2026-12-10"
     },
     {
       "id": "sellers-ig",
@@ -253,7 +259,7 @@
       "ref": "igshop",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-09"
+      "lastShown": "2026-12-10"
     },
     {
       "id": "newsdiggers",
@@ -303,7 +309,8 @@
       "niche": "Lusaka digital marketing agency",
       "ref": "zedads",
       "status": "todo",
-      "lastShown": "2026-12-07"
+      "lastShown": "2026-12-07",
+      "note": "2026-12-10 no email in search; site blocked from here - try their website contact form"
     },
     {
       "id": "grp-solwezi",
@@ -536,6 +543,180 @@
       "ref": "fbgroup",
       "status": "dm",
       "lastShown": "2026-12-09"
+    },
+    {
+      "id": "mooya",
+      "type": "influencer",
+      "name": "Mooya Musunga",
+      "handle": "Mooya Musunga",
+      "platform": "tiktok",
+      "niche": "comedy/lifestyle",
+      "ref": "mooya",
+      "status": "dm",
+      "note": "2026-12-10 no public email (directory lists WhatsApp only) - DM by hand",
+      "lastShown": "2026-12-10"
+    },
+    {
+      "id": "lenah",
+      "type": "influencer",
+      "name": "Lenah Mizzinga",
+      "handle": "Lenah Mizzinga",
+      "platform": "tiktok",
+      "niche": "actress/dance",
+      "ref": "lenah",
+      "status": "todo",
+      "note": "2026-12-10 no public email found"
+    },
+    {
+      "id": "wayanda",
+      "type": "influencer",
+      "name": "Wayanda Namuswa",
+      "handle": "Wayanda Namuswa",
+      "platform": "tiktok",
+      "niche": "music/culture (Lusaka)",
+      "ref": "wayanda",
+      "status": "todo",
+      "note": "added 2026-12-10"
+    },
+    {
+      "id": "jacktowela",
+      "type": "influencer",
+      "name": "Life With Jack And Towela",
+      "handle": "Life With Jack And Towela",
+      "platform": "tiktok",
+      "niche": "couple/life in Lusaka",
+      "ref": "jacktowela",
+      "status": "todo",
+      "note": "added 2026-12-10"
+    },
+    {
+      "id": "grp-chingola",
+      "type": "group-search",
+      "name": "Chingola buy and sell groups",
+      "handle": "Facebook search: Chingola buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-10"
+    },
+    {
+      "id": "grp-luanshya",
+      "type": "group-search",
+      "name": "Luanshya buy and sell groups",
+      "handle": "Facebook search: Luanshya buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-10"
+    },
+    {
+      "id": "grp-mufulira",
+      "type": "group-search",
+      "name": "Mufulira buy and sell groups",
+      "handle": "Facebook search: Mufulira buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10"
+    },
+    {
+      "id": "grp-choma",
+      "type": "group-search",
+      "name": "Choma buy and sell groups",
+      "handle": "Facebook search: Choma buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-10"
+    },
+    {
+      "id": "grp-mazabuka",
+      "type": "group-search",
+      "name": "Mazabuka buy and sell groups",
+      "handle": "Facebook search: Mazabuka buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-10"
+    },
+    {
+      "id": "grp-kafue",
+      "type": "group-search",
+      "name": "Kafue buy and sell groups",
+      "handle": "Facebook search: Kafue buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10"
+    },
+    {
+      "id": "grp-fashion",
+      "type": "group-search",
+      "name": "Clothes & shoes for sale Zambia groups",
+      "handle": "Facebook search: clothes for sale Lusaka",
+      "platform": "facebook",
+      "niche": "fashion",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-10"
+    },
+    {
+      "id": "grp-solar",
+      "type": "group-search",
+      "name": "Solar & inverters for sale Zambia groups",
+      "handle": "Facebook search: solar panels for sale Zambia",
+      "platform": "facebook",
+      "niche": "solar",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-10"
+    },
+    {
+      "id": "grp-laptops",
+      "type": "group-search",
+      "name": "Laptops for sale Zambia groups",
+      "handle": "Facebook search: laptops for sale Lusaka",
+      "platform": "facebook",
+      "niche": "computers",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-10"
+    },
+    {
+      "id": "grp-farming",
+      "type": "group-search",
+      "name": "Farming & livestock Zambia groups",
+      "handle": "Facebook search: chickens goats for sale Zambia",
+      "platform": "facebook",
+      "niche": "farming",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-10"
+    },
+    {
+      "id": "grp-building",
+      "type": "group-search",
+      "name": "Building materials Zambia groups",
+      "handle": "Facebook search: building materials for sale Lusaka",
+      "platform": "facebook",
+      "niche": "building",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-10"
     }
   ]
 }
