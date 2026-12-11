@@ -9,6 +9,8 @@
 //   fb-video-schedule <key> <iso>  schedule a Facebook video post (posts.json entry with .video, served from getmsika.com)
 //   fb-delete <key>           delete that key's scheduled Facebook post
 //   ig-day <key> <yyyy-mm-dd> queue a post for Instagram on that day
+//   ig-at <key> <iso>         queue a post for Instagram at a set time (published by ig-due)
+//   ig-due                    publish the earliest Instagram post whose ig-at time has come, once
 import fs from "fs";
 import path from "path";
 
@@ -82,8 +84,18 @@ if (cmd === "upload") {
   q[a] = { ...(q[a] || {}), igDay: b };
   save(q);
   console.log("ig day", a, b);
-} else if (cmd === "ig-now" || cmd === "ig-today") {
+} else if (cmd === "ig-at") {
+  q[a] = { ...(q[a] || {}), igAt: b };
+  save(q);
+  console.log("ig at", a, b);
+} else if (cmd === "ig-now" || cmd === "ig-today" || cmd === "ig-due") {
   let key = a;
+  if (cmd === "ig-due") {
+    const now = Date.now();
+    key = Object.keys(q).filter((k) => q[k].igAt && !q[k].ig && Date.parse(q[k].igAt) <= now + 5 * 60e3 && Date.parse(q[k].igAt) > now - 6 * 3600e3)
+      .sort((x, y) => Date.parse(q[x].igAt) - Date.parse(q[y].igAt))[0];
+    if (!key) { console.log("nothing due for Instagram"); process.exit(0); }
+  }
   if (cmd === "ig-today") {
     const today = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10); // Africa/Lusaka (UTC+2)
     key = Object.keys(q).find((k) => q[k].igDay === today && !q[k].ig);
