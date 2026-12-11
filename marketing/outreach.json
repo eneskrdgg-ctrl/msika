@@ -248,7 +248,7 @@
       "ref": "seller",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-10"
+      "lastShown": "2026-12-11"
     },
     {
       "id": "sellers-ig",
@@ -259,7 +259,7 @@
       "ref": "igshop",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-10"
+      "lastShown": "2026-12-11"
     },
     {
       "id": "newsdiggers",
@@ -575,8 +575,9 @@
       "platform": "tiktok",
       "niche": "music/culture (Lusaka)",
       "ref": "wayanda",
-      "status": "todo",
-      "note": "added 2026-12-10"
+      "status": "dm",
+      "note": "2026-12-11 no public email (Collabstr listing only) - DM on TikTok",
+      "lastShown": "2026-12-11"
     },
     {
       "id": "jacktowela",
@@ -586,8 +587,9 @@
       "platform": "tiktok",
       "niche": "couple/life in Lusaka",
       "ref": "jacktowela",
-      "status": "todo",
-      "note": "added 2026-12-10"
+      "status": "dm",
+      "note": "2026-12-11 no public email (Collabstr listing only) - DM on TikTok",
+      "lastShown": "2026-12-11"
     },
     {
       "id": "grp-chingola",
@@ -622,7 +624,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-10"
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-11"
     },
     {
       "id": "grp-choma",
@@ -657,7 +660,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-10"
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-11"
     },
     {
       "id": "grp-fashion",
@@ -716,7 +720,56 @@
       "niche": "building",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-10"
+      "note": "added 2026-12-10",
+      "lastShown": "2026-12-11"
+    },
+    {
+      "id": "grp-kalulushi",
+      "type": "group-search",
+      "name": "Kalulushi buy and sell groups",
+      "handle": "Facebook search: Kalulushi buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-11",
+      "lastShown": "2026-12-11"
+    },
+    {
+      "id": "grp-chililabombwe",
+      "type": "group-search",
+      "name": "Chililabombwe buy and sell groups",
+      "handle": "Facebook search: Chililabombwe buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-11",
+      "lastShown": "2026-12-11"
+    },
+    {
+      "id": "grp-kapiri",
+      "type": "group-search",
+      "name": "Kapiri Mposhi buy and sell groups",
+      "handle": "Facebook search: Kapiri Mposhi buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-11",
+      "lastShown": "2026-12-11"
+    },
+    {
+      "id": "grp-petauke",
+      "type": "group-search",
+      "name": "Petauke buy and sell groups",
+      "handle": "Facebook search: Petauke buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-11",
+      "lastShown": "2026-12-11"
     }
   ]
 }
