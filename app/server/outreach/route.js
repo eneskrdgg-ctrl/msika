@@ -6,6 +6,7 @@ import nodemailer from "nodemailer";
 import PocketBase from "pocketbase";
 import { SITE_URL } from "@/lib/labels";
 import { mailConfigured } from "@/lib/server/mailer";
+import { signatureHtml, signatureText } from "@/lib/server/signature";
 
 export const dynamic = "force-dynamic";
 
@@ -41,10 +42,14 @@ export async function POST(req) {
     auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
   });
   const sender = process.env.SMTP_USER;
-  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#17201B">${text
-    .split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>`;
+  // The signature replaces a plain "Enes, Msika / getmsika.com" sign-off at the end of the text.
+  const body = text.replace(/\n+(Enes,? (from )?Msika|Enes Karadag)[^\n]*(\n+(https?:\/\/)?getmsika\.com\S*)?\s*$/i, "").trim();
+  const signed = body !== text;
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#17201B">${body
+    .split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}${signatureHtml({ personal: true, greeting: !signed && !/\n(thank you|thanks|best|regards|kind regards)[,!.]?\s*$/i.test(body) })}</div>`;
+  const plain = body + "\n\n" + signatureText({ personal: true });
   const info = await t.sendMail({
-    from: `Enes from Msika <${sender}>`, replyTo: sender, to, subject, text, html,
+    from: `Enes from Msika <${sender}>`, replyTo: sender, to, subject, text: plain, html,
     headers: { "List-Unsubscribe": `<mailto:${sender}?subject=no%20thanks>` },
   });
   sent.set(day, (sent.get(day) || 0) + 1);
