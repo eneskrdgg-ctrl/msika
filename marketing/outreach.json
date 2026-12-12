@@ -133,7 +133,7 @@
       "ref": "ngosa",
       "status": "dm",
       "note": "2026-12-05 no email found - DM on Instagram/Facebook",
-      "lastShown": "2026-12-05"
+      "lastShown": "2026-12-12"
     },
     {
       "id": "bizdeals",
@@ -144,7 +144,7 @@
       "niche": "buy/sell page",
       "ref": "bizdeals",
       "status": "dm",
-      "lastShown": "2026-12-05"
+      "lastShown": "2026-12-12"
     },
     {
       "id": "zmtrucks",
@@ -155,7 +155,7 @@
       "niche": "vehicles",
       "ref": "zmtrucks",
       "status": "dm",
-      "lastShown": "2026-12-05"
+      "lastShown": "2026-12-12"
     },
     {
       "id": "amasampo",
@@ -166,7 +166,7 @@
       "niche": "buy/sell group ~55k",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-05"
+      "lastShown": "2026-12-12"
     },
     {
       "id": "kitweforum",
@@ -177,7 +177,7 @@
       "niche": "Kitwe community",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-05"
+      "lastShown": "2026-12-12"
     },
     {
       "id": "grp-lusaka",
@@ -187,7 +187,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-05"
+      "lastShown": "2026-12-12"
     },
     {
       "id": "grp-kitwe",
@@ -197,7 +197,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-05"
+      "lastShown": "2026-12-12"
     },
     {
       "id": "grp-ndola",
@@ -207,7 +207,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-05"
+      "lastShown": "2026-12-12"
     },
     {
       "id": "grp-livingstone",
@@ -770,6 +770,51 @@
       "status": "dm",
       "note": "added 2026-12-11",
       "lastShown": "2026-12-11"
+    },
+    {
+      "id": "emmarose",
+      "type": "influencer",
+      "name": "Emma Rose",
+      "handle": "Emma Rose",
+      "platform": "instagram",
+      "niche": "actress/content creator",
+      "ref": "emmarose",
+      "status": "emailed",
+      "email": "emmarosezambia@gmail.com",
+      "subject": "Collab idea: Msika, Zambia's free buy & sell site",
+      "note": "2026-12-12 email from her public bio (\"Actress & Content Creator, Lusaka\", via Modash listing)",
+      "text": "Hi Emma,\n\nI'm Enes, founder of Msika (getmsika.com), a new free marketplace where anyone in Zambia can buy and sell new and second-hand items, from phones to furniture, priced in Kwacha.\n\nAs a Lusaka actress and content creator, your audience is exactly the people we want to reach: young Zambians who buy and sell on their phones every day.\n\nWould you be open to a short paid collab, for example one Instagram story or reel showing how easy it is to post an item for free? Your personal link would be getmsika.com/start?ref=emmarose so we can see everyone who joins through you.\n\nCould you share your rates, or would you consider a small trial post first?\n\nThank you,\nEnes, Msika\ngetmsika.com",
+      "emailedAt": "2026-12-12"
+    },
+    {
+      "id": "beautykaoma",
+      "type": "influencer",
+      "name": "Beauty Kaoma",
+      "handle": "Beauty Kaoma",
+      "platform": "instagram",
+      "niche": "fashion/lifestyle",
+      "ref": "beauty",
+      "status": "emailed",
+      "email": "Beautykaoma100@gmail.com",
+      "subject": "Collab idea: Msika, Zambia's free buy & sell site",
+      "note": "2026-12-12 email from her public bio (\"Email for collaborations\", via Modash listing)",
+      "text": "Hi Beauty,\n\nI'm Enes, founder of Msika (getmsika.com), a new free marketplace where anyone in Zambia can buy and sell new and second-hand items, from phones to furniture, priced in Kwacha.\n\nYour fashion and lifestyle content fits Msika well: a lot of what people sell on Msika is clothes, shoes and beauty items, and your followers would love a free place to sell what they no longer wear.\n\nWould you be open to a short paid collab, for example one Instagram story or reel showing how easy it is to post an item for free? Your personal link would be getmsika.com/start?ref=beauty so we can see everyone who joins through you.\n\nCould you share your rates, or would you consider a small trial post first?\n\nThank you,\nEnes, Msika\ngetmsika.com",
+      "emailedAt": "2026-12-12"
+    },
+    {
+      "id": "leona",
+      "type": "influencer",
+      "name": "Leona Rignanese",
+      "handle": "Leona Rignanese",
+      "platform": "instagram",
+      "niche": "beauty/hair/lifestyle",
+      "ref": "leona",
+      "status": "emailed",
+      "email": "Rignaneseleona@outlook.com",
+      "subject": "Collab idea: Msika, Zambia's free buy & sell site",
+      "note": "2026-12-12 email from her public bio (\"For PR & inquiries\", via Modash listing)",
+      "text": "Hi Leona,\n\nI'm Enes, founder of Msika (getmsika.com), a new free marketplace where anyone in Zambia can buy and sell new and second-hand items, from phones to furniture, priced in Kwacha.\n\nYour beauty, hair and lifestyle content from Lusaka is a great match for Msika, where people can sell hair products, beauty items and clothes for free in their own town.\n\nWould you be open to a short paid collab, for example one Instagram story or reel showing how easy it is to post an item for free? Your personal link would be getmsika.com/start?ref=leona so we can see everyone who joins through you.\n\nCould you share your rates, or would you consider a small trial post first?\n\nThank you,\nEnes, Msika\ngetmsika.com",
+      "emailedAt": "2026-12-12"
     }
   ]
 }
