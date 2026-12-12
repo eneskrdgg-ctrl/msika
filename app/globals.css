@@ -704,3 +704,11 @@ dialog.sheet:not([open]) { display: none; }
 .m-app-dl { padding: var(--space-2) var(--space-2) 0; }
 .m-app-dl:empty { display: none; }
 @media (min-width: 1024px) { .m-app-dl { display: none; } }
+
+/* Seller rating on listing cards and rows */
+.sstars { font-size: var(--text-xs); line-height: var(--leading-xs); color: var(--color-text); display: inline-flex; gap: 3px; align-items: center; }
+.sstars > span[aria-hidden] { color: #f59e0b; }
+.lrow-main .sstars { margin-top: 2px; }
+/* Sale confirmation in chat */
+.chat-sale { text-align: center; display: flex; flex-direction: column; gap: var(--space-1); align-items: center; margin: var(--space-2) 0; }
+.chat-review { max-width: 420px; margin: var(--space-2) auto; width: 100%; }

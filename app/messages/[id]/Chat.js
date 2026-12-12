@@ -6,6 +6,7 @@ import { getPB, photoURL, errorMessage } from "@/lib/pb";
 import { otherParty, refreshUnread } from "@/lib/chat";
 import { pbDate, priceText, parseDate } from "@/lib/labels";
 import { Avatar } from "@/components/Chrome";
+import ReviewForm from "@/components/ReviewForm";
 
 function timeOf(s) {
   const t = parseDate(s);
@@ -48,7 +49,10 @@ export default function Chat({ id }) {
         markRead();
         const add = (rec) => {
           setMsgs((m) => (m.some((x) => x.id === rec.id) ? m : [...m, rec]));
-          if (rec.sender !== user.id) markRead();
+          if (rec.sender !== user.id) {
+            markRead();
+            pb.collection("conversations").getOne(id, { expand: "listing,buyer,seller" }).then((c2) => { if (alive) { conv0.current = c2; setConv(c2); } }).catch(() => {});
+          }
         };
         try {
           unsub = await pb.collection("chat_messages").subscribe("*", (e) => {
@@ -101,6 +105,19 @@ export default function Chat({ id }) {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function confirmSale() {
+    const buyerName = (conv.expand && conv.expand.buyer && conv.expand.buyer.name) || "this buyer";
+    if (!window.confirm(`Confirm that you sold this item to ${buyerName}? They will then be able to rate you.`)) return;
+    setBusy(true);
+    try {
+      const c2 = await getPB().collection("conversations").update(id, { sold_at: pbDate() }, { expand: "listing,buyer,seller" });
+      setConv(c2);
+      await post({ body: "✅ I confirmed the sale. Thank you for buying! You can now rate me here in the chat." }, "✅ Sale confirmed");
+      toast("Sale confirmed");
+    } catch (ex) { toast(errorMessage(ex, "Couldn't confirm. Try again.")); }
+    finally { setBusy(false); }
   }
 
   function shareLocation() {
@@ -162,9 +179,17 @@ export default function Chat({ id }) {
             <span className="t">{timeOf(m.created)}</span>
           </div>
         ))}
-        {iAmBuyer && other && msgs.length > 1 ? (
-        <p className="small muted" style={{ textAlign: "center" }}>Bought it? <Link href={`/seller/${other.id}#review`}>Rate {other.name || "the seller"}</Link></p>
-      ) : null}
+        {conv && !iAmBuyer && !conv.sold_at && msgs.some((m) => m.sender === conv.buyer) ? (
+          <div className="chat-sale">
+            <p className="small muted">Did you sell the item to {other.name || "this buyer"}?</p>
+            <button type="button" className="btn btn-sm" onClick={confirmSale} disabled={busy}>✓ Confirm sale</button>
+          </div>
+        ) : null}
+        {conv && !iAmBuyer && conv.sold_at ? <p className="small muted" style={{ textAlign: "center" }}>✓ You confirmed this sale. {other.name || "The buyer"} can now rate you.</p> : null}
+        {conv && iAmBuyer && conv.sold_at && other ? <ReviewForm sellerId={other.id} sellerName={(other.name || "the seller").split(" ")[0]} conversationId={conv.id} compact /> : null}
+        {conv && iAmBuyer && !conv.sold_at && msgs.length > 1 ? (
+          <p className="small muted" style={{ textAlign: "center" }}>Bought it? Once {other.name || "the seller"} confirms the sale here, you can rate them.</p>
+        ) : null}
         <div ref={end} />
       </div>
 
