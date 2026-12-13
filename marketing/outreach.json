@@ -217,7 +217,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-06"
+      "lastShown": "2026-12-13"
     },
     {
       "id": "grp-kabwe",
@@ -227,7 +227,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-06"
+      "lastShown": "2026-12-13"
     },
     {
       "id": "grp-chipata",
@@ -237,7 +237,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-06"
+      "lastShown": "2026-12-13"
     },
     {
       "id": "sellers-marketplace",
@@ -815,6 +815,77 @@
       "note": "2026-12-12 email from her public bio (\"For PR & inquiries\", via Modash listing)",
       "text": "Hi Leona,\n\nI'm Enes, founder of Msika (getmsika.com), a new free marketplace where anyone in Zambia can buy and sell new and second-hand items, from phones to furniture, priced in Kwacha.\n\nYour beauty, hair and lifestyle content from Lusaka is a great match for Msika, where people can sell hair products, beauty items and clothes for free in their own town.\n\nWould you be open to a short paid collab, for example one Instagram story or reel showing how easy it is to post an item for free? Your personal link would be getmsika.com/start?ref=leona so we can see everyone who joins through you.\n\nCould you share your rates, or would you consider a small trial post first?\n\nThank you,\nEnes, Msika\ngetmsika.com",
       "emailedAt": "2026-12-12"
+    },
+    {
+      "id": "diggers",
+      "type": "media",
+      "name": "News Diggers!",
+      "handle": "diggers.news",
+      "platform": "web",
+      "niche": "Zambian newspaper",
+      "ref": "diggers",
+      "status": "emailed",
+      "email": "elias@diggers.news",
+      "note": "2026-12-13 editor-in-chief address published on diggers.news contact page as 'elias [at] diggers [dot] news'",
+      "subject": "Story idea: a free, Zambian-built marketplace for buying and selling",
+      "text": "Dear Elias,\n\nI'm Enes, founder of Msika (getmsika.com), a new free marketplace where anyone in Zambia can buy and sell new and second-hand items, from phones and furniture to cars and farm tools, priced in Kwacha.\n\nNews Diggers covers the economy and the cost of living closely, and I think Msika is a small but real part of that story: people turning things they no longer use into cash, small shops reaching buyers in their own town without paying commission, and sellers rated by buyers only after a confirmed sale to build trust.\n\nIf it would interest your readers, I'd be glad to share figures, screenshots or an interview, and to answer any questions. Readers can try it at getmsika.com/start?ref=diggers.\n\nThank you for your time,\nEnes, Msika\ngetmsika.com",
+      "emailedAt": "2026-12-13"
+    },
+    {
+      "id": "wavyystore",
+      "type": "shop",
+      "name": "Wavyy Store",
+      "handle": "take.app/wavyystore",
+      "platform": "web",
+      "niche": "online shop, Lusaka, delivers Zambia-wide",
+      "ref": "wavyy",
+      "status": "dm",
+      "note": "2026-12-13 found on take.app; contact via their WhatsApp/Instagram",
+      "lastShown": "2026-12-13"
+    },
+    {
+      "id": "customzm",
+      "type": "shop",
+      "name": "The Custom ZM (phone covers)",
+      "handle": "Chester House, Cairo Road",
+      "platform": "instagram",
+      "niche": "custom phone covers, Lusaka",
+      "ref": "customzm",
+      "status": "dm",
+      "lastShown": "2026-12-13"
+    },
+    {
+      "id": "jrmart",
+      "type": "shop",
+      "name": "JR Investment Limited",
+      "handle": "jrmart.odoo.com",
+      "platform": "facebook",
+      "niche": "wholesale/retail shop, Lusaka",
+      "ref": "jrmart",
+      "status": "dm",
+      "lastShown": "2026-12-13"
+    },
+    {
+      "id": "spjelectronics",
+      "type": "shop",
+      "name": "SPJ Electronics",
+      "handle": "Levy Mall, Lusaka",
+      "platform": "facebook",
+      "niche": "electronics/appliances",
+      "ref": "spj",
+      "status": "dm",
+      "lastShown": "2026-12-13"
+    },
+    {
+      "id": "digitalocean",
+      "type": "shop",
+      "name": "Digital Ocean Solutions",
+      "handle": "Carousel Mall, Lusaka",
+      "platform": "facebook",
+      "niche": "electronics/phones",
+      "ref": "dosolutions",
+      "status": "dm",
+      "lastShown": "2026-12-13"
     }
   ]
 }
