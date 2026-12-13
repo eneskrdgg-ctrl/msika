@@ -13,18 +13,32 @@ import { MSection, MRows, MShowcase, MQuickLinks } from "@/components/HomeSectio
 import { MarketStall } from "@/components/Icons";
 import AppDownload from "@/components/AppDownload";
 import { fetchListings, fetchFeatured, fetchPopular, fetchSettings, fetchCategoryCounts } from "@/lib/pb";
-import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL, SUBCAT_LABEL, priceText, listingPoint } from "@/lib/labels";
+import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL, SUBCAT_LABEL, priceText, listingPoint, SITE_URL } from "@/lib/labels";
+import { landingUrl } from "@/lib/seo";
 import { cleanParams, paramsToQuery } from "@/lib/params";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ searchParams }) {
-  const p = cleanParams(await searchParams);
+  const sp = await searchParams;
+  const p = cleanParams(sp);
+  const keys = Object.keys(sp || {});
+  if (!keys.length) return { alternates: { canonical: SITE_URL + "/" } };
   const bits = [p.q ? `“${p.q}”` : null, p.category ? CATEGORY_LABEL[p.category] : null].filter(Boolean).join(" · ");
   const where = p.town ? TOWN_LABEL[p.town] : "Zambia";
-  if (!bits && !p.town) return {};
-  return { title: `${bits || "Second-hand"} for sale in ${where}`, description: `Browse ${bits || "second-hand items"} for sale in ${where} on Msika. Prices in Kwacha. Join free to contact sellers.` };
+  const meta = { title: `${bits || "Second-hand"} for sale in ${where}`, description: `Browse ${bits || "second-hand items"} for sale in ${where} on Msika. Prices in Kwacha. Join free to contact sellers.` };
+  // Only a town and/or category: the clean "for sale in <town>" page is the one Google should show.
+  if (keys.every((k) => k === "category" || k === "town") && (p.category || p.town)) return { ...meta, alternates: { canonical: landingUrl(p.town || "", p.category || "") } };
+  // Searches, filters, sorting and paging: let Google follow the links but not list these pages.
+  return { ...meta, robots: { index: false, follow: true } };
 }
+
+const HOME_LD = [
+  { "@context": "https://schema.org", "@type": "Organization", name: "Msika", url: SITE_URL, logo: SITE_URL + "/mail/logo.png", email: "info@getmsika.com", areaServed: "ZM",
+    sameAs: ["https://www.facebook.com/1462920000241341", "https://www.instagram.com/getmsika"] },
+  { "@context": "https://schema.org", "@type": "WebSite", name: "Msika", alternateName: "Msika Zambia", url: SITE_URL, inLanguage: "en-ZM",
+    potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE_URL + "/?q={search_term_string}" }, "query-input": "required name=search_term_string" } },
+];
 
 function chipHref(p, cat) {
   const q = paramsToQuery({ ...p, category: cat || undefined, attrs: cat === p.category ? p.attrs : undefined });
@@ -56,6 +70,7 @@ export default async function Home({ searchParams }) {
 
   return (
     <div className="wrap">
+      {!browsing ? HOME_LD.map((x, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(x) }} />) : null}
       {settings.announcement ? <p className="announce" role="status">{settings.announcement}</p> : null}
 
       {browsing ? (p.category ? <MobileQuickLinks params={p} /> : (
@@ -148,7 +163,7 @@ export default async function Home({ searchParams }) {
               <section className="welcome">
                 <div>
                   <div className="eyebrow">Mwaiseni · Welcome</div>
-                  <h1>Buy and sell near you. <em>In Kwacha.</em></h1>
+                  <h1>Buy and sell in Zambia. <em>Near you, in Kwacha.</em></h1>
                   <p className="muted">{total.toLocaleString("en-US")} {total === 1 ? "listing" : "listings"} across Zambia. Posting is free.</p>
                 </div>
                 <Link className="btn btn-primary" href="/sell">Post a free listing</Link>

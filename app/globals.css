@@ -712,3 +712,20 @@ dialog.sheet:not([open]) { display: none; }
 /* Sale confirmation in chat */
 .chat-sale { text-align: center; display: flex; flex-direction: column; gap: var(--space-1); align-items: center; margin: var(--space-2) 0; }
 .chat-review { max-width: 420px; margin: var(--space-2) auto; width: 100%; }
+
+/* "For sale in <town>" pages */
+.landing { padding-bottom: var(--space-4); }
+.landing .crumbs { padding-top: var(--space-2); }
+.landing-head { padding-block: var(--space-2); }
+.landing-head h1 { font-size: var(--text-h2); margin-bottom: var(--space-half); }
+.landing-empty { margin-bottom: var(--space-2); }
+.landing-text { padding-block: var(--space-3) 0; }
+.landing-links { margin-top: var(--space-3); }
+.landing-links h2, .landing-faq h2 { font-size: var(--text-h3); }
+.link-cloud { list-style: none; padding: 0; margin: var(--space-1) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.link-cloud a { display: inline-block; padding: 6px 12px; border: var(--border); border-radius: 999px; background: var(--color-surface); text-decoration: none; color: inherit; font-size: var(--text-small); }
+.link-cloud a:hover { border-color: var(--color-primary); }
+.landing-faq details { border-top: 1px solid var(--color-line); padding-block: var(--space-1); }
+.landing-faq summary { cursor: pointer; }
+.foot-popular { padding-top: var(--space-2); }
+.foot-popular ul { list-style: none; padding: 0; margin: var(--space-1) 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--text-small); }

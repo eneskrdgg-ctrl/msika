@@ -8,6 +8,7 @@ import IdleLogout from "@/components/IdleLogout";
 import RefCapture from "@/components/RefCapture";
 import { AccountNav, SearchBox, TabBar, Toaster, FocusSearch, PWA } from "@/components/Chrome";
 import { SITE_URL, CATEGORIES, TOWNS } from "@/lib/labels";
+import { landingPath } from "@/lib/seo";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,6 +32,9 @@ export const viewport = {
 
 const footCats = ["phones", "vehicles", "furniture", "electronics"];
 const footTowns = ["lusaka", "kitwe", "ndola", "livingstone"];
+const POPULAR = [["lusaka", "phones"], ["lusaka", "vehicles"], ["lusaka", "furniture"], ["lusaka", "property"], ["lusaka", "computers"], ["lusaka", "electronics"],
+  ["kitwe", "phones"], ["kitwe", "vehicles"], ["ndola", "phones"], ["ndola", "furniture"], ["", "vehicles"], ["", "phones"], ["", "farming"], ["", "livestock"],
+  ["livingstone", ""], ["kabwe", ""], ["chingola", ""], ["solwezi", ""], ["chipata", ""], ["", ""]];
 const catLabel = Object.fromEntries(CATEGORIES);
 const townLabel = Object.fromEntries(TOWNS);
 
@@ -65,11 +69,11 @@ export default function RootLayout({ children }) {
             </div>
             <div>
               <h3>Popular</h3>
-              <ul>{footCats.map((c) => <li key={c}><Link href={`/?category=${c}`}>{catLabel[c]}</Link></li>)}</ul>
+              <ul>{footCats.map((c) => <li key={c}><Link href={landingPath("", c)}>{catLabel[c]}</Link></li>)}</ul>
             </div>
             <div>
               <h3>Towns</h3>
-              <ul>{footTowns.map((t) => <li key={t}><Link href={`/?town=${t}`}>{townLabel[t]}</Link></li>)}</ul>
+              <ul>{footTowns.map((t) => <li key={t}><Link href={landingPath(t, "")}>{townLabel[t]}</Link></li>)}</ul>
             </div>
             <div>
               <h3>Legal</h3>
@@ -78,6 +82,10 @@ export default function RootLayout({ children }) {
                 <li><Link href="/privacy">Privacy</Link></li>
               </ul>
             </div>
+          </div>
+          <div className="wrap foot-popular">
+            <h3>Popular searches</h3>
+            <ul>{POPULAR.map(([t, c]) => <li key={t + c}><Link href={landingPath(t, c)}>{(c ? catLabel[c] : "Buy & sell") + " in " + (t ? townLabel[t] : "Zambia")}</Link></li>)}</ul>
           </div>
           <div className="wrap">
             <div className="bottom">

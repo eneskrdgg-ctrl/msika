@@ -12,6 +12,7 @@ import { publicDescription } from "@/lib/server/details";
 import { HIDDEN } from "@/lib/contactMask";
 import DetailTabs from "@/components/DetailTabs";
 import { Stars, TrustedBadge, PhoneBadge } from "@/components/Badges";
+import { landingPath } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -84,16 +85,27 @@ export default async function ListingPage({ params }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: l.title,
+    description: (pd && pd.text ? pd.text.split(HIDDEN).join("").replace(/\s+/g, " ").trim().slice(0, 500) : "") || `${l.title} for sale in ${town}`,
     image: photos.map((p) => p.full),
     itemCondition: l.condition === "new" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
     offers: { "@type": "Offer", priceCurrency: "ZMW", price: l.is_free ? 0 : l.price, availability: sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock", url: `${SITE_URL}/listing/${l.id}` },
   };
 
+  const crumbLd = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Zambia", item: SITE_URL + landingPath("", "") },
+      { "@type": "ListItem", position: 2, name: CATEGORY_LABEL[l.category] || "Listings", item: SITE_URL + landingPath("", l.category) },
+      ...(l.town && l.town !== "other" ? [{ "@type": "ListItem", position: 3, name: `${CATEGORY_LABEL[l.category]} in ${town}`, item: SITE_URL + landingPath(l.town, l.category) }] : []),
+    ],
+  };
+
   return (
     <div className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd).replace(/</g, "\\u003c") }} />
       <nav className="small muted" aria-label="Breadcrumb" style={{ paddingTop: "var(--space-2)" }}>
-        <Link href="/">Home</Link> · <Link href={`/?category=${l.category}`}>{CATEGORY_LABEL[l.category]}</Link>{SUBCAT_LABEL[l.subcategory] ? <> · <Link href={`/?category=${l.category}&sub=${l.subcategory}`}>{SUBCAT_LABEL[l.subcategory]}</Link></> : null} · <Link href={`/?category=${l.category}&town=${l.town}`}>{town}</Link>
+        <Link href="/">Home</Link> · <Link href={landingPath("", l.category)}>{CATEGORY_LABEL[l.category]}</Link>{SUBCAT_LABEL[l.subcategory] ? <> · <Link href={`/?category=${l.category}&sub=${l.subcategory}`}>{SUBCAT_LABEL[l.subcategory]}</Link></> : null} · <Link href={landingPath(TOWN_LABEL[l.town] && l.town !== "other" ? l.town : "", l.category)}>{town}</Link>
       </nav>
       <h1 className="d-title">{l.title}</h1>
       <div className="detail-top">
