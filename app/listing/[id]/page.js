@@ -5,7 +5,7 @@ import Gallery from "@/components/Gallery";
 import ListingActions from "@/components/ListingActions";
 import { Avatar } from "@/components/Chrome";
 import { fetchListing, fetchViews, fetchRating, getPB, photoURL, withRetry, publicBase, LIST_FIELDS } from "@/lib/pb";
-import { CATEGORY_LABEL, CONDITION_LABEL, TOWN_LABEL, priceText, ago, memberSince, SITE_URL, attrsFor, daysLeft, listingPoint, youtubeId, SUBCAT_LABEL } from "@/lib/labels";
+import { CATEGORY_LABEL, CONDITION_LABEL, TOWN_LABEL, priceText, noPrice, ago, memberSince, SITE_URL, attrsFor, daysLeft, listingPoint, youtubeId, SUBCAT_LABEL } from "@/lib/labels";
 import ListingMap from "@/components/ListingMap";
 import MemberDescription from "@/components/MemberDescription";
 import { publicDescription } from "@/lib/server/details";
@@ -25,11 +25,11 @@ export async function generateMetadata({ params }) {
   if (l === undefined) return { title: "Listing" };
   if (!l) return { title: "Listing not available", robots: { index: false } };
   const town = TOWN_LABEL[l.town] || "Zambia";
-  const title = l.is_free ? `${l.title} — Free in ${town}` : `${l.title} — ${priceText(l)} in ${town}`;
+  const title = l.is_free ? `${l.title} — Free in ${town}` : noPrice(l) ? `${l.title} in ${town}` : `${l.title} — ${priceText(l)} in ${town}`;
   const pd = await publicDescription(l.id);
   const snippet = pd.text.split(HIDDEN).join("").replace(/\s+/g, " ").trim();
   const description = snippet
-    ? (snippet.length > 150 ? snippet.slice(0, 147).replace(/\s+\S*$/, "") + "…" : snippet) + ` ${priceText(l)} in ${town}.`
+    ? (snippet.length > 150 ? snippet.slice(0, 147).replace(/\s+\S*$/, "") + "…" : snippet) + (noPrice(l) ? ` In ${town}.` : ` ${priceText(l)} in ${town}.`)
     : `${CONDITION_LABEL[l.condition] || ""} ${CATEGORY_LABEL[l.category] || "item"} for sale in ${town}${l.area ? ", " + l.area : ""}. Join Msika free to contact the seller.`;
   const img = l.photos && l.photos[0] ? photoURL(l, l.photos[0], "800x0") : null;
   return {
@@ -88,7 +88,7 @@ export default async function ListingPage({ params }) {
     description: (pd && pd.text ? pd.text.split(HIDDEN).join("").replace(/\s+/g, " ").trim().slice(0, 500) : "") || `${l.title} for sale in ${town}`,
     image: photos.map((p) => p.full),
     itemCondition: l.condition === "new" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
-    offers: { "@type": "Offer", priceCurrency: "ZMW", price: l.is_free ? 0 : l.price, availability: sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock", url: `${SITE_URL}/listing/${l.id}` },
+    offers: noPrice(l) ? undefined : { "@type": "Offer", priceCurrency: "ZMW", price: l.is_free ? 0 : l.price, availability: sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock", url: `${SITE_URL}/listing/${l.id}` },
   };
 
   const crumbLd = {
