@@ -259,7 +259,7 @@
       "ref": "igshop",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-11"
+      "lastShown": "2026-12-16"
     },
     {
       "id": "newsdiggers",
@@ -437,7 +437,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-08"
+      "lastShown": "2026-12-16"
     },
     {
       "id": "grp-cars",
@@ -457,7 +457,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-08"
+      "lastShown": "2026-12-16"
     },
     {
       "id": "dailymail",
@@ -523,7 +523,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-09"
+      "lastShown": "2026-12-16"
     },
     {
       "id": "grp-baby",
@@ -533,7 +533,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-09"
+      "lastShown": "2026-12-16"
     },
     {
       "id": "grp-secondhand",
@@ -543,7 +543,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-09"
+      "lastShown": "2026-12-16"
     },
     {
       "id": "mooya",
@@ -555,7 +555,7 @@
       "ref": "mooya",
       "status": "dm",
       "note": "2026-12-10 no public email (directory lists WhatsApp only) - DM by hand",
-      "lastShown": "2026-12-10"
+      "lastShown": "2026-12-16"
     },
     {
       "id": "lenah",
@@ -603,7 +603,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-10"
+      "lastShown": "2026-12-16"
     },
     {
       "id": "grp-luanshya",
@@ -615,7 +615,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-10"
+      "lastShown": "2026-12-16"
     },
     {
       "id": "grp-mufulira",
@@ -639,7 +639,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-10"
+      "lastShown": "2026-12-16"
     },
     {
       "id": "grp-mazabuka",
@@ -911,6 +911,18 @@
       "ref": "excelmag",
       "status": "dm",
       "note": "2026-12-15 email only masked in directories - use website contact"
+    },
+    {
+      "id": "kitweonline",
+      "type": "media",
+      "name": "Kitwe Online",
+      "handle": "kitweonline.com",
+      "platform": "web",
+      "niche": "Kitwe/Copperbelt local news",
+      "ref": "kitweonline",
+      "status": "dm",
+      "note": "2026-12-16 no public email in search - use site contact or FB page",
+      "lastShown": "2026-12-16"
     }
   ]
 }
