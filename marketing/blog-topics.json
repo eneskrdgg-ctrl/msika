@@ -1,16 +1,73 @@
 [
- {"slug": "best-phones-under-k3000-zambia", "title": "Best used phones under K3,000 in Zambia", "angle": "Which second-hand models give the best value (Samsung A-series, Tecno, Infinix, Redmi, older iPhones), what to check, link /for-sale/zambia/phones and /for-sale/lusaka/phones"},
- {"slug": "how-to-take-photos-that-sell", "title": "How to take photos that sell your item faster", "angle": "Phone-camera tips: daylight, plain background, angles, show flaws, 4-6 photos; link /sell"},
- {"slug": "renting-a-house-in-lusaka-tips", "title": "Renting a house or flat in Lusaka: what to check before you pay", "angle": "Viewing, landlord ID, lease, deposits, ZESCO/water units, security, avoid deposit scams; link /for-sale/lusaka/houses-land"},
- {"slug": "selling-solar-panels-and-inverters-zambia", "title": "Buying solar panels and inverters second-hand in Zambia", "angle": "Load-shedding context, panel watts, battery types, inverter checks, what to pay attention to; link /for-sale/zambia/electronics"},
- {"slug": "start-a-small-business-selling-online-zambia", "title": "Start a small side business selling online in Zambia", "angle": "Reselling, crafts, chitenge, phone accessories; pricing, photos, trust, mobile money, ratings after confirmed sales; link /sell and /for-sale/zambia"},
- {"slug": "buying-livestock-safely-zambia", "title": "Buying goats, chickens and cattle: a safe buyer's guide for Zambia", "angle": "See animals in person, health signs, vaccinations, transport, fair prices; link /for-sale/zambia/animals-livestock"},
- {"slug": "back-to-school-second-hand-zambia", "title": "Back to school on a budget: second-hand books, uniforms and laptops", "angle": "January school term in Zambia, what to buy used, what to check; link /for-sale/zambia/books and /for-sale/zambia/laptops"},
- {"slug": "how-to-price-second-hand-items", "title": "How to price second-hand items in Zambia so they actually sell", "angle": "Compare listings, condition, age, negotiable, round numbers in Kwacha, when to lower the price; link /for-sale/zambia"},
- {"slug": "buying-a-fridge-or-freezer-second-hand", "title": "Buying a second-hand fridge or deep freezer: 8 checks", "angle": "Seals, compressor noise, cooling test, gas, energy use, transport upright; link /for-sale/lusaka/appliances"},
- {"slug": "selling-on-msika-vs-facebook-groups", "title": "Selling on Msika vs Facebook groups: what's the difference?", "angle": "Honest comparison: groups are big but posts disappear and scams; Msika has search by town, chat without sharing number, ratings after confirmed sale, free; both can work together; link /sell"},
- {"slug": "buying-building-materials-zambia-save-money", "title": "Building a house in Zambia? How to save on materials", "angle": "Leftover cement, roofing sheets, doors and windows from other builders, counting quantities, comparing hardware prices; link /for-sale/zambia/building-materials-tools"},
- {"slug": "safe-places-to-meet-buyers-lusaka", "title": "Safe places to meet buyers and sellers in Lusaka", "angle": "Malls (Manda Hill, East Park, Levy, Arcades), petrol stations, police-visible places, daytime, bring a friend; general safety; link /safety and /for-sale/lusaka"},
- {"slug": "copperbelt-buy-and-sell-guide", "title": "Buying and selling on the Copperbelt: Kitwe, Ndola, Chingola and more", "angle": "Town-by-town notes, popular items, meeting places in town centres, delivery between towns; link /for-sale/kitwe /for-sale/ndola /for-sale/chingola"},
- {"slug": "how-to-sell-a-car-in-zambia", "title": "How to sell your car in Zambia: paperwork, price and safety", "angle": "White book, RTSA change of ownership, pricing, photos, test drives with ID, payment safety; link /for-sale/zambia/cars and /sell"}
+ {
+  "slug": "best-phones-under-k3000-zambia",
+  "title": "Best used phones under K3,000 in Zambia",
+  "angle": "Which second-hand models give the best value (Samsung A-series, Tecno, Infinix, Redmi, older iPhones), what to check, link /for-sale/zambia/phones and /for-sale/lusaka/phones",
+  "done": "2026-12-16"
+ },
+ {
+  "slug": "how-to-take-photos-that-sell",
+  "title": "How to take photos that sell your item faster",
+  "angle": "Phone-camera tips: daylight, plain background, angles, show flaws, 4-6 photos; link /sell"
+ },
+ {
+  "slug": "renting-a-house-in-lusaka-tips",
+  "title": "Renting a house or flat in Lusaka: what to check before you pay",
+  "angle": "Viewing, landlord ID, lease, deposits, ZESCO/water units, security, avoid deposit scams; link /for-sale/lusaka/houses-land"
+ },
+ {
+  "slug": "selling-solar-panels-and-inverters-zambia",
+  "title": "Buying solar panels and inverters second-hand in Zambia",
+  "angle": "Load-shedding context, panel watts, battery types, inverter checks, what to pay attention to; link /for-sale/zambia/electronics"
+ },
+ {
+  "slug": "start-a-small-business-selling-online-zambia",
+  "title": "Start a small side business selling online in Zambia",
+  "angle": "Reselling, crafts, chitenge, phone accessories; pricing, photos, trust, mobile money, ratings after confirmed sales; link /sell and /for-sale/zambia"
+ },
+ {
+  "slug": "buying-livestock-safely-zambia",
+  "title": "Buying goats, chickens and cattle: a safe buyer's guide for Zambia",
+  "angle": "See animals in person, health signs, vaccinations, transport, fair prices; link /for-sale/zambia/animals-livestock"
+ },
+ {
+  "slug": "back-to-school-second-hand-zambia",
+  "title": "Back to school on a budget: second-hand books, uniforms and laptops",
+  "angle": "January school term in Zambia, what to buy used, what to check; link /for-sale/zambia/books and /for-sale/zambia/laptops"
+ },
+ {
+  "slug": "how-to-price-second-hand-items",
+  "title": "How to price second-hand items in Zambia so they actually sell",
+  "angle": "Compare listings, condition, age, negotiable, round numbers in Kwacha, when to lower the price; link /for-sale/zambia"
+ },
+ {
+  "slug": "buying-a-fridge-or-freezer-second-hand",
+  "title": "Buying a second-hand fridge or deep freezer: 8 checks",
+  "angle": "Seals, compressor noise, cooling test, gas, energy use, transport upright; link /for-sale/lusaka/appliances"
+ },
+ {
+  "slug": "selling-on-msika-vs-facebook-groups",
+  "title": "Selling on Msika vs Facebook groups: what's the difference?",
+  "angle": "Honest comparison: groups are big but posts disappear and scams; Msika has search by town, chat without sharing number, ratings after confirmed sale, free; both can work together; link /sell"
+ },
+ {
+  "slug": "buying-building-materials-zambia-save-money",
+  "title": "Building a house in Zambia? How to save on materials",
+  "angle": "Leftover cement, roofing sheets, doors and windows from other builders, counting quantities, comparing hardware prices; link /for-sale/zambia/building-materials-tools"
+ },
+ {
+  "slug": "safe-places-to-meet-buyers-lusaka",
+  "title": "Safe places to meet buyers and sellers in Lusaka",
+  "angle": "Malls (Manda Hill, East Park, Levy, Arcades), petrol stations, police-visible places, daytime, bring a friend; general safety; link /safety and /for-sale/lusaka"
+ },
+ {
+  "slug": "copperbelt-buy-and-sell-guide",
+  "title": "Buying and selling on the Copperbelt: Kitwe, Ndola, Chingola and more",
+  "angle": "Town-by-town notes, popular items, meeting places in town centres, delivery between towns; link /for-sale/kitwe /for-sale/ndola /for-sale/chingola"
+ },
+ {
+  "slug": "how-to-sell-a-car-in-zambia",
+  "title": "How to sell your car in Zambia: paperwork, price and safety",
+  "angle": "White book, RTSA change of ownership, pricing, photos, test drives with ID, payment safety; link /for-sale/zambia/cars and /sell"
+ }
 ]
