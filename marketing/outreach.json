@@ -259,7 +259,7 @@
       "ref": "igshop",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-16"
+      "lastShown": "2026-12-18"
     },
     {
       "id": "newsdiggers",
@@ -687,7 +687,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-10"
+      "lastShown": "2026-12-18"
     },
     {
       "id": "grp-laptops",
@@ -759,7 +759,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-11",
-      "lastShown": "2026-12-11"
+      "lastShown": "2026-12-18"
     },
     {
       "id": "grp-petauke",
@@ -771,7 +771,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-11",
-      "lastShown": "2026-12-11"
+      "lastShown": "2026-12-18"
     },
     {
       "id": "emmarose",
@@ -923,6 +923,40 @@
       "status": "dm",
       "note": "2026-12-16 no public email in search - use site contact or FB page",
       "lastShown": "2026-12-16"
+    },
+    {
+      "id": "mickson",
+      "type": "influencer",
+      "name": "Mickson Chisanga",
+      "handle": "@mickson",
+      "platform": "tiktok",
+      "niche": "Lusaka TikTok creator (on Collabstr)",
+      "ref": "mickson",
+      "status": "dm",
+      "note": "2026-12-18 no public email; hire/contact via collabstr.com/mickson or TikTok DM",
+      "lastShown": "2026-12-18"
+    },
+    {
+      "id": "grp-electrical",
+      "type": "group-search",
+      "name": "Electrical & lighting groups",
+      "handle": "Facebook search: electrical supplies Lusaka",
+      "platform": "facebook",
+      "niche": "electricians, lighting buyers",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-18"
+    },
+    {
+      "id": "grp-mums",
+      "type": "group-search",
+      "name": "Lusaka mums buy and sell groups",
+      "handle": "Facebook search: Lusaka mums buy and sell",
+      "platform": "facebook",
+      "niche": "baby & home items",
+      "ref": "fbgroup",
+      "status": "dm",
+      "lastShown": "2026-12-18"
     }
   ]
 }
