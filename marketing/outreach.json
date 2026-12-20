@@ -217,7 +217,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-13"
+      "lastShown": "2026-12-20"
     },
     {
       "id": "grp-kabwe",
@@ -227,7 +227,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-13"
+      "lastShown": "2026-12-20"
     },
     {
       "id": "grp-chipata",
@@ -237,7 +237,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-13"
+      "lastShown": "2026-12-20"
     },
     {
       "id": "sellers-marketplace",
@@ -259,7 +259,7 @@
       "ref": "igshop",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-18"
+      "lastShown": "2026-12-20"
     },
     {
       "id": "newsdiggers",
@@ -843,7 +843,7 @@
       "ref": "wavyy",
       "status": "dm",
       "note": "2026-12-13 found on take.app; contact via their WhatsApp/Instagram",
-      "lastShown": "2026-12-13"
+      "lastShown": "2026-12-20"
     },
     {
       "id": "customzm",
@@ -854,7 +854,7 @@
       "niche": "custom phone covers, Lusaka",
       "ref": "customzm",
       "status": "dm",
-      "lastShown": "2026-12-13"
+      "lastShown": "2026-12-20"
     },
     {
       "id": "jrmart",
@@ -865,7 +865,7 @@
       "niche": "wholesale/retail shop, Lusaka",
       "ref": "jrmart",
       "status": "dm",
-      "lastShown": "2026-12-13"
+      "lastShown": "2026-12-20"
     },
     {
       "id": "spjelectronics",
@@ -876,7 +876,7 @@
       "niche": "electronics/appliances",
       "ref": "spj",
       "status": "dm",
-      "lastShown": "2026-12-13"
+      "lastShown": "2026-12-20"
     },
     {
       "id": "digitalocean",
@@ -887,7 +887,7 @@
       "niche": "electronics/phones",
       "ref": "dosolutions",
       "status": "dm",
-      "lastShown": "2026-12-13"
+      "lastShown": "2026-12-20"
     },
     {
       "id": "startupjunction",
@@ -957,6 +957,18 @@
       "ref": "fbgroup",
       "status": "dm",
       "lastShown": "2026-12-18"
+    },
+    {
+      "id": "powerfm",
+      "type": "media",
+      "name": "Power FM 99.7",
+      "handle": "Power FM Zambia",
+      "platform": "radio",
+      "niche": "Lusaka radio",
+      "ref": "powerfm",
+      "status": "dm",
+      "note": "2026-12-20 email only in a third-party directory - use their FB page",
+      "lastShown": "2026-12-20"
     }
   ]
 }
