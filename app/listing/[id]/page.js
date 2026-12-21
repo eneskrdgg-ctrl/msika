@@ -33,7 +33,8 @@ export async function generateMetadata({ params }) {
     : `${CONDITION_LABEL[l.condition] || ""} ${CATEGORY_LABEL[l.category] || "item"} for sale in ${town}${l.area ? ", " + l.area : ""}. Join Msika free to contact the seller.`;
   const img = l.photos && l.photos[0] ? photoURL(l, l.photos[0], "800x0") : null;
   return {
-    title,
+    // Leave " | Msika" off titles that would be cut short in search results.
+    title: title.length > 52 ? { absolute: title } : title,
     description,
     alternates: { canonical: `${SITE_URL}/listing/${l.id}` },
     openGraph: { title, description, url: `${SITE_URL}/listing/${l.id}`, type: "website", images: img ? [{ url: img }] : undefined },

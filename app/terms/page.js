@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const metadata = { title: "Terms of use", description: "The simple rules for using Msika." };
+export const metadata = { title: "Terms of use", description: "The simple rules for using Msika: post honest listings, what you are not allowed to sell, keeping your account safe, and what happens when rules are broken." };
 export default function Page() {
   return (
     <div className="wrap"><article className="prose">

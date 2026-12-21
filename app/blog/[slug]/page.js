@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = await load(slug);
   if (!p) return { title: "Post not found" };
-  return { title: p.title, description: p.excerpt || undefined, alternates: { canonical: `${SITE_URL}/blog/${p.slug}` }, openGraph: { type: "article", title: p.title, description: p.excerpt || undefined, images: p.cover ? [{ url: photoURL(p, p.cover, "800x0") }] : undefined } };
+  return { title: p.title.length > 52 ? { absolute: p.title } : p.title, description: p.excerpt || undefined, alternates: { canonical: `${SITE_URL}/blog/${p.slug}` }, openGraph: { type: "article", title: p.title, description: p.excerpt || undefined, images: p.cover ? [{ url: photoURL(p, p.cover, "800x0") }] : undefined } };
 }
 
 export default async function Post({ params }) {
@@ -39,7 +39,7 @@ export default async function Post({ params }) {
         <p className="small"><Link href="/blog">← Blog</Link></p>
         <h1>{p.title}</h1>
         <p className="small muted">The Msika team · {when.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
-        {p.cover ? <img src={photoURL(p, p.cover, "800x0")} alt="" style={{ borderRadius: "var(--radius-card)" }} /> : null}
+        {p.cover ? <img src={photoURL(p, p.cover, "800x0")} alt={p.title} style={{ borderRadius: "var(--radius-card)" }} /> : null}
         <div className="post-body" dangerouslySetInnerHTML={{ __html: sanitizeHtml(p.body) }} />
         <p className="small muted">Browse <Link href="/for-sale/zambia">everything for sale in Zambia</Link> · <Link href="/for-sale/lusaka">Lusaka</Link> · <Link href="/for-sale/kitwe">Kitwe</Link> · <Link href="/for-sale/ndola">Ndola</Link></p>
       </article>
