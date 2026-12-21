@@ -121,7 +121,7 @@
       "ref": "techtrends",
       "status": "dm",
       "note": "2026-12-05 no editor email in search - use the contact form on techtrends.co.zm",
-      "lastShown": "2026-12-14"
+      "lastShown": "2026-12-21"
     },
     {
       "id": "ngosastyles",
@@ -286,7 +286,7 @@
       "ref": "mwebantu",
       "status": "dm",
       "note": "2026-12-07 no email in search - message their Facebook page by hand",
-      "lastShown": "2026-12-14"
+      "lastShown": "2026-12-21"
     },
     {
       "id": "zambiamonitor",
@@ -298,7 +298,7 @@
       "ref": "zmonitor",
       "status": "dm",
       "note": "2026-12-07 contact page has no email in search - use form at zambiamonitor.com/contact-us",
-      "lastShown": "2026-12-14"
+      "lastShown": "2026-12-21"
     },
     {
       "id": "zedads",
@@ -320,7 +320,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-14"
+      "lastShown": "2026-12-21"
     },
     {
       "id": "grp-kasama",
@@ -330,7 +330,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-14"
+      "lastShown": "2026-12-21"
     },
     {
       "id": "grp-mansa",
@@ -340,7 +340,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-14"
+      "lastShown": "2026-12-21"
     },
     {
       "id": "grp-mongu",
@@ -350,7 +350,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-14"
+      "lastShown": "2026-12-21"
     },
     {
       "id": "bongohive",
@@ -405,7 +405,7 @@
       "ref": "lusakatimes",
       "status": "dm",
       "note": "editorial address hidden - use site contact page",
-      "lastShown": "2026-12-14"
+      "lastShown": "2026-12-21"
     },
     {
       "id": "zbt",
@@ -417,7 +417,7 @@
       "ref": "zbt",
       "status": "dm",
       "note": "no email found - contact page / WhatsApp",
-      "lastShown": "2026-12-14"
+      "lastShown": "2026-12-21"
     },
     {
       "id": "grp-phones",
@@ -566,7 +566,7 @@
       "niche": "actress/dance",
       "ref": "lenah",
       "status": "todo",
-      "note": "2026-12-10 no public email found",
+      "note": "2026-12-21 searched again, still no public email",
       "lastShown": "2026-12-15"
     },
     {
@@ -910,7 +910,8 @@
       "niche": "business & lifestyle magazine",
       "ref": "excelmag",
       "status": "dm",
-      "note": "2026-12-15 email only masked in directories - use website contact"
+      "note": "2026-12-15 email only masked in directories - use website contact",
+      "lastShown": "2026-12-21"
     },
     {
       "id": "kitweonline",
