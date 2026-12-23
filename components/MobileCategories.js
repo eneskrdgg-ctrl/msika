@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CATEGORIES, TOWNS, SUBCATS } from "@/lib/labels";
 import { paramsToQuery } from "@/lib/params";
 import CategoryIcon from "./CategoryIcon";
+import { landingPath } from "@/lib/seo";
 
 const TOWN_LABEL = Object.fromEntries(TOWNS);
 const href = (p) => { const q = paramsToQuery(p); return "/" + (q ? "?" + q : ""); };
@@ -44,6 +45,21 @@ export function MobileQuickLinks({ params }) {
     <nav className="chips mobile-only" aria-label="Shortcuts">
       <Link className="chip" href={href({})}>‹ All categories</Link>
       {links.map(([label, h, on]) => <Link key={label} className="chip" href={h} aria-current={on ? "true" : undefined}>{label}</Link>)}
+    </nav>
+  );
+}
+
+/** Computer home: a colourful row of category tiles above the listings. */
+export function DesktopCategoryTiles({ counts = {} }) {
+  return (
+    <nav className="d-cats desktop-only" aria-label="Browse categories">
+      {CATEGORIES.map(([v, label], i) => (
+        <Link key={v} href={landingPath("", v)} className="d-cat">
+          <span className="m-circle" style={{ background: COLORS[i % COLORS.length] }}><CategoryIcon cat={v} size={26} /></span>
+          <span className="d-cat-t">{label}</span>
+          {counts[v] ? <span className="d-cat-n">{counts[v].toLocaleString("en-US")}</span> : null}
+        </Link>
+      ))}
     </nav>
   );
 }

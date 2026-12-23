@@ -729,3 +729,32 @@ dialog.sheet:not([open]) { display: none; }
 .landing-faq summary { cursor: pointer; }
 .foot-popular { padding-top: var(--space-2); }
 .foot-popular ul { list-style: none; padding: 0; margin: var(--space-1) 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--text-small); }
+
+/* ---------- computer layout: wider page, bigger header and cards, category tiles ---------- */
+.d-cats { display: none; }
+@media (min-width: 1024px) {
+  :root { --header-h: 76px; --logo-h: 40px; --text-logo: 1.625rem; }
+  .site-header .bar { gap: var(--space-3); }
+  .header-search .searchbox { height: 50px; padding: 0 var(--space-3); font-size: 1.0625rem; border: 1px solid var(--color-line); background: var(--color-surface); }
+  .header-search .searchbox:focus-within { border-color: var(--color-primary); }
+  .header-nav .btn, .header-nav a.navlink { font-size: 1.0625rem; }
+  .welcome { padding: var(--space-4); background: linear-gradient(120deg, var(--color-surface) 55%, color-mix(in srgb, var(--color-primary) 10%, var(--color-surface))); }
+  .welcome h1 { font-size: clamp(2rem, 1.2rem + 1.4vw, 2.6rem); line-height: 1.15; }
+  .welcome .btn { min-height: 52px; padding-inline: var(--space-4); font-size: 1.0625rem; }
+  .d-cats { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--space-1); background: var(--color-surface); border: var(--border); border-radius: var(--radius-card); padding: var(--space-2); }
+  .d-cat { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--space-1) 4px; border-radius: var(--radius-sm); text-decoration: none; color: var(--color-text); text-align: center; min-width: 0; }
+  .d-cat:hover { background: var(--color-surface-2); }
+  .d-cat .m-circle { width: 56px; height: 56px; transition: transform 150ms ease; }
+  .d-cat:hover .m-circle { transform: scale(1.08); }
+  .d-cat-t { font-size: 0.875rem; font-weight: 600; line-height: 1.2; }
+  .d-cat-n { font-size: var(--text-xs); color: var(--color-muted); }
+  .section-head h2 { font-size: 1.5rem; }
+  .lcard .price { font-size: 1.25rem; }
+  .lcard .title { font-size: 1.0625rem; }
+  .lcard .meta { font-size: 0.8125rem; }
+  .side .cat-link, .side a { font-size: 0.9375rem; }
+}
+@media (min-width: 1280px) {
+  :root { --content-max: 1480px; }
+  .main-col .grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-3) var(--space-2); }
+}

@@ -4,7 +4,7 @@ import ListingRow from "@/components/ListingRow";
 import LoadMore from "@/components/LoadMore";
 import Filters from "@/components/Filters";
 import CategoryTree from "@/components/CategoryTree";
-import { MobileCategoryList, MobileQuickLinks } from "@/components/MobileCategories";
+import { MobileCategoryList, MobileQuickLinks, DesktopCategoryTiles } from "@/components/MobileCategories";
 import ResultsToolbar from "@/components/ResultsToolbar";
 import ResultsMap from "@/components/ResultsMap";
 import RecentlyViewed from "@/components/RecentlyViewed";
@@ -12,7 +12,7 @@ import HomeFeeds, { RememberSearch } from "@/components/HomeFeeds";
 import { MSection, MRows, MShowcase, MQuickLinks } from "@/components/HomeSections";
 import { MarketStall } from "@/components/Icons";
 import AppDownload from "@/components/AppDownload";
-import { fetchListings, fetchFeatured, fetchPopular, fetchSettings, fetchCategoryCounts } from "@/lib/pb";
+import { fetchListings, fetchFeatured, fetchPopular, fetchMixed, fetchSettings, fetchCategoryCounts } from "@/lib/pb";
 import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL, SUBCAT_LABEL, priceText, listingPoint, SITE_URL } from "@/lib/labels";
 import { landingUrl } from "@/lib/seo";
 import { cleanParams, paramsToQuery } from "@/lib/params";
@@ -58,13 +58,15 @@ export default async function Home({ searchParams }) {
   const browsing = Object.keys(p).some((k) => k !== "sort") || views.includes(sp.view) || !!p.sort;
   const view = views.includes(sp.view) ? sp.view : "list";
   let failed = false;
-  const [res, featured, popular, settings, counts] = await Promise.all([
+  const [res, featured, popular, settings, counts, mixed] = await Promise.all([
     fetchListings(p, 1).catch(() => { failed = true; return null; }),
     browsing ? Promise.resolve([]) : fetchFeatured(8),
     browsing ? Promise.resolve([]) : fetchPopular(8),
     fetchSettings(),
     fetchCategoryCounts(CATEGORIES.map(([v]) => v)).catch(() => ({})),
+    browsing ? Promise.resolve([]) : fetchMixed(20),
   ]);
+  const showcase = mixed.length ? mixed : res ? res.items : [];
   const total = res ? res.totalItems : 0;
   const pins = res ? res.items.map((l) => { const [lat, lng] = listingPoint(l); return { id: l.id, lat, lng, title: l.title, price: priceText(l) }; }) : [];
 
@@ -142,7 +144,7 @@ export default async function Home({ searchParams }) {
                 <MQuickLinks />
                 {res.items.length ? (() => {
                   const seen = new Set(featured.map((l) => l.id));
-                  const strip = [...featured, ...res.items.filter((l) => !seen.has(l.id))].slice(0, 12);
+                  const strip = [...featured, ...showcase.filter((l) => !seen.has(l.id))].slice(0, 12);
                   return (
                     <MSection title={featured.length ? "Homepage showcase" : "Showcase: latest listings"} more="/?view=grid">
                       <MShowcase items={strip} />
@@ -169,6 +171,8 @@ export default async function Home({ searchParams }) {
                 <Link className="btn btn-primary" href="/sell">Post a free listing</Link>
               </section>
 
+              <DesktopCategoryTiles counts={counts} />
+
               {featured.length ? (
                 <section className="showcase desktop-only">
                   <div className="section-head"><h2>Featured</h2></div>
@@ -189,7 +193,7 @@ export default async function Home({ searchParams }) {
                     <Link className="btn btn-primary" href="/sell">Sell something</Link>
                   </div>
                 ) : (
-                  <div className="grid">{res.items.slice(0, 16).map((l) => <ListingCard key={l.id} l={l} />)}</div>
+                  <div className="grid">{showcase.slice(0, 20).map((l) => <ListingCard key={l.id} l={l} />)}</div>
                 )}
               </section>
 
