@@ -25,8 +25,9 @@ export default function CategoryTree({ counts = {}, current = {} }) {
         {CATEGORIES.map(([v, label]) => {
           const subs = SUBCATS[v] || [];
           const open = current.category === v;
+          const none = counts[v] === 0 && !open;
           return (
-            <li key={v}>
+            <li key={v} className={none ? "cat-none" : undefined}>
               <details open={open}>
                 <summary className={open ? "on" : ""}>
                   <span>{label}</span>

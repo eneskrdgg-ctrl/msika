@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const metadata = {
+export const metadata = { alternates: { canonical: "/privacy" },
   title: "Privacy policy",
   description: "What Msika collects, what is public, what we keep on your phone, who helps us run the site, and your rights under Zambia's Data Protection Act.",
 };

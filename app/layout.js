@@ -12,7 +12,7 @@ import { landingPath } from "@/lib/seo";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Msika — Buy & sell second-hand in Zambia", template: "%s | Msika" },
+  title: { default: "Msika — Buy & sell in Zambia: second-hand & local shops", template: "%s | Msika" },
   description: "Free classifieds for Zambia. Find phones, furniture, cars, clothes and more in your town, priced in Kwacha. Chat with sellers safely on Msika.",
   icons: { icon: [{ url: "/logo-mark.svg", type: "image/svg+xml" }], apple: [{ url: "/pwa-icon/180" }] },
   appleWebApp: { capable: true, title: "Msika", statusBarStyle: "default" },
@@ -82,7 +82,25 @@ export default function RootLayout({ children }) {
                 <li><Link href="/privacy">Privacy</Link></li>
               </ul>
             </div>
+            <div>
+              <h3>Get in touch</h3>
+              <ul>
+                <li><a href="mailto:info@getmsika.com">info@getmsika.com</a></li>
+                <li><a href="https://www.facebook.com/1462920000241341" rel="noopener" target="_blank">Facebook</a></li>
+                <li><a href="https://www.instagram.com/getmsika" rel="noopener" target="_blank">Instagram</a></li>
+                <li>Lusaka, Zambia</li>
+              </ul>
+            </div>
           </div>
+          <nav className="wrap foot-essentials" aria-label="About Msika">
+            <Link href="/about">About</Link>
+            <Link href="/safety">Safety tips</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/blog">Blog</Link>
+            <a href="mailto:info@getmsika.com">info@getmsika.com</a>
+          </nav>
           <div className="wrap foot-popular">
             <h3>Popular searches</h3>
             <ul>{POPULAR.map(([t, c]) => <li key={t + c}><Link href={landingPath(t, c)}>{(c ? catLabel[c] : "Buy & sell") + " in " + (t ? townLabel[t] : "Zambia")}</Link></li>)}</ul>

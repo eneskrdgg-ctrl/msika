@@ -1,6 +1,6 @@
 export default function manifest() {
   return {
-    name: "Msika — Zambia's second-hand market",
+    name: "Msika — Zambia's local marketplace",
     short_name: "Msika",
     description: "Buy and sell near you. In Kwacha.",
     start_url: "/?source=app",

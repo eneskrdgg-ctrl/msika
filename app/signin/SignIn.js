@@ -37,6 +37,7 @@ export default function SignIn() {
   const [mode, setMode] = useState(sp.get("mode") === "signup" ? "signup" : "signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPw, setShowPw] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [cc, setCc] = useState(DEFAULT_COUNTRY);
@@ -126,7 +127,7 @@ export default function SignIn() {
 
       {mode === "signup" ? (
         <form className="stack" onSubmit={signup} noValidate>
-          <p className="muted small">Members can see full descriptions and phone numbers, chat with sellers, save items and post for free.</p>
+          <p className="muted small">Members can see sellers' phone numbers, chat with sellers, save items and post for free.</p>
           <div className="field">
             <label htmlFor="a-name">Your name</label>
             <input id="a-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
@@ -156,7 +157,10 @@ export default function SignIn() {
           </div>
           <div className="field">
             <label htmlFor="b-pass">Password</label>
-            <input id="b-pass" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <div className="pw-wrap">
+              <input id="b-pass" type={showPw ? "text" : "password"} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+              <button type="button" className="pw-toggle" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"}>{showPw ? "Hide" : "Show"}</button>
+            </div>
           </div>
           <label className="check small"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} /> <span>Keep me signed in on this device</span></label>
           {err ? <p className="form-error" role="alert">{err}</p> : null}

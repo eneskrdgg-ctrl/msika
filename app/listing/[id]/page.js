@@ -33,8 +33,8 @@ export async function generateMetadata({ params }) {
     : `${CONDITION_LABEL[l.condition] || ""} ${CATEGORY_LABEL[l.category] || "item"} for sale in ${town}${l.area ? ", " + l.area : ""}. Join Msika free to contact the seller.`;
   const img = l.photos && l.photos[0] ? photoURL(l, l.photos[0], "800x0") : null;
   return {
-    // Leave " | Msika" off titles that would be cut short in search results.
-    title: title.length > 52 ? { absolute: title } : title,
+    // Always end with " | Msika"; shorten long titles at a word so the brand still shows in search results.
+    title: title.length > 52 ? { absolute: title.slice(0, 51).replace(/\s+\S*$/, "").replace(/[\s—,·-]+$/, "") + "… | Msika" } : title,
     description,
     alternates: { canonical: `${SITE_URL}/listing/${l.id}` },
     openGraph: { title, description, url: `${SITE_URL}/listing/${l.id}`, type: "website", images: img ? [{ url: img }] : undefined },
@@ -103,7 +103,8 @@ export default async function ListingPage({ params }) {
 
   return (
     <div className="wrap">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {/* A Product needs a price (offers) to be valid for Google, so "Ask for price" items only get breadcrumbs. */}
+      {noPrice(l) ? null : <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd).replace(/</g, "\\u003c") }} />
       <nav className="small muted" aria-label="Breadcrumb" style={{ paddingTop: "var(--space-2)" }}>
         <Link href="/">Home</Link> · <Link href={landingPath("", l.category)}>{CATEGORY_LABEL[l.category]}</Link>{SUBCAT_LABEL[l.subcategory] ? <> · <Link href={`/?category=${l.category}&sub=${l.subcategory}`}>{SUBCAT_LABEL[l.subcategory]}</Link></> : null} · <Link href={landingPath(TOWN_LABEL[l.town] && l.town !== "other" ? l.town : "", l.category)}>{town}</Link>
@@ -121,7 +122,7 @@ export default async function ListingPage({ params }) {
           <table className="info-table">
             <tbody>
               <tr><th scope="row">Listing no.</th><td className="listing-no">{l.id.toUpperCase()}</td></tr>
-              <tr><th scope="row">Posted</th><td>{new Date(String(l.refreshed_at || l.created).replace(" ", "T")).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} <span className="muted">({ago(l.refreshed_at || l.created)})</span></td></tr>
+              <tr><th scope="row">Posted</th><td>{new Date(String(l.refreshed_at || l.created).replace(" ", "T")).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} <span className="muted">{`(${ago(l.refreshed_at || l.created)})`}</span></td></tr>
               <tr><th scope="row">Category</th><td><Link href={`/?category=${l.category}`}>{CATEGORY_LABEL[l.category]}</Link>{SUBCAT_LABEL[l.subcategory] ? <> › <Link href={`/?category=${l.category}&sub=${l.subcategory}`}>{SUBCAT_LABEL[l.subcategory]}</Link></> : null}</td></tr>
               <tr><th scope="row">Condition</th><td>{CONDITION_LABEL[l.condition]}</td></tr>
               {attrs.map((d) => (
@@ -139,11 +140,12 @@ export default async function ListingPage({ params }) {
               <Avatar user={seller} size="lg" />
               <div>
                 {seller ? <Link href={`/seller/${seller.id}`}>{seller.name || "Seller"}</Link> : <strong>Seller</strong>}
+                {seller && seller.is_shop ? <div><span className="shop-badge" title="A local shop selling brand-new stock">Shop</span></div> : null}
                 {seller && seller.trusted ? <TrustedBadge /> : null}
                 {seller && seller.phone_verified ? <div><PhoneBadge /></div> : null}
-                {rating.count ? <div><Stars value={rating.avg} /> <span className="small muted">{rating.avg.toFixed(1)} · {rating.count} {rating.count === 1 ? "review" : "reviews"}</span></div> : seller ? <div className="small muted">New seller · no reviews yet</div> : null}
-                <div className="small muted">{seller && seller.town ? TOWN_LABEL[seller.town] + " · " : ""}{seller ? "Member since " + memberSince(seller.created) : ""}</div>
-                {seller ? <Link className="small" href={`/seller/${seller.id}`}>See all their items</Link> : null}
+                {rating.count ? <div><Stars value={rating.avg} /> <span className="small muted">{rating.avg.toFixed(1)} · {rating.count} {rating.count === 1 ? "review" : "reviews"}</span></div> : seller ? <div className="small muted nowrap-lines"><span>New seller</span> <span>· no reviews yet</span></div> : null}
+                <div className="small muted nowrap-lines">{seller && seller.town ? <span>{TOWN_LABEL[seller.town]} · </span> : null}{seller ? <span>{"Member since " + memberSince(seller.created)}</span> : null}</div>
+                {seller ? <Link className="small" href={`/seller/${seller.id}`}>{seller.is_shop ? "View shop →" : "See all their items"}</Link> : null}
               </div>
             </div>
             <ListingActions listing={{ id: l.id, title: l.title, price: l.price, is_free: l.is_free, status: l.status, seller: l.seller, refreshed_at: l.refreshed_at, created: l.created, pending: !!l.pending }} seller={sellerPublic} />

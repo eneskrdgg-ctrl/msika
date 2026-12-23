@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const metadata = { title: "Safety tips for buying and selling", description: "Simple ways to stay safe when you buy or sell on Msika: meet in public, check before you pay, and never send money in advance." };
+export const metadata = { alternates: { canonical: "/safety" }, title: "Safety tips for buying and selling", description: "Simple ways to stay safe when you buy or sell on Msika: meet in public, check before you pay, and never send money in advance." };
 export default function Page() {
   return (
     <div className="wrap"><article className="prose">
@@ -25,6 +25,13 @@ export default function Page() {
         <li>The price is far too good to be true.</li>
         <li>The other person is “out of the country” and wants to send a driver.</li>
         <li>They push you to hurry, or to move the payment off what you agreed.</li>
+      </ul>
+      <h2 id="badges">What the badges mean</h2>
+      <ul>
+        <li><strong>Phone verified</strong> — the member proved they own their phone number by sending us a code on WhatsApp.</li>
+        <li><strong>Verified seller</strong> — the Msika team has checked this seller: their phone number, and who they are or the business they run. It is not a guarantee of every item, so still check before you pay.</li>
+        <li><strong>Shop</strong> — a local business selling brand-new stock, not a private person selling second-hand. Shops may show “Ask for price” and quote you in chat.</li>
+        <li><strong>Stars</strong> — ratings from buyers. A buyer can only rate after the seller confirms the sale in chat.</li>
       </ul>
       <h2>Report it</h2>
       <p>If something feels wrong, tap <strong>Report</strong> on the listing. We check every report and remove listings and accounts that break the rules. If you have been robbed or cheated, report it to the nearest police station too.</p>

@@ -13,21 +13,33 @@ export default function ResultsToolbar({ params, view, total, title }) {
   const { user } = useAuth();
   const [locating, setLocating] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [nearMsg, setNearMsg] = useState("");
   const qs = paramsToQuery(params);
   const link = (over) => {
     const q = paramsToQuery({ ...params, ...over });
     return q;
   };
-  const go = (q, v = view) => router.push("/" + (q || v !== "list" ? "?" : "") + q + (v !== "list" ? (q ? "&" : "") + "view=" + v : ""));
+  // Keep the chosen view when sorting or filtering.
+  const go = (q, v = view) => router.push("/?" + q + (q ? "&" : "") + "view=" + v);
   const viewHref = (v) => "/" + (qs || v !== "list" ? "?" : "") + qs + (v !== "list" ? (qs ? "&" : "") + "view=" + v : "");
 
   function nearMe() {
     if (params.near) { go(link({ near: undefined })); return; }
-    if (!navigator.geolocation) { toast("Your browser can't share your location."); return; }
+    setNearMsg("");
+    const pickTown = (msg) => {
+      setLocating(false);
+      setNearMsg(msg);
+      // Open the filters and put the cursor on the town list instead.
+      document.documentElement.classList.add("side-open");
+      setTimeout(() => { const t = document.getElementById("f-town"); if (t) t.focus(); }, 50);
+    };
+    if (!navigator.geolocation || !window.isSecureContext) { pickTown("Your browser can't share your location. Choose your town instead."); return; }
     setLocating(true);
     navigator.geolocation.getCurrentPosition(
       (pos) => { setLocating(false); go(link({ near: [+pos.coords.latitude.toFixed(3), +pos.coords.longitude.toFixed(3), 25], town: undefined })); },
-      () => { setLocating(false); toast("Allow location access to see items near you, or pick your town."); },
+      (err) => pickTown(err && err.code === 1
+        ? "Location access is off. Allow it in your browser settings, or choose your town."
+        : "We couldn't find your location. Choose your town instead."),
       { timeout: 10000, maximumAge: 600000 }
     );
   }
@@ -48,6 +60,7 @@ export default function ResultsToolbar({ params, view, total, title }) {
         <h1>{title}</h1>
         <span className="muted small">{total.toLocaleString("en-US")} {total === 1 ? "listing" : "listings"}</span>
       </div>
+      {nearMsg ? <p className="near-msg small" role="alert">{nearMsg}</p> : null}
       <div className="toolbar-actions">
         <button type="button" className="btn btn-sm side-toggle" onClick={() => document.documentElement.classList.toggle("side-open")}><FilterIcon /> Filters</button>
         <button type="button" className="btn btn-sm" aria-pressed={!!params.near} onClick={nearMe} disabled={locating}>{locating ? "Finding you…" : params.near ? "✓ Near me" : "Near me"}</button>

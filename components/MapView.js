@@ -30,6 +30,13 @@ export default function MapView({ mode = "markers", points = [], center, zoom = 
       layer.current = L.current.layerGroup().addTo(m);
       if (mode === "pick") m.on("click", (e) => pickRef.current && pickRef.current([+e.latlng.lat.toFixed(5), +e.latlng.lng.toFixed(5)]));
       draw();
+      // The map is often laid out while hidden or still sizing; re-measure whenever its box changes.
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => { if (map.current) map.current.invalidateSize(); });
+        ro.observe(el.current);
+        m.once("unload", () => ro.disconnect());
+      }
+      setTimeout(() => { if (map.current) map.current.invalidateSize(); }, 250);
     });
     return () => {
       cancelled = true;
@@ -46,11 +53,25 @@ export default function MapView({ mode = "markers", points = [], center, zoom = 
     const css = getComputedStyle(document.documentElement);
     const primary = css.getPropertyValue("--color-primary").trim() || "#0D6B3F";
     if (mode === "markers") {
-      const bounds = [];
+      // Listings at the same spot (e.g. one shop) share one pin that opens a list.
+      const groups = new Map();
       for (const p of points) {
-        const icon = Lf.divIcon({ className: "map-pin", html: `<span>${escapeHtml(p.price)}</span>`, iconSize: null });
-        const mk = Lf.marker([p.lat, p.lng], { icon, title: p.title, keyboard: true }).addTo(g);
-        mk.on("click", () => { window.location.href = `/listing/${p.id}`; });
+        const k = `${(+p.lat).toFixed(4)},${(+p.lng).toFixed(4)}`;
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(p);
+      }
+      const bounds = [];
+      for (const list of groups.values()) {
+        const p = list[0];
+        if (list.length === 1) {
+          const icon = Lf.divIcon({ className: "map-pin", html: `<span>${escapeHtml(p.price)}</span>`, iconSize: null });
+          const mk = Lf.marker([p.lat, p.lng], { icon, title: p.title, keyboard: true }).addTo(g);
+          mk.on("click", () => { window.location.href = `/listing/${p.id}`; });
+        } else {
+          const icon = Lf.divIcon({ className: "map-pin map-pin--group", html: `<span>${list.length} items</span>`, iconSize: null });
+          const html = `<ul class="map-list">${list.slice(0, 30).map((x) => `<li><a href="/listing/${encodeURIComponent(x.id)}"><b>${escapeHtml(x.price)}</b> ${escapeHtml(x.title || "")}</a></li>`).join("")}</ul>${list.length > 30 ? `<p class="map-more">+${list.length - 30} more in the list view</p>` : ""}`;
+          Lf.marker([p.lat, p.lng], { icon, title: `${list.length} listings here`, keyboard: true }).addTo(g).bindPopup(html, { maxWidth: 280, maxHeight: 260 });
+        }
         bounds.push([p.lat, p.lng]);
       }
       if (bounds.length > 1) m.fitBounds(bounds, { padding: [32, 32], maxZoom: 14 });

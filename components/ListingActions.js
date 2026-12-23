@@ -149,7 +149,7 @@ function ReportButton({ listingId, userId }) {
   return (
     <>
       <button type="button" className="btn btn-ghost" onClick={() => { setState("idle"); ref.current.showModal(); }}><FlagIcon /> Report</button>
-      <dialog className="sheet" ref={ref} aria-labelledby="rep-h">
+      <dialog className="sheet" ref={ref} aria-labelledby="rep-h" aria-modal="true">
         <div className="sheet-head"><h2 id="rep-h" style={{ fontSize: "var(--text-h3)" }}>Report this listing</h2><button type="button" className="close" aria-label="Close" onClick={() => ref.current.close()}>×</button></div>
         <div className="sheet-body">
           {state === "done" ? (

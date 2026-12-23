@@ -7,7 +7,7 @@ const date = (s) => new Date(String(s).replace(" ", "T"));
 
 export default async function sitemap() {
   const now = new Date();
-  const fixed = ["", "/sell", "/blog", "/safety", "/about", "/contact", "/terms", "/privacy"].map((p) => ({ url: SITE_URL + p, lastModified: now, changeFrequency: p ? "monthly" : "hourly", priority: p ? 0.4 : 1 }));
+  const fixed = ["", "/blog", "/safety", "/about", "/contact", "/terms", "/privacy"].map((p) => ({ url: SITE_URL + p, lastModified: now, changeFrequency: p ? "monthly" : "hourly", priority: p ? 0.4 : 1 }));
   const pb = getPB();
   const [counts, listings, posts] = await Promise.all([
     fetchTownCatCounts().catch(() => null),

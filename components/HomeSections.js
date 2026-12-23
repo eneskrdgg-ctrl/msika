@@ -58,15 +58,17 @@ export function MShowcase({ items }) {
 }
 
 const QUICK = [
-  ["Free stuff", "/?free=1", "#0D6B3F", "M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5ZM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5Z"],
-  ["Last 48 hours", "/?days=2", "#5D6B63", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2"],
+  ["Free stuff", "/?free=1", "free", "#0D6B3F", "M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5ZM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5Z"],
+  ["Last 48 hours", "/?days=2", "days2", "#5D6B63", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2"],
 ];
 /** Shortcut rows styled like the category directory. */
-export function MQuickLinks() {
+export function MQuickLinks({ counts = {} }) {
+  const items = QUICK.filter(([, , key]) => counts[key] > 0);
+  if (!items.length) return null;
   return (
     <nav className="m-dir m-quick" aria-label="Shortcuts">
       <ul>
-        {QUICK.map(([label, href, color, d]) => (
+        {items.map(([label, href, , color, d]) => (
           <li key={href}>
             <Link href={href}>
               <span className="m-circle" style={{ background: color }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg></span>

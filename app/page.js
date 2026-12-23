@@ -1,6 +1,5 @@
 import Link from "next/link";
 import ListingCard from "@/components/ListingCard";
-import ListingRow from "@/components/ListingRow";
 import LoadMore from "@/components/LoadMore";
 import Filters from "@/components/Filters";
 import CategoryTree from "@/components/CategoryTree";
@@ -12,7 +11,7 @@ import HomeFeeds, { RememberSearch } from "@/components/HomeFeeds";
 import { MSection, MRows, MShowcase, MQuickLinks } from "@/components/HomeSections";
 import { MarketStall } from "@/components/Icons";
 import AppDownload from "@/components/AppDownload";
-import { fetchListings, fetchFeatured, fetchPopular, fetchMixed, fetchSettings, fetchCategoryCounts } from "@/lib/pb";
+import { fetchListings, fetchFeatured, fetchPopular, fetchMixed, fetchSettings, fetchCategoryCounts, fetchQuickCounts, fetchShops } from "@/lib/pb";
 import { CATEGORIES, CATEGORY_LABEL, TOWN_LABEL, SUBCAT_LABEL, priceText, listingPoint, SITE_URL } from "@/lib/labels";
 import { landingUrl } from "@/lib/seo";
 import { cleanParams, paramsToQuery } from "@/lib/params";
@@ -26,7 +25,7 @@ export async function generateMetadata({ searchParams }) {
   if (!keys.length) return { alternates: { canonical: SITE_URL + "/" } };
   const bits = [p.q ? `“${p.q}”` : null, p.category ? CATEGORY_LABEL[p.category] : null].filter(Boolean).join(" · ");
   const where = p.town ? TOWN_LABEL[p.town] : "Zambia";
-  const meta = { title: `${bits || "Second-hand"} for sale in ${where}`, description: `Browse ${bits || "second-hand items"} for sale in ${where} on Msika. Prices in Kwacha. Join free to contact sellers.` };
+  const meta = { title: `${bits || "Items"} for sale in ${where}`, description: `Browse ${bits || "second-hand deals and shop items"} for sale in ${where} on Msika. Prices in Kwacha. Join free to contact sellers.` };
   // Only a town and/or category: the clean "for sale in <town>" page is the one Google should show.
   if (keys.every((k) => k === "category" || k === "town") && (p.category || p.town)) return { ...meta, alternates: { canonical: landingUrl(p.town || "", p.category || "") } };
   // Searches, filters, sorting and paging: let Google follow the links but not list these pages.
@@ -46,7 +45,8 @@ function chipHref(p, cat) {
 }
 
 function resultsTitle(p) {
-  const what = p.q ? `“${p.q}”` : p.sub ? SUBCAT_LABEL[p.sub] : p.category ? CATEGORY_LABEL[p.category] : "All listings";
+  const kind = p.stype === "shop" ? "Shop items" : p.stype === "private" ? "Second-hand from private sellers" : p.ask ? "“Ask for price” items" : "All listings";
+  const what = p.q ? `“${p.q}”` : p.sub ? SUBCAT_LABEL[p.sub] : p.category ? CATEGORY_LABEL[p.category] : kind;
   const where = p.town ? ` in ${TOWN_LABEL[p.town]}` : p.near ? " near you" : "";
   return what + where;
 }
@@ -55,19 +55,42 @@ export default async function Home({ searchParams }) {
   const sp = await searchParams;
   const p = cleanParams(sp);
   const views = ["list", "grid", "map"];
-  const browsing = Object.keys(p).some((k) => k !== "sort") || views.includes(sp.view) || !!p.sort;
+  const browsing = Object.keys(p).some((k) => k !== "sort") || views.includes(sp.view) || !!p.sort || !!sp.page;
   const view = views.includes(sp.view) ? sp.view : "list";
+  const pageNo = Math.min(500, Math.max(1, parseInt(typeof sp.page === "string" ? sp.page : "1", 10) || 1));
+  const pageQuery = [paramsToQuery(p), sp.view && views.includes(sp.view) ? "view=" + sp.view : ""].filter(Boolean).join("&");
   let failed = false;
-  const [res, featured, popular, settings, counts, mixed] = await Promise.all([
-    fetchListings(p, 1).catch(() => { failed = true; return null; }),
+  const [res, featured, popular, settings, counts, mixed, quick, shops, used] = await Promise.all([
+    fetchListings(p, browsing ? pageNo : 1).catch(() => { failed = true; return null; }),
     browsing ? Promise.resolve([]) : fetchFeatured(8),
     browsing ? Promise.resolve([]) : fetchPopular(8),
     fetchSettings(),
-    fetchCategoryCounts(CATEGORIES.map(([v]) => v)).catch(() => ({})),
+    fetchCategoryCounts(CATEGORIES.map(([v]) => v), p).catch(() => ({})),
     browsing ? Promise.resolve([]) : fetchMixed(20),
+    browsing ? Promise.resolve({}) : fetchQuickCounts(),
+    browsing ? Promise.resolve([]) : fetchShops(),
+    browsing ? Promise.resolve(null) : fetchListings({ stype: "private" }, 1).catch(() => null),
   ]);
   const showcase = mixed.length ? mixed : res ? res.items : [];
   const total = res ? res.totalItems : 0;
+  const shopList = shops.filter((x) => x.active > 0);
+  const usedItems = used ? used.items : [];
+  const shopsBlock = shopList.length ? (
+    <section className="shops-strip" aria-labelledby="shops-h">
+      <div className="section-head"><h2 id="shops-h">Local shops</h2><Link href="/?stype=shop" className="small">All shop items →</Link></div>
+      <ul className="shop-cards">
+        {shopList.map((x) => (
+          <li key={x.id}>
+            <Link href={`/seller/${x.id}`} className="shop-card">
+              <span className="shop-ini" aria-hidden="true">{(x.name || "?")[0].toUpperCase()}</span>
+              <span className="shop-txt"><strong>{x.name}</strong><span className="small muted">{x.active} {x.active === 1 ? "item" : "items"} · {TOWN_LABEL[x.town] || "Zambia"}{x.area ? ", " + x.area : ""}</span></span>
+              <span className="shop-badge">Shop</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null;
   const pins = res ? res.items.map((l) => { const [lat, lng] = listingPoint(l); return { id: l.id, lat, lng, title: l.title, price: priceText(l) }; }) : [];
 
   return (
@@ -123,25 +146,32 @@ export default async function Home({ searchParams }) {
                 </>
               ) : view === "grid" ? (
                 <>
-                  <div className="grid">{res.items.map((l) => <ListingCard key={l.id} l={l} />)}</div>
-                  <LoadMore params={p} startPage={1} totalPages={res.totalPages} view="grid" />
+                  <LoadMore key={pageQuery + pageNo} params={p} initial={res.items} startPage={pageNo} totalPages={res.totalPages} view="grid" query={pageQuery} />
                 </>
               ) : (
                 <>
                   <div className="lrow-head" aria-hidden="true"><span /><span>Listing</span><span>Price</span><span>Location</span><span>Date</span></div>
-                  <ul className="lrows">{res.items.map((l) => <ListingRow key={l.id} l={l} />)}</ul>
-                  <LoadMore params={p} startPage={1} totalPages={res.totalPages} view="list" />
+                  <LoadMore key={pageQuery + pageNo} params={p} initial={res.items} startPage={pageNo} totalPages={res.totalPages} view="list" query={pageQuery} />
                 </>
               )}
             </>
           ) : (
             <>
+<section className="welcome">
+                <div>
+                  <div className="eyebrow">Mwaiseni · Welcome</div>
+                  <h1>Buy and sell in Zambia. <em>Second-hand deals and local shops.</em></h1>
+                  <p className="muted">{total.toLocaleString("en-US")} {total === 1 ? "listing" : "listings"} across Zambia, priced in Kwacha. Posting is free.</p>
+                </div>
+                <Link className="btn btn-primary" href="/sell">Post a free listing</Link>
+              </section>
+
               <div className="m-app-dl"><AppDownload /></div>
               <MobileCategoryList counts={counts} />
 
               {/* Phone: sahibinden-style sections under the categories. */}
               <div className="m-home">
-                <MQuickLinks />
+                <MQuickLinks counts={quick} />
                 {res.items.length ? (() => {
                   const seen = new Set(featured.map((l) => l.id));
                   const strip = [...featured, ...showcase.filter((l) => !seen.has(l.id))].slice(0, 12);
@@ -151,6 +181,10 @@ export default async function Home({ searchParams }) {
                     </MSection>
                   );
                 })() : null}
+                {shopsBlock}
+                {usedItems.length ? (
+                  <MSection title="Second-hand finds" more="/?stype=private"><MRows items={usedItems.slice(0, 5)} /></MSection>
+                ) : null}
                 <HomeFeeds />
                 {popular.length >= 3 ? (
                   <MSection title="Popular right now"><MRows items={popular.slice(0, 4)} /></MSection>
@@ -162,16 +196,18 @@ export default async function Home({ searchParams }) {
                 ) : null}
               </div>
 
-              <section className="welcome">
-                <div>
-                  <div className="eyebrow">Mwaiseni · Welcome</div>
-                  <h1>Buy and sell in Zambia. <em>Near you, in Kwacha.</em></h1>
-                  <p className="muted">{total.toLocaleString("en-US")} {total === 1 ? "listing" : "listings"} across Zambia. Posting is free.</p>
-                </div>
-                <Link className="btn btn-primary" href="/sell">Post a free listing</Link>
-              </section>
+
 
               <DesktopCategoryTiles counts={counts} />
+
+              {shopsBlock ? <div className="desktop-only">{shopsBlock}</div> : null}
+
+              {usedItems.length ? (
+                <section className="showcase desktop-only">
+                  <div className="section-head"><h2>Second-hand finds</h2><Link href="/?stype=private" className="small">See all →</Link></div>
+                  <div className="grid">{usedItems.slice(0, 10).map((l) => <ListingCard key={l.id} l={l} />)}</div>
+                </section>
+              ) : null}
 
               {featured.length ? (
                 <section className="showcase desktop-only">

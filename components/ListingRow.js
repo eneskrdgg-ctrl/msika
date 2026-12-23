@@ -3,6 +3,7 @@ import { photoURL } from "@/lib/pb";
 import { priceText, TOWN_LABEL, attrsFor, CONDITION_LABEL, SUBCAT_LABEL, parseDate } from "@/lib/labels";
 import FavButton from "./FavButton";
 import SellerStars from "./SellerStars";
+import ShopBadge from "./ShopBadge";
 
 function shortDate(s) {
   const t = parseDate(s);
@@ -23,7 +24,7 @@ export default function ListingRow({ l }) {
         <span className="lrow-main">
           <span className="lrow-title">{l.featured ? <span className="badge-inline featured">Featured</span> : null}{l.title}</span>
           <span className="lrow-specs muted small">{[SUBCAT_LABEL[l.subcategory], CONDITION_LABEL[l.condition], ...specs].filter(Boolean).join(" · ")}</span>
-          <SellerStars sellerId={l.seller} />
+          <span className="seller-line"><ShopBadge sellerId={l.seller} /><SellerStars sellerId={l.seller} /></span>
         </span>
         <span className="lrow-price price">{priceText(l)}{l.negotiable && !l.is_free ? <span className="tag">Neg.</span> : null}</span>
         <span className="lrow-place small"><span>{TOWN_LABEL[l.town] || "Zambia"}</span>{l.area ? <span className="muted">{l.area}</span> : null}</span>

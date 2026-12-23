@@ -9,8 +9,10 @@ import { useUnread } from "@/lib/chat";
 
 export function Avatar({ user, size }) {
   const src = avatarURL(user);
+  const [broken, setBroken] = useState(false);
   const cls = "avatar" + (size === "lg" ? " lg" : "");
-  if (src) return <img className={cls} src={src} alt="" />;
+  // A photo that fails to load falls back to the first letter of the name.
+  if (src && !broken) return <img className={cls} src={src} alt={(user?.name || "Member") + " — profile photo"} onError={() => setBroken(true)} />;
   return <span className={cls} aria-hidden="true">{(user?.name || user?.email || "?").trim()[0]?.toUpperCase()}</span>;
 }
 
@@ -81,6 +83,20 @@ export function TabBar() {
   const { user } = useAuth();
   const unread = useUnread();
   const cur = (p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)) ? "page" : undefined;
+  useEffect(() => {
+    // Give the screen back while reading: hide the bar on scroll down, show it on scroll up.
+    if (pathname.startsWith("/messages")) return;
+    let last = window.scrollY;
+    const root = document.documentElement;
+    const on = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      root.classList.toggle("tabbar-away", y > last && y > 120);
+      last = y;
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { window.removeEventListener("scroll", on); root.classList.remove("tabbar-away"); };
+  }, [pathname]);
   return (
     <nav className="tabbar" aria-label="Quick links">
       <Link href="/" aria-current={cur("/")}><HomeIcon />Home</Link>

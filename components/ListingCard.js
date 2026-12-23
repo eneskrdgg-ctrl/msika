@@ -3,6 +3,7 @@ import { photoURL } from "@/lib/pb";
 import { priceText, TOWN_LABEL, ago } from "@/lib/labels";
 import FavButton from "./FavButton";
 import SellerStars from "./SellerStars";
+import ShopBadge from "./ShopBadge";
 
 export default function ListingCard({ l, showFav = true }) {
   const img = l.photos && l.photos[0] ? photoURL(l, l.photos[0], "400x400") : null;
@@ -20,7 +21,7 @@ export default function ListingCard({ l, showFav = true }) {
             {l.negotiable && !l.is_free ? <span className="tag">Neg.</span> : null}
           </div>
           <div className="title">{l.title}</div>
-          <SellerStars sellerId={l.seller} />
+          <span className="seller-line"><ShopBadge sellerId={l.seller} /><SellerStars sellerId={l.seller} /></span>
           <div className="meta"><span className="ellipsis">{TOWN_LABEL[l.town] || "Zambia"}{l.area ? ", " + l.area : ""}</span><span className="when">{ago(l.refreshed_at || l.created)}</span></div>
         </div>
       </Link>

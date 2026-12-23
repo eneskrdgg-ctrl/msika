@@ -18,7 +18,7 @@ async function load(id) {
   if (!u || u.banned) return null;
   const pb = getPB();
   const [active, sold] = await Promise.all([
-    withRetry(() => pb.collection("listings").getList(1, 60, { filter: publicBase(pb) + " && " + pb.filter("seller = {:s}", { s: id }), sort: "-refreshed_at", fields: LIST_FIELDS })),
+    withRetry(() => pb.collection("listings").getList(1, 200, { filter: publicBase(pb) + " && " + pb.filter("seller = {:s}", { s: id }), sort: "-refreshed_at", fields: LIST_FIELDS })),
     withRetry(() => pb.collection("listings").getList(1, 1, { filter: pb.filter('seller = {:s} && status = "sold"', { s: id }), fields: "id" })).catch(() => ({ totalItems: 0 })),
   ]);
   const [rating, reviews] = await Promise.all([
@@ -54,6 +54,7 @@ export default async function SellerPage({ params }) {
         <div className="who">
           <h1 style={{ fontSize: "var(--text-h2)" }}>{name}</h1>
           <div className="row">
+            {u.is_shop ? <span className="shop-badge" title="A local shop selling brand-new stock">Shop</span> : null}
             {u.trusted ? <TrustedBadge /> : null}
             {u.phone_verified ? <PhoneBadge /> : null}
             {rating.count ? <span><Stars value={rating.avg} /> <span className="small muted">{rating.avg.toFixed(1)} · {rating.count} {rating.count === 1 ? "review" : "reviews"}</span></span> : <span className="small muted">No reviews yet</span>}

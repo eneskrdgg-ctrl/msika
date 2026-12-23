@@ -3,7 +3,7 @@ import { getPB, photoURL, withRetry } from "@/lib/pb";
 import { ago } from "@/lib/labels";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Msika blog", description: "Tips for buying and selling second-hand in Zambia, and news from Msika." };
+export const metadata = { alternates: { canonical: "/blog" }, title: "Msika blog", description: "Tips for buying and selling second-hand in Zambia, and news from Msika." };
 
 export default async function Blog() {
   const pb = getPB();
