@@ -23,7 +23,7 @@ export default function Page() {
       <h2>Keeping it safe</h2>
       <p>We check reports and remove listings and people who break the rules. Read our <Link href="/safety">Safety tips</Link> before you meet someone.</p>
       <h2>Who we are</h2>
-      <p>Msika is run from Lusaka, Zambia. Email us at <a href="mailto:info@getmsika.com">info@getmsika.com</a> or use the <Link href="/contact">contact form</Link>. Follow us on <a href="https://www.facebook.com/1462920000241341" rel="noopener" target="_blank">Facebook</a> and <a href="https://www.instagram.com/getmsika" rel="noopener" target="_blank">Instagram</a>.</p>
+      <p>Msika is run from Lusaka, Zambia, and our support is open 24/7. Email us at <a href="mailto:info@getmsika.com">info@getmsika.com</a> or use the <Link href="/contact">contact form</Link>. Follow us on <a href="https://www.facebook.com/1462920000241341" rel="noopener" target="_blank">Facebook</a> and <a href="https://www.instagram.com/getmsika" rel="noopener" target="_blank">Instagram</a>.</p>
     </article></div>
   );
 }

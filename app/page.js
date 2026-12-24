@@ -33,7 +33,7 @@ export async function generateMetadata({ searchParams }) {
 }
 
 const HOME_LD = [
-  { "@context": "https://schema.org", "@type": "Organization", name: "Msika", url: SITE_URL, logo: SITE_URL + "/mail/logo.png", email: "info@getmsika.com", areaServed: "ZM",
+  { "@context": "https://schema.org", "@type": "Organization", name: "Msika", url: SITE_URL, logo: SITE_URL + "/mail/logo.png", email: "info@getmsika.com", areaServed: "ZM", contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "info@getmsika.com", areaServed: "ZM", availableLanguage: "English", hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" } },
     sameAs: ["https://www.facebook.com/1462920000241341", "https://www.instagram.com/getmsika"] },
   { "@context": "https://schema.org", "@type": "WebSite", name: "Msika", alternateName: "Msika Zambia", url: SITE_URL, inLanguage: "en-ZM",
     potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE_URL + "/?q={search_term_string}" }, "query-input": "required name=search_term_string" } },

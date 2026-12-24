@@ -14,6 +14,7 @@ export default function Page() {
           <li>Email: <a href="mailto:info@getmsika.com">info@getmsika.com</a></li>
           <li>Facebook: <a href="https://www.facebook.com/1462920000241341" rel="noopener" target="_blank">Msika · Buy &amp; Sell Zambia</a></li>
           <li>Instagram: <a href="https://www.instagram.com/getmsika" rel="noopener" target="_blank">@getmsika</a></li>
+          <li>Support: open 24/7. Write to us any time, day or night.</li>
           <li>Based in Lusaka, Zambia.</li>
         </ul>
       </div>

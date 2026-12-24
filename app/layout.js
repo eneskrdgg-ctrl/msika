@@ -88,6 +88,7 @@ export default function RootLayout({ children }) {
                 <li><a href="mailto:info@getmsika.com">info@getmsika.com</a></li>
                 <li><a href="https://www.facebook.com/1462920000241341" rel="noopener" target="_blank">Facebook</a></li>
                 <li><a href="https://www.instagram.com/getmsika" rel="noopener" target="_blank">Instagram</a></li>
+                <li>Support open 24/7</li>
                 <li>Lusaka, Zambia</li>
               </ul>
             </div>
@@ -100,6 +101,7 @@ export default function RootLayout({ children }) {
             <Link href="/privacy">Privacy</Link>
             <Link href="/blog">Blog</Link>
             <a href="mailto:info@getmsika.com">info@getmsika.com</a>
+            <span>Support 24/7</span>
           </nav>
           <div className="wrap foot-popular">
             <h3>Popular searches</h3>

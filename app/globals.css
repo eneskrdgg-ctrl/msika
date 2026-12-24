@@ -814,3 +814,4 @@ a.trusted:hover .trusted-why { text-decoration: underline; }
   .m-app-dl { padding-top: var(--space-1); }
   .welcome { margin: var(--space-1) var(--space-2) 0; }
 }
+.foot-essentials span { padding-block: 6px; color: var(--color-muted); }
