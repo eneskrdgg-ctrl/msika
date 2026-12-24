@@ -579,7 +579,7 @@
       "ref": "wayanda",
       "status": "dm",
       "note": "2026-12-11 no public email (Collabstr listing only) - DM on TikTok",
-      "lastShown": "2026-12-17"
+      "lastShown": "2026-12-24"
     },
     {
       "id": "jacktowela",
@@ -591,7 +591,7 @@
       "ref": "jacktowela",
       "status": "dm",
       "note": "2026-12-11 no public email (Collabstr listing only) - DM on TikTok",
-      "lastShown": "2026-12-17"
+      "lastShown": "2026-12-24"
     },
     {
       "id": "grp-chingola",
@@ -627,7 +627,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-17"
+      "lastShown": "2026-12-24"
     },
     {
       "id": "grp-choma",
@@ -651,7 +651,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-17"
+      "lastShown": "2026-12-24"
     },
     {
       "id": "grp-kafue",
@@ -663,7 +663,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-17"
+      "lastShown": "2026-12-24"
     },
     {
       "id": "grp-fashion",
@@ -675,7 +675,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-17"
+      "lastShown": "2026-12-24"
     },
     {
       "id": "grp-solar",
@@ -699,7 +699,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-17"
+      "lastShown": "2026-12-24"
     },
     {
       "id": "grp-farming",
@@ -711,7 +711,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-17"
+      "lastShown": "2026-12-24"
     },
     {
       "id": "grp-building",
@@ -723,7 +723,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-17"
+      "lastShown": "2026-12-24"
     },
     {
       "id": "grp-kalulushi",
@@ -735,7 +735,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-11",
-      "lastShown": "2026-12-17"
+      "lastShown": "2026-12-24"
     },
     {
       "id": "grp-chililabombwe",
@@ -970,6 +970,21 @@
       "status": "dm",
       "note": "2026-12-20 email only in a third-party directory - use their FB page",
       "lastShown": "2026-12-20"
+    },
+    {
+      "id": "cbbradio",
+      "type": "media",
+      "name": "CBB Radio (Cross Border Business Radio)",
+      "handle": "cbbradio.biz",
+      "platform": "web",
+      "niche": "Lusaka business & cross-border trade radio/podcast",
+      "ref": "cbbradio",
+      "status": "emailed",
+      "note": "2026-12-24 info@cbbradio.biz listed on their own podcast episode pages (pod.wave.co)",
+      "email": "info@cbbradio.biz",
+      "subject": "Msika: a free Zambian marketplace for traders, keen to work with CBB Radio",
+      "text": "Hello CBB Radio team,\n\nI came across your Cross Border Business Radio podcast and liked how you share practical market news for people trading across Zambia and the region.\n\nI'm Enes, founder of Msika (getmsika.com), a free buy & sell marketplace made for Zambia. Traders, small shops and ordinary people list items in Kwacha with no fees or commission, and buyers chat with the seller directly. It works on any phone and covers towns across the country.\n\nI think your listeners would find it useful for reaching more buyers. Could you share your rates for a mention or a short sponsored segment? We would also be glad to try a small trial collaboration first.\n\nYou can try it here: getmsika.com/start?ref=cbbradio\n\nThank you,\nEnes\nMsika\ninfo@getmsika.com",
+      "emailedAt": "2026-12-24"
     }
   ]
 }
