@@ -166,7 +166,7 @@
       "niche": "buy/sell group ~55k",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-19"
+      "lastShown": "2026-12-26"
     },
     {
       "id": "kitweforum",
@@ -177,7 +177,7 @@
       "niche": "Kitwe community",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-19"
+      "lastShown": "2026-12-26"
     },
     {
       "id": "grp-lusaka",
@@ -187,7 +187,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-19"
+      "lastShown": "2026-12-26"
     },
     {
       "id": "grp-kitwe",
@@ -197,7 +197,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-19"
+      "lastShown": "2026-12-26"
     },
     {
       "id": "grp-ndola",
@@ -207,7 +207,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-19"
+      "lastShown": "2026-12-26"
     },
     {
       "id": "grp-livingstone",
@@ -217,7 +217,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-20"
+      "lastShown": "2026-12-26"
     },
     {
       "id": "grp-kabwe",
@@ -227,7 +227,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-20"
+      "lastShown": "2026-12-26"
     },
     {
       "id": "grp-chipata",
@@ -237,7 +237,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-20"
+      "lastShown": "2026-12-26"
     },
     {
       "id": "sellers-marketplace",
@@ -248,7 +248,7 @@
       "ref": "seller",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-19"
+      "lastShown": "2026-12-26"
     },
     {
       "id": "sellers-ig",
@@ -259,7 +259,7 @@
       "ref": "igshop",
       "status": "dm",
       "repeat": true,
-      "lastShown": "2026-12-20"
+      "lastShown": "2026-12-26"
     },
     {
       "id": "newsdiggers",
@@ -985,6 +985,21 @@
       "subject": "Msika: a free Zambian marketplace for traders, keen to work with CBB Radio",
       "text": "Hello CBB Radio team,\n\nI came across your Cross Border Business Radio podcast and liked how you share practical market news for people trading across Zambia and the region.\n\nI'm Enes, founder of Msika (getmsika.com), a free buy & sell marketplace made for Zambia. Traders, small shops and ordinary people list items in Kwacha with no fees or commission, and buyers chat with the seller directly. It works on any phone and covers towns across the country.\n\nI think your listeners would find it useful for reaching more buyers. Could you share your rates for a mention or a short sponsored segment? We would also be glad to try a small trial collaboration first.\n\nYou can try it here: getmsika.com/start?ref=cbbradio\n\nThank you,\nEnes\nMsika\ninfo@getmsika.com",
       "emailedAt": "2026-12-24"
+    },
+    {
+      "id": "rockfm",
+      "type": "media",
+      "name": "96.5 Rock FM (Lusaka)",
+      "handle": "965rockfm.com",
+      "platform": "radio",
+      "niche": "Lusaka radio",
+      "ref": "rockfm",
+      "status": "emailed",
+      "note": "2026-12-26 sales@965rockfm.com listed as the station sales contact (Streema station page)",
+      "email": "sales@965rockfm.com",
+      "subject": "Advertising rates for Msika, a free Zambian marketplace",
+      "text": "Hello Rock FM sales team,\n\nI'm Enes, founder of Msika (getmsika.com), a free buy & sell marketplace made for Zambia. People in Lusaka and across the country list phones, furniture, cars and more in Kwacha with no fees or commission, and buyers chat with the seller directly.\n\nWe would like to reach Rock FM listeners in Lusaka. Could you send your rate card for short radio spots and on-air mentions, and any packages for a small first campaign? We are also open to a trial or a giveaway idea with your presenters.\n\nYou can see the site here: getmsika.com/start?ref=rockfm\n\nThank you,\nEnes\nMsika\ninfo@getmsika.com",
+      "emailedAt": "2026-12-26"
     }
   ]
 }
