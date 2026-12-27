@@ -121,7 +121,7 @@
       "ref": "techtrends",
       "status": "dm",
       "note": "2026-12-25 searched again: site asks contributors to contact 'The Blogger', no public email",
-      "lastShown": "2026-12-21"
+      "lastShown": "2026-12-27"
     },
     {
       "id": "ngosastyles",
@@ -286,7 +286,7 @@
       "ref": "mwebantu",
       "status": "dm",
       "note": "2026-12-07 no email in search - message their Facebook page by hand",
-      "lastShown": "2026-12-21"
+      "lastShown": "2026-12-27"
     },
     {
       "id": "zambiamonitor",
@@ -298,7 +298,7 @@
       "ref": "zmonitor",
       "status": "dm",
       "note": "2026-12-07 contact page has no email in search - use form at zambiamonitor.com/contact-us",
-      "lastShown": "2026-12-21"
+      "lastShown": "2026-12-27"
     },
     {
       "id": "zedads",
@@ -320,7 +320,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-21"
+      "lastShown": "2026-12-27"
     },
     {
       "id": "grp-kasama",
@@ -403,9 +403,13 @@
       "platform": "web",
       "niche": "national news",
       "ref": "lusakatimes",
-      "status": "dm",
-      "note": "editorial address hidden - use site contact page",
-      "lastShown": "2026-12-21"
+      "status": "emailed",
+      "note": "2026-12-27 advertise page says to request ad rates from webmaster (at) lusakatimes.com",
+      "lastShown": "2026-12-21",
+      "email": "webmaster@lusakatimes.com",
+      "subject": "Ad rates request: Msika, a free Zambian marketplace",
+      "text": "Hello Lusaka Times team,\n\nYour \"Advertise with us\" page says to write to you for the rates of each ad zone, so I am getting in touch.\n\nI'm Enes, founder of Msika (getmsika.com), a free buy & sell marketplace made for Zambia. People list phones, furniture, cars and more in Kwacha with no fees or commission, and buyers chat with the seller directly.\n\nCould you send your current rates for banner zones and for a sponsored article, plus any package for a small first campaign? We would like to reach your readers across Zambia.\n\nYou can see the site here: getmsika.com/start?ref=lusakatimes\n\nThank you,\nEnes\nMsika\ninfo@getmsika.com",
+      "emailedAt": "2026-12-27"
     },
     {
       "id": "zbt",
@@ -843,7 +847,7 @@
       "ref": "wavyy",
       "status": "dm",
       "note": "2026-12-13 found on take.app; contact via their WhatsApp/Instagram",
-      "lastShown": "2026-12-20"
+      "lastShown": "2026-12-27"
     },
     {
       "id": "customzm",
@@ -854,7 +858,7 @@
       "niche": "custom phone covers, Lusaka",
       "ref": "customzm",
       "status": "dm",
-      "lastShown": "2026-12-20"
+      "lastShown": "2026-12-27"
     },
     {
       "id": "jrmart",
@@ -865,7 +869,7 @@
       "niche": "wholesale/retail shop, Lusaka",
       "ref": "jrmart",
       "status": "dm",
-      "lastShown": "2026-12-20"
+      "lastShown": "2026-12-27"
     },
     {
       "id": "spjelectronics",
@@ -876,7 +880,7 @@
       "niche": "electronics/appliances",
       "ref": "spj",
       "status": "dm",
-      "lastShown": "2026-12-20"
+      "lastShown": "2026-12-27"
     },
     {
       "id": "digitalocean",
@@ -887,7 +891,7 @@
       "niche": "electronics/phones",
       "ref": "dosolutions",
       "status": "dm",
-      "lastShown": "2026-12-20"
+      "lastShown": "2026-12-27"
     },
     {
       "id": "startupjunction",
@@ -969,7 +973,7 @@
       "ref": "powerfm",
       "status": "dm",
       "note": "2026-12-20 email only in a third-party directory - use their FB page",
-      "lastShown": "2026-12-20"
+      "lastShown": "2026-12-27"
     },
     {
       "id": "cbbradio",
