@@ -42,21 +42,24 @@ export default function ListingActions({ listing, seller }) {
   }, [listing.id]);
 
   if (isMine) {
-    const sold = listing.status === "sold";
+    // Private sellers mark a one-off item sold; shops keep stock, so they switch it out of stock and back.
+    const stock = !!listing.stock;
+    const off = stock ? listing.status === "out_of_stock" : listing.status === "sold";
+    const next = off ? "active" : stock ? "out_of_stock" : "sold";
     return (
       <div className="stack">
-        <p className="small muted">This is your listing.{listing.pending ? " It's waiting for approval and isn't public yet." : daysLeft(listing) > 0 ? ` It stays up for ${daysLeft(listing)} more ${daysLeft(listing) === 1 ? "day" : "days"}.` : " It has expired — renew it to show it again."}</p>
+        <p className="small muted">This is your listing.{listing.pending ? " It's waiting for approval and isn't public yet." : stock ? (off ? " It's marked out of stock and hidden from search." : " Shop stock stays up until you mark it out of stock.") : daysLeft(listing) > 0 ? ` It stays up for ${daysLeft(listing)} more ${daysLeft(listing) === 1 ? "day" : "days"}.` : " It has expired — renew it to show it again."}</p>
         <div className="row">
           <Link className="btn" href={`/sell/${listing.id}/edit`}>Edit</Link>
           <RenewButton listing={listing} onDone={() => router.refresh()} />
           <button type="button" className="btn" disabled={busy} onClick={async () => {
             setBusy(true);
             try {
-              await getPB().collection("listings").update(listing.id, { status: sold ? "active" : "sold" });
-              toast(sold ? "Marked as available" : "Marked as sold");
+              await getPB().collection("listings").update(listing.id, { status: next });
+              toast(next === "active" ? (stock ? "Back in stock" : "Marked as available") : stock ? "Marked out of stock" : "Marked as sold");
               router.refresh();
             } catch (e) { toast(errorMessage(e)); } finally { setBusy(false); }
-          }}>{sold ? "Mark as available" : "Mark as sold"}</button>
+          }}>{stock ? (off ? "Back in stock" : "Mark out of stock") : off ? "Mark as available" : "Mark as sold"}</button>
           {confirmDel ? (
             <>
               <button type="button" className="btn btn-danger" disabled={busy} onClick={async () => {

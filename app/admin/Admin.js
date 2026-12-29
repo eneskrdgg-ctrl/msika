@@ -223,6 +223,7 @@ function Users({ me }) {
                 <div className="admin-flags small">
                   {u.is_admin ? <span className="tag">Admin</span> : null}
                   {u.trusted ? <span className="tag">Trusted</span> : null}
+                  {u.is_shop ? <span className="tag">Shop</span> : null}
                   {u.phone_verified ? <span className="tag">Phone ✓</span> : null}
                   {u.banned ? <span className="tag">Banned</span> : null}
                   {!u.verified ? <span className="tag">Email not confirmed</span> : null}
@@ -230,6 +231,7 @@ function Users({ me }) {
               </div>
               <div className="admin-actions">
                 <button className="btn btn-sm" type="button" onClick={() => upd(u, { trusted: !u.trusted }, u.trusted ? "Trusted badge removed" : "Marked trusted")}>{u.trusted ? "Untrust" : "Trust"}</button>
+                <button className="btn btn-sm" type="button" title="Shops post stock: listings don't expire and go out of stock instead of sold" onClick={() => upd(u, { is_shop: !u.is_shop }, u.is_shop ? "No longer a shop" : "Marked as a shop")}>{u.is_shop ? "Not a shop" : "Make shop"}</button>
                 {u.id !== me ? <button className="btn btn-ghost btn-sm" type="button" onClick={() => upd(u, { banned: !u.banned }, u.banned ? "Ban lifted" : "Banned")}>{u.banned ? "Unban" : "Ban"}</button> : null}
               </div>
             </li>

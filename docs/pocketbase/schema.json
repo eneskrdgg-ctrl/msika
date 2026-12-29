@@ -128,29 +128,74 @@
       },
       "fields": [
         {
-          "name": "seller",
-          "type": "relation",
-          "collection": "users",
+          "autogeneratePattern": "[a-z0-9]{15}",
+          "help": "",
+          "hidden": false,
+          "id": "text3208210256",
+          "max": 15,
+          "min": 15,
+          "name": "id",
+          "pattern": "^[a-z0-9]+$",
+          "presentable": false,
+          "primaryKey": true,
           "required": true,
-          "cascadeDelete": true
+          "system": true,
+          "type": "text"
         },
         {
-          "name": "title",
-          "type": "text",
-          "required": true,
-          "min": 3,
-          "max": 80
-        },
-        {
-          "name": "description",
-          "type": "text",
-          "max": 3000
-        },
-        {
-          "name": "category",
-          "type": "select",
-          "required": true,
+          "cascadeDelete": true,
+          "collectionId": "_pb_users_auth_",
+          "help": "",
+          "hidden": false,
+          "id": "relation4212839420",
           "maxSelect": 1,
+          "minSelect": 0,
+          "name": "seller",
+          "presentable": false,
+          "required": true,
+          "system": false,
+          "type": "relation"
+        },
+        {
+          "autogeneratePattern": "",
+          "help": "",
+          "hidden": false,
+          "id": "text724990059",
+          "max": 80,
+          "min": 3,
+          "name": "title",
+          "pattern": "",
+          "presentable": false,
+          "primaryKey": false,
+          "required": true,
+          "system": false,
+          "type": "text"
+        },
+        {
+          "autogeneratePattern": "",
+          "help": "",
+          "hidden": false,
+          "id": "text1843675174",
+          "max": 3000,
+          "min": 0,
+          "name": "description",
+          "pattern": "",
+          "presentable": false,
+          "primaryKey": false,
+          "required": false,
+          "system": false,
+          "type": "text"
+        },
+        {
+          "help": "",
+          "hidden": false,
+          "id": "select105650625",
+          "maxSelect": 1,
+          "name": "category",
+          "presentable": false,
+          "required": true,
+          "system": false,
+          "type": "select",
           "values": [
             "phones",
             "electronics",
@@ -173,10 +218,15 @@
           ]
         },
         {
-          "name": "condition",
-          "type": "select",
-          "required": true,
+          "help": "",
+          "hidden": false,
+          "id": "select3184953411",
           "maxSelect": 1,
+          "name": "condition",
+          "presentable": false,
+          "required": true,
+          "system": false,
+          "type": "select",
           "values": [
             "new",
             "like_new",
@@ -186,25 +236,48 @@
           ]
         },
         {
-          "name": "price",
-          "type": "number",
-          "min": 0,
+          "help": "",
+          "hidden": false,
+          "id": "number3402113753",
           "max": 100000000,
-          "onlyInt": true
+          "min": 0,
+          "name": "price",
+          "onlyInt": true,
+          "presentable": false,
+          "required": false,
+          "system": false,
+          "type": "number"
         },
         {
+          "help": "",
+          "hidden": false,
+          "id": "bool3638423529",
           "name": "is_free",
+          "presentable": false,
+          "required": false,
+          "system": false,
           "type": "bool"
         },
         {
+          "help": "",
+          "hidden": false,
+          "id": "bool2772986191",
           "name": "negotiable",
+          "presentable": false,
+          "required": false,
+          "system": false,
           "type": "bool"
         },
         {
-          "name": "town",
-          "type": "select",
-          "required": true,
+          "help": "",
+          "hidden": false,
+          "id": "select1290192804",
           "maxSelect": 1,
+          "name": "town",
+          "presentable": false,
+          "required": true,
+          "system": false,
+          "type": "select",
           "values": [
             "lusaka",
             "kitwe",
@@ -230,14 +303,24 @@
           ]
         },
         {
+          "autogeneratePattern": "",
+          "help": "",
+          "hidden": false,
+          "id": "text3616816488",
+          "max": 80,
+          "min": 0,
           "name": "area",
-          "type": "text",
-          "max": 80
+          "pattern": "",
+          "presentable": false,
+          "primaryKey": false,
+          "required": false,
+          "system": false,
+          "type": "text"
         },
         {
-          "name": "photos",
-          "type": "file",
-          "required": true,
+          "help": "",
+          "hidden": false,
+          "id": "file142008537",
           "maxSelect": 3,
           "maxSize": 3145728,
           "mimeTypes": [
@@ -245,68 +328,139 @@
             "image/webp",
             "image/png"
           ],
+          "name": "photos",
+          "presentable": false,
+          "protected": false,
+          "required": true,
+          "system": false,
           "thumbs": [
             "400x400",
             "800x0"
-          ]
+          ],
+          "type": "file"
         },
         {
-          "name": "status",
-          "type": "select",
-          "required": true,
+          "help": "",
+          "hidden": false,
+          "id": "select2063623452",
           "maxSelect": 1,
+          "name": "status",
+          "presentable": false,
+          "required": true,
+          "system": false,
+          "type": "select",
           "values": [
             "active",
-            "sold"
+            "sold",
+            "out_of_stock"
           ]
         },
         {
+          "help": "",
+          "hidden": false,
+          "id": "bool2287856061",
           "name": "hidden",
+          "presentable": false,
+          "required": false,
+          "system": false,
           "type": "bool"
         },
         {
+          "help": "",
+          "hidden": false,
+          "id": "date2556398435",
+          "max": "",
+          "min": "",
           "name": "refreshed_at",
+          "presentable": false,
+          "required": false,
+          "system": false,
           "type": "date"
         },
         {
+          "help": "",
+          "hidden": false,
+          "id": "bool1007901140",
           "name": "featured",
+          "presentable": false,
+          "required": false,
+          "system": false,
           "type": "bool"
         },
         {
+          "help": "",
+          "hidden": false,
+          "id": "bool3570760377",
           "name": "pending",
+          "presentable": false,
+          "required": false,
+          "system": false,
           "type": "bool"
         },
         {
+          "help": "",
+          "hidden": false,
+          "id": "json30434645",
+          "maxSize": 4000,
           "name": "attrs",
-          "type": "json",
-          "maxSize": 4000
+          "presentable": false,
+          "required": false,
+          "system": false,
+          "type": "json"
         },
         {
+          "exceptDomains": [],
+          "help": "",
+          "hidden": false,
+          "id": "url250577066",
           "name": "video_url",
-          "type": "url",
           "onlyDomains": [
             "youtube.com",
             "www.youtube.com",
             "m.youtube.com",
             "youtu.be"
-          ]
+          ],
+          "presentable": false,
+          "required": false,
+          "system": false,
+          "type": "url"
         },
         {
-          "name": "lat",
-          "type": "number",
+          "help": "",
+          "hidden": false,
+          "id": "number2499937429",
+          "max": 90,
           "min": -90,
-          "max": 90
+          "name": "lat",
+          "onlyInt": false,
+          "presentable": false,
+          "required": false,
+          "system": false,
+          "type": "number"
         },
         {
-          "name": "lng",
-          "type": "number",
+          "help": "",
+          "hidden": false,
+          "id": "number2518964612",
+          "max": 180,
           "min": -180,
-          "max": 180
+          "name": "lng",
+          "onlyInt": false,
+          "presentable": false,
+          "required": false,
+          "system": false,
+          "type": "number"
         },
         {
-          "name": "subcategory",
-          "type": "select",
+          "help": "",
+          "hidden": false,
+          "id": "select232563784",
           "maxSelect": 1,
+          "name": "subcategory",
+          "presentable": false,
+          "required": false,
+          "system": false,
+          "type": "select",
           "values": [
             "mobile_phones",
             "tablets",
@@ -399,6 +553,36 @@
             "pets",
             "animal_feed"
           ]
+        },
+        {
+          "hidden": false,
+          "id": "autodate2990389176",
+          "name": "created",
+          "onCreate": true,
+          "onUpdate": false,
+          "presentable": false,
+          "system": false,
+          "type": "autodate"
+        },
+        {
+          "hidden": false,
+          "id": "autodate3332085495",
+          "name": "updated",
+          "onCreate": true,
+          "onUpdate": true,
+          "presentable": false,
+          "system": false,
+          "type": "autodate"
+        },
+        {
+          "help": "",
+          "hidden": false,
+          "id": "bool1261852256",
+          "name": "stock",
+          "presentable": false,
+          "required": false,
+          "system": false,
+          "type": "bool"
         }
       ],
       "indexes": [

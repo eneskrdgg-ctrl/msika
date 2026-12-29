@@ -158,6 +158,8 @@ export default function SellForm({ editId }) {
       } else {
         fd.append("seller", user.id);
         fd.append("status", "active");
+        // Shops post stock: it never expires and goes "out of stock" instead of "sold".
+        if (user.is_shop) fd.append("stock", "true");
         fd.append("refreshed_at", pbDate(Date.now() - 2000));
         if (needsApproval) fd.append("pending", "true");
         pics.forEach((p) => fd.append("photos", p.file));

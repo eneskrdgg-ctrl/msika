@@ -40,16 +40,19 @@ export default function Account() {
     );
   }
 
-  const active = (items || []).filter((x) => x.status !== "sold" && daysLeft(x) > 0);
-  const expired = (items || []).filter((x) => x.status !== "sold" && daysLeft(x) <= 0);
-  const sold = (items || []).filter((x) => x.status === "sold");
+  // A private seller's item is sold once; a shop's stock goes out of stock and comes back.
+  const isOff = (x) => x.status === "sold" || x.status === "out_of_stock";
+  const active = (items || []).filter((x) => !isOff(x) && daysLeft(x) > 0);
+  const expired = (items || []).filter((x) => !isOff(x) && daysLeft(x) <= 0);
+  const sold = (items || []).filter(isOff);
+  const shop = !!(user && user.is_shop);
   const list = tab === "active" ? active : tab === "expired" ? expired : sold;
 
   async function setStatus(r, status) {
     try {
       const u = await getPB().collection("listings").update(r.id, { status });
       setItems((xs) => xs.map((x) => (x.id === r.id ? u : x)));
-      toast(status === "sold" ? "Marked as sold" : "Marked as available");
+      toast(status === "sold" ? "Marked as sold" : status === "out_of_stock" ? "Marked out of stock" : r.stock ? "Back in stock" : "Marked as available");
     } catch (e) { toast(errorMessage(e)); }
   }
   async function del(r) {
@@ -78,7 +81,7 @@ export default function Account() {
       <div className="tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "active"} onClick={() => setTab("active")}>Active ({active.length})</button>
         {expired.length ? <button type="button" role="tab" aria-selected={tab === "expired"} onClick={() => setTab("expired")}>Expired ({expired.length})</button> : null}
-        <button type="button" role="tab" aria-selected={tab === "sold"} onClick={() => setTab("sold")}>Sold ({sold.length})</button>
+        <button type="button" role="tab" aria-selected={tab === "sold"} onClick={() => setTab("sold")}>{shop ? "Out of stock" : "Sold"} ({sold.length})</button>
       </div>
       {err ? <p className="form-error" role="alert">{err}</p> : null}
       {items === null && !err ? <div className="mine">{[0, 1, 2].map((i) => <div key={i} className="skel" style={{ aspectRatio: "auto", height: 88 }} />)}</div> : null}
@@ -89,7 +92,7 @@ export default function Account() {
             <p>Turn the things you don't use into Kwacha.</p>
             <Link className="btn btn-primary" href="/sell">Sell something</Link>
           </div>
-        ) : <div className="empty"><p>{tab === "sold" ? "Nothing marked as sold yet." : "Nothing here."}</p></div>
+        ) : <div className="empty"><p>{tab === "sold" ? (shop ? "Nothing is out of stock." : "Nothing marked as sold yet.") : "Nothing here."}</p></div>
       ) : null}
       <div className="mine">
         {list.map((r) => (
@@ -98,14 +101,14 @@ export default function Account() {
             <div className="info">
               <Link href={`/listing/${r.id}`}>{r.title}</Link>
               <span className="price" style={{ fontSize: "var(--text-body)" }}>{priceText(r)}</span>
-              <span className="small muted">{ago(r.created)} · {(views[r.id] || 0).toLocaleString("en-US")} views{r.hidden ? " · Hidden by Msika" : ""}{r.pending ? " · Waiting for approval" : ""}{r.featured ? " · Featured" : ""}{r.status !== "sold" ? (daysLeft(r) > 0 ? ` · ${daysLeft(r)} days left` : " · Expired") : ""}</span>
+              <span className="small muted">{ago(r.created)} · {(views[r.id] || 0).toLocaleString("en-US")} views{r.hidden ? " · Hidden by Msika" : ""}{r.pending ? " · Waiting for approval" : ""}{r.featured ? " · Featured" : ""}{r.stock ? (r.status === "out_of_stock" ? " · Out of stock" : " · In stock") : r.status !== "sold" ? (daysLeft(r) > 0 ? ` · ${daysLeft(r)} days left` : " · Expired") : ""}</span>
             </div>
             <div className="acts">
               <Link className="btn btn-sm" href={`/sell/${r.id}/edit`}>Edit</Link>
-              {r.status !== "sold" ? <RenewButton small listing={r} onDone={() => setItems((xs) => xs.map((x) => (x.id === r.id ? { ...x, refreshed_at: new Date(Date.now() - 2000).toISOString().replace("T", " ") } : x)))} /> : null}
-              {r.status === "sold"
-                ? <button type="button" className="btn btn-sm" onClick={() => setStatus(r, "active")}>Mark available</button>
-                : <button type="button" className="btn btn-sm" onClick={() => setStatus(r, "sold")}>Mark sold</button>}
+              {!isOff(r) ? <RenewButton small listing={r} onDone={() => setItems((xs) => xs.map((x) => (x.id === r.id ? { ...x, refreshed_at: new Date(Date.now() - 2000).toISOString().replace("T", " ") } : x)))} /> : null}
+              {isOff(r)
+                ? <button type="button" className="btn btn-sm" onClick={() => setStatus(r, "active")}>{r.stock ? "Back in stock" : "Mark available"}</button>
+                : <button type="button" className="btn btn-sm" onClick={() => setStatus(r, r.stock ? "out_of_stock" : "sold")}>{r.stock ? "Out of stock" : "Mark sold"}</button>}
               {confirm === r.id ? (
                 <>
                   <button type="button" className="btn btn-sm btn-danger" onClick={() => del(r)}>Delete</button>

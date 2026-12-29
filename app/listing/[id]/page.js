@@ -79,6 +79,7 @@ export default async function ListingPage({ params }) {
   const point = listingPoint(l);
   const photos = (l.photos || []).map((f) => ({ full: photoURL(l, f, "800x0"), thumb: photoURL(l, f, "400x400") }));
   const sold = l.status === "sold";
+  const outOfStock = l.status === "out_of_stock";
   const town = TOWN_LABEL[l.town] || "Zambia";
   const sellerPublic = seller ? { id: seller.id, name: seller.name || "", town: seller.town || "" } : null;
 
@@ -89,7 +90,7 @@ export default async function ListingPage({ params }) {
     description: (pd && pd.text ? pd.text.split(HIDDEN).join("").replace(/\s+/g, " ").trim().slice(0, 500) : "") || `${l.title} for sale in ${town}`,
     image: photos.map((p) => p.full),
     itemCondition: l.condition === "new" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
-    offers: noPrice(l) ? undefined : { "@type": "Offer", priceCurrency: "ZMW", price: l.is_free ? 0 : l.price, availability: sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock", url: `${SITE_URL}/listing/${l.id}` },
+    offers: noPrice(l) ? undefined : { "@type": "Offer", priceCurrency: "ZMW", price: l.is_free ? 0 : l.price, availability: sold ? "https://schema.org/SoldOut" : outOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock", url: `${SITE_URL}/listing/${l.id}` },
   };
 
   const crumbLd = {
@@ -115,6 +116,7 @@ export default async function ListingPage({ params }) {
 
         <div className="stack">
           {sold ? <div className="notice sold" role="status"><strong>This item has been sold.</strong> Have a look at similar items below.</div>
+            : outOfStock ? <div className="notice sold" role="status"><strong>Out of stock right now.</strong> Message the shop to ask when it&apos;s back, or look at similar items below.</div>
             : expired ? <div className="notice sold" role="status"><strong>This listing has expired.</strong> It may no longer be available.</div> : null}
           {l.pending ? <div className="notice" role="status">Waiting for approval. Only you can see this listing for now.</div> : null}
           <div className="d-price">{priceText(l)}{l.negotiable && !l.is_free ? <span className="tag">Negotiable</span> : null}{l.featured ? <span className="badge-inline featured" style={{ marginLeft: "var(--space-1)", verticalAlign: "middle" }}>Featured</span> : null}</div>
@@ -148,7 +150,7 @@ export default async function ListingPage({ params }) {
                 {seller ? <Link className="small" href={`/seller/${seller.id}`}>{seller.is_shop ? "View shop →" : "See all their items"}</Link> : null}
               </div>
             </div>
-            <ListingActions listing={{ id: l.id, title: l.title, price: l.price, is_free: l.is_free, status: l.status, seller: l.seller, refreshed_at: l.refreshed_at, created: l.created, pending: !!l.pending }} seller={sellerPublic} />
+            <ListingActions listing={{ id: l.id, title: l.title, price: l.price, is_free: l.is_free, status: l.status, stock: !!l.stock, seller: l.seller, refreshed_at: l.refreshed_at, created: l.created, pending: !!l.pending }} seller={sellerPublic} />
           </div>
           <div className="notice">
             Meet in a busy public place. Check the item before you pay. Never send money in advance. <Link href="/safety">More safety tips</Link>
