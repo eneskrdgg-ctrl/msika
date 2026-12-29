@@ -818,3 +818,4 @@ a.trusted:hover .trusted-why { text-decoration: underline; }
 .acct-type-list { display: grid; gap: var(--space-1); padding: 0; margin: 0; list-style: none; }
 .acct-type-list li { padding: var(--space-1) var(--space-2); border: var(--border); border-radius: var(--radius-card); color: var(--color-muted); }
 .acct-type-list li.on { border-color: var(--color-primary); color: var(--color-text); background: var(--color-surface); }
+.acct-type .btn { white-space: normal; height: auto; min-height: 44px; }

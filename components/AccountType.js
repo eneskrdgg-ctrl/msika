@@ -38,7 +38,7 @@ export default function AccountType({ user }) {
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => setAsk(false)}>Cancel</button>
         </div>
       ) : (
-        <button type="button" className="btn" onClick={() => setAsk(true)}>{shop ? "Switch to a private seller account" : "I'm a shop: switch to a shop account"}</button>
+        <button type="button" className="btn" onClick={() => setAsk(true)}>{shop ? "Switch to private seller" : "Switch to a shop account"}</button>
       )}
     </section>
   );
