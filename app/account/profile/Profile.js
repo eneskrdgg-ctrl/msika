@@ -9,6 +9,7 @@ import VerifyPhone from "@/components/VerifyPhone";
 import PhoneInput from "@/components/PhoneInput";
 import { joinPhone, splitPhone, DEFAULT_COUNTRY } from "@/lib/countries";
 import { Avatar } from "@/components/Chrome";
+import AccountType from "@/components/AccountType";
 
 export default function Profile() {
   const { user, ready } = useAuth();
@@ -118,6 +119,7 @@ export default function Profile() {
           <>· not confirmed · {sent ? "link sent, check your email" : <button type="button" className="linklike" onClick={async () => { try { await sendEmailConfirm(user.email); setSent(true); } catch { toast("Couldn't send the email. Try again later."); } }}>send confirmation link</button>}</>
         )}
       </p>
+      <AccountType user={user} />
       <label className="check"><input type="checkbox" checked={emailOn} onChange={(e) => setEmailOn(e.target.checked)} /> Email me about new messages and saved-search alerts</label>
       {err ? <p className="form-error" role="alert">{err}</p> : null}
       <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? "Saving…" : "Save"}</button>

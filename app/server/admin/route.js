@@ -2,6 +2,7 @@
 // The caller sends their own sign-in token; only members with is_admin = true get through.
 // The work itself is done with the server-only superuser client.
 import PocketBase from "pocketbase";
+import { setShop } from "@/lib/server/shop";
 import { getAdmin } from "@/lib/server/admin";
 import { SITE_URL } from "@/lib/labels";
 import { waGraph } from "@/lib/server/whatsapp";
@@ -109,15 +110,7 @@ export async function POST(req) {
           for (const l of mine) await L.update(l.id, { hidden: true });
         }
         // Turning a member into a shop (or back) switches all their listings between stock and one-off items.
-        if (typeof data.is_shop === "boolean") {
-          const theirs = await L.getFullList({ filter: admin.filter("seller = {:s}", { s: b.id }), fields: "id,status,stock" });
-          for (const l of theirs) {
-            const upd = { stock: data.is_shop };
-            if (data.is_shop && l.status === "sold") upd.status = "out_of_stock";
-            if (!data.is_shop && l.status === "out_of_stock") upd.status = "sold";
-            if (l.stock !== data.is_shop || upd.status) await L.update(l.id, upd);
-          }
-        }
+        if (typeof data.is_shop === "boolean") await setShop(admin, b.id, data.is_shop);
         return Response.json(u);
       }
       case "waCheck": {

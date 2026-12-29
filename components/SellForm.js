@@ -8,6 +8,7 @@ import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, attrsFor,
 import { fetchSettings } from "@/lib/pb";
 import { hasContact } from "@/lib/contactMask";
 import EmailGate from "./EmailGate";
+import { ShopHint } from "@/components/AccountType";
 import { areasFor } from "@/lib/areas";
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="map skel" style={{ height: 240, aspectRatio: "auto" }} /> });
 
@@ -38,6 +39,13 @@ export default function SellForm({ editId }) {
   const [pin, setPin] = useState(null);
   const [showMap, setShowMap] = useState(false);
   const [needsApproval, setNeedsApproval] = useState(false);
+  // Someone with a few brand-new items up is probably a shop: offer the shop account.
+  const [newCount, setNewCount] = useState(0);
+  useEffect(() => {
+    if (!user || user.is_shop || editId) return;
+    getPB().collection("listings").getList(1, 1, { filter: getPB().filter('seller = {:s} && condition = "new" && status = "active"', { s: user.id }), fields: "id", requestKey: "newcount" })
+      .then((r) => setNewCount(r.totalItems)).catch(() => {});
+  }, [user, editId]);
   const [errors, setErrors] = useState({});
   const [formErr, setFormErr] = useState("");
   const [saving, setSaving] = useState(false);
@@ -201,6 +209,7 @@ export default function SellForm({ editId }) {
   return (
     <form className="narrow stack" onSubmit={submit} noValidate>
       <h1 style={{ fontSize: "var(--text-h2)" }}>{existing ? "Edit your listing" : "What are you selling?"}</h1>
+      {!existing && newCount >= 2 && !user.is_shop ? <ShopHint /> : null}
 
       <div className="field">
         <span className="label" id="ph-l">Photos (up to {MAX})</span>

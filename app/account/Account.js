@@ -70,7 +70,7 @@ export default function Account() {
         <Avatar user={user} size="lg" />
         <div className="who">
           <h1 style={{ fontSize: "var(--text-h2)" }}>{user.name || "My account"}</h1>
-          <p className="small muted">{user.town ? TOWN_LABEL[user.town] + " · " : ""}Member since {memberSince(user.created)}</p>
+          <p className="small muted">{user.is_shop ? <><span className="shop-badge">Shop</span> </> : null}{user.town ? TOWN_LABEL[user.town] + " · " : ""}Member since {memberSince(user.created)} · <Link href="/account/profile#at-h">{user.is_shop ? "Shop account" : "Private seller"}</Link></p>
         </div>
         <div className="row">
           <Link className="btn" href="/account/profile">Edit profile</Link>
