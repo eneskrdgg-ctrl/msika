@@ -441,7 +441,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-23"
+      "lastShown": "2026-12-29"
     },
     {
       "id": "grp-cars",
@@ -461,7 +461,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-23"
+      "lastShown": "2026-12-29"
     },
     {
       "id": "dailymail",
@@ -497,7 +497,7 @@
       "ref": "zcsmba",
       "status": "dm",
       "note": "2026-12-09 no public email - message Facebook page",
-      "lastShown": "2026-12-22"
+      "lastShown": "2026-12-29"
     },
     {
       "id": "grp-unza",
@@ -507,7 +507,7 @@
       "platform": "facebook",
       "ref": "students",
       "status": "dm",
-      "lastShown": "2026-12-22"
+      "lastShown": "2026-12-29"
     },
     {
       "id": "grp-cbu",
@@ -517,7 +517,7 @@
       "platform": "facebook",
       "ref": "students",
       "status": "dm",
-      "lastShown": "2026-12-22"
+      "lastShown": "2026-12-29"
     },
     {
       "id": "grp-electronics",
@@ -527,7 +527,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-23"
+      "lastShown": "2026-12-29"
     },
     {
       "id": "grp-baby",
@@ -537,7 +537,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-23"
+      "lastShown": "2026-12-29"
     },
     {
       "id": "grp-secondhand",
@@ -547,7 +547,7 @@
       "platform": "facebook",
       "ref": "fbgroup",
       "status": "dm",
-      "lastShown": "2026-12-23"
+      "lastShown": "2026-12-29"
     },
     {
       "id": "mooya",
@@ -559,7 +559,7 @@
       "ref": "mooya",
       "status": "dm",
       "note": "2026-12-10 no public email (directory lists WhatsApp only) - DM by hand",
-      "lastShown": "2026-12-23"
+      "lastShown": "2026-12-29"
     },
     {
       "id": "lenah",
@@ -890,8 +890,13 @@
       "platform": "facebook",
       "niche": "electronics/phones",
       "ref": "dosolutions",
-      "status": "dm",
-      "lastShown": "2026-12-27"
+      "status": "emailed",
+      "lastShown": "2026-12-27",
+      "note": "2026-12-29 digitalocean.lsk@gmail.com published on their own Google site",
+      "email": "digitalocean.lsk@gmail.com",
+      "subject": "List your IT products free on Msika",
+      "text": "Hello Digital Ocean Solutions team,\n\nI saw your IT shop at Carousel Mall and the laptops, printers and accessories you sell. I'm Enes, founder of Msika (getmsika.com), a free buy & sell marketplace made for Zambia.\n\nShops can list their products on Msika for free, with no fees or commission. Buyers across Zambia see your prices in Kwacha and chat with you directly, and local stores get a \"Shop\" badge and their own shop page.\n\nWould you like to try it? You can sign up here: getmsika.com/start?ref=dosolutions\nIf it helps, I am happy to add your first products for you from a price list.\n\nThank you,\nEnes\nMsika\ninfo@getmsika.com",
+      "emailedAt": "2026-12-29"
     },
     {
       "id": "startupjunction",
@@ -903,7 +908,7 @@
       "ref": "startupjunction",
       "status": "dm",
       "note": "2026-12-15 no public email in search - website contact or FB page",
-      "lastShown": "2026-12-22"
+      "lastShown": "2026-12-29"
     },
     {
       "id": "excelmag",
@@ -1004,6 +1009,21 @@
       "subject": "Advertising rates for Msika, a free Zambian marketplace",
       "text": "Hello Rock FM sales team,\n\nI'm Enes, founder of Msika (getmsika.com), a free buy & sell marketplace made for Zambia. People in Lusaka and across the country list phones, furniture, cars and more in Kwacha with no fees or commission, and buyers chat with the seller directly.\n\nWe would like to reach Rock FM listeners in Lusaka. Could you send your rate card for short radio spots and on-air mentions, and any packages for a small first campaign? We are also open to a trial or a giveaway idea with your presenters.\n\nYou can see the site here: getmsika.com/start?ref=rockfm\n\nThank you,\nEnes\nMsika\ninfo@getmsika.com",
       "emailedAt": "2026-12-26"
+    },
+    {
+      "id": "autoworld",
+      "type": "shop",
+      "name": "Autoworld Zambia (car parts)",
+      "handle": "autoworldzambia.squarespace.com",
+      "platform": "web",
+      "niche": "vehicle parts, Lusaka",
+      "ref": "autoworld",
+      "status": "emailed",
+      "note": "2026-12-29 info@autoworld.co.zm on their own contact page",
+      "email": "info@autoworld.co.zm",
+      "subject": "List your car parts free on Msika",
+      "text": "Hello Autoworld Zambia team,\n\nI came across your vehicle parts business in Lusaka. I'm Enes, founder of Msika (getmsika.com), a free buy & sell marketplace made for Zambia, where Car Parts is one of the busiest categories people search.\n\nShops can list their parts on Msika for free, with no fees or commission. Buyers across Zambia see your prices in Kwacha and contact you directly, and local stores get a \"Shop\" badge and their own shop page.\n\nWould you like to try it? You can sign up here: getmsika.com/start?ref=autoworld\nI am also happy to add your first parts for you from a price list.\n\nThank you,\nEnes\nMsika\ninfo@getmsika.com",
+      "emailedAt": "2026-12-29"
     }
   ]
 }
