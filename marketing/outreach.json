@@ -607,7 +607,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-23"
+      "lastShown": "2026-12-30"
     },
     {
       "id": "grp-luanshya",
@@ -619,7 +619,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-23"
+      "lastShown": "2026-12-30"
     },
     {
       "id": "grp-mufulira",
@@ -643,7 +643,7 @@
       "ref": "fbgroup",
       "status": "dm",
       "note": "added 2026-12-10",
-      "lastShown": "2026-12-23"
+      "lastShown": "2026-12-30"
     },
     {
       "id": "grp-mazabuka",
@@ -932,7 +932,7 @@
       "ref": "kitweonline",
       "status": "dm",
       "note": "2026-12-16 no public email in search - use site contact or FB page",
-      "lastShown": "2026-12-23"
+      "lastShown": "2026-12-30"
     },
     {
       "id": "mickson",
@@ -1024,6 +1024,177 @@
       "subject": "List your car parts free on Msika",
       "text": "Hello Autoworld Zambia team,\n\nI came across your vehicle parts business in Lusaka. I'm Enes, founder of Msika (getmsika.com), a free buy & sell marketplace made for Zambia, where Car Parts is one of the busiest categories people search.\n\nShops can list their parts on Msika for free, with no fees or commission. Buyers across Zambia see your prices in Kwacha and contact you directly, and local stores get a \"Shop\" badge and their own shop page.\n\nWould you like to try it? You can sign up here: getmsika.com/start?ref=autoworld\nI am also happy to add your first parts for you from a price list.\n\nThank you,\nEnes\nMsika\ninfo@getmsika.com",
       "emailedAt": "2026-12-29"
+    },
+    {
+      "id": "grp-nakonde",
+      "type": "group-search",
+      "name": "Nakonde buy and sell groups",
+      "handle": "Facebook search: Nakonde buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-30"
+    },
+    {
+      "id": "grp-mpika",
+      "type": "group-search",
+      "name": "Mpika buy and sell groups",
+      "handle": "Facebook search: Mpika buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-30"
+    },
+    {
+      "id": "grp-monze",
+      "type": "group-search",
+      "name": "Monze buy and sell groups",
+      "handle": "Facebook search: Monze buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-30"
+    },
+    {
+      "id": "grp-siavonga",
+      "type": "group-search",
+      "name": "Siavonga buy and sell groups",
+      "handle": "Facebook search: Siavonga buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30"
+    },
+    {
+      "id": "grp-kalomo",
+      "type": "group-search",
+      "name": "Kalomo buy and sell groups",
+      "handle": "Facebook search: Kalomo buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30"
+    },
+    {
+      "id": "grp-sesheke",
+      "type": "group-search",
+      "name": "Sesheke buy and sell groups",
+      "handle": "Facebook search: Sesheke buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30"
+    },
+    {
+      "id": "grp-kaoma",
+      "type": "group-search",
+      "name": "Kaoma buy and sell groups",
+      "handle": "Facebook search: Kaoma buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30"
+    },
+    {
+      "id": "grp-mkushi",
+      "type": "group-search",
+      "name": "Mkushi buy and sell groups",
+      "handle": "Facebook search: Mkushi buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30"
+    },
+    {
+      "id": "grp-serenje",
+      "type": "group-search",
+      "name": "Serenje buy and sell groups",
+      "handle": "Facebook search: Serenje buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30"
+    },
+    {
+      "id": "grp-lundazi",
+      "type": "group-search",
+      "name": "Lundazi buy and sell groups",
+      "handle": "Facebook search: Lundazi buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30"
+    },
+    {
+      "id": "grp-chinsali",
+      "type": "group-search",
+      "name": "Chinsali buy and sell groups",
+      "handle": "Facebook search: Chinsali buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30"
+    },
+    {
+      "id": "grp-kawambwa",
+      "type": "group-search",
+      "name": "Kawambwa buy and sell groups",
+      "handle": "Facebook search: Kawambwa buy and sell",
+      "platform": "facebook",
+      "niche": "town",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30"
+    },
+    {
+      "id": "grp-carparts",
+      "type": "group-search",
+      "name": "Car parts Zambia groups",
+      "handle": "Facebook search: car parts for sale Zambia",
+      "platform": "facebook",
+      "niche": "car parts",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-30"
+    },
+    {
+      "id": "grp-hair",
+      "type": "group-search",
+      "name": "Hair & beauty Lusaka groups",
+      "handle": "Facebook search: hair and beauty products Lusaka",
+      "platform": "facebook",
+      "niche": "beauty",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-30"
+    },
+    {
+      "id": "grp-shoes",
+      "type": "group-search",
+      "name": "Shoes for sale Lusaka groups",
+      "handle": "Facebook search: shoes for sale Lusaka",
+      "platform": "facebook",
+      "niche": "fashion",
+      "ref": "fbgroup",
+      "status": "dm",
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-30"
     }
   ]
 }
