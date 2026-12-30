@@ -195,6 +195,10 @@ export default function SellForm({ editId }) {
     };
     return (
       <div className="narrow card stack" style={{ textAlign: "center", alignItems: "center" }}>
+        <div className="done-burst" aria-hidden="true">
+          <i /><i /><i /><i /><i /><i /><i /><i />
+          <svg viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
+        </div>
         <h1 style={{ fontSize: "var(--text-h2)" }}>{existing ? "Your changes are saved." : done.pending ? "Thanks! We'll check your item soon." : "Your item is live."}</h1>
         <p className="muted">{done.pending ? "New listings are checked before they go public. You'll see it in My listings meanwhile." : "Share the link with friends to sell faster."}</p>
         <div className="row" style={{ justifyContent: "center" }}>

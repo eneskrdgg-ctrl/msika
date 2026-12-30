@@ -9,6 +9,7 @@ export default function FavButton({ listingId, compact = false }) {
   const { user, map } = useFavourites();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const [pop, setPop] = useState(0);
   const saved = map.has(listingId);
   async function onClick(e) {
     e.preventDefault();
@@ -22,6 +23,7 @@ export default function FavButton({ listingId, compact = false }) {
     setBusy(true);
     try {
       const now = await toggleFavourite(user.id, listingId);
+      if (now) setPop((x) => x + 1);
       toast(now ? "Saved" : "Removed from saved");
     } catch (err) {
       toast(errorMessage(err, "Couldn't save. Try again."));
@@ -32,13 +34,13 @@ export default function FavButton({ listingId, compact = false }) {
   if (compact) {
     return (
       <button type="button" className="icon-btn" onClick={onClick} aria-pressed={saved} aria-label={saved ? "Remove from saved" : "Save item"}>
-        <HeartIcon filled={saved} />
+        <span key={pop} className={pop ? "heart-pop" : undefined} style={{ display: "inline-grid" }}><HeartIcon filled={saved} /></span>
       </button>
     );
   }
   return (
     <button type="button" className="btn" onClick={onClick} aria-pressed={saved} disabled={busy}>
-      <HeartIcon filled={saved} style={{ color: "var(--color-accent-1)" }} /> {saved ? "Saved" : "Save"}
+      <span key={pop} className={pop ? "heart-pop" : undefined} style={{ display: "inline-grid" }}><HeartIcon filled={saved} style={{ color: "var(--color-accent-1)" }} /></span> {saved ? "Saved" : "Save"}
     </button>
   );
 }

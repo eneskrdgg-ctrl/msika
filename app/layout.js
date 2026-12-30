@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import Drawer from "@/components/Drawer";
 import IdleLogout from "@/components/IdleLogout";
 import RefCapture from "@/components/RefCapture";
-import { AccountNav, SearchBox, TabBar, Toaster, FocusSearch, PWA } from "@/components/Chrome";
+import { AccountNav, SearchBox, TabBar, Toaster, FocusSearch, PWA, ImageFade } from "@/components/Chrome";
 import { SITE_URL, CATEGORIES, TOWNS } from "@/lib/labels";
 import { landingPath } from "@/lib/seo";
 
@@ -116,6 +116,7 @@ export default function RootLayout({ children }) {
         </footer>
         <TabBar />
         <Toaster />
+        <ImageFade />
         <PWA />
         <IdleLogout />
         <RefCapture />

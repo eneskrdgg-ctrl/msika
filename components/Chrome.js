@@ -110,13 +110,32 @@ export function TabBar() {
 
 export function Toaster() {
   const [msg, setMsg] = useState("");
+  const [n, setN] = useState(0);
   useEffect(() => {
     let t;
-    const on = (e) => { setMsg(e.detail); clearTimeout(t); t = setTimeout(() => setMsg(""), 2800); };
+    const on = (e) => { setMsg(e.detail); setN((x) => x + 1); clearTimeout(t); t = setTimeout(() => setMsg(""), 2800); };
     window.addEventListener("msika:toast", on);
     return () => { window.removeEventListener("msika:toast", on); clearTimeout(t); };
   }, []);
-  return <div className="toast" role="status" aria-live="polite" hidden={!msg}>{msg}</div>;
+  return <div key={n} className="toast" role="status" aria-live="polite" hidden={!msg}>{msg}</div>;
+}
+
+/* Fade listing photos in once they have loaded (light: one listener for the whole page). */
+export function ImageFade() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const mark = (img) => img.classList.add("in");
+    const on = (e) => { const t = e.target; if (t && t.tagName === "IMG") mark(t); };
+    document.addEventListener("load", on, true);
+    document.addEventListener("error", on, true);
+    root.classList.add("img-fade");
+    const sweep = () => document.querySelectorAll(".ph img:not(.in), .lrow img:not(.in)").forEach((img) => { if (img.complete) mark(img); });
+    sweep();
+    const mo = new MutationObserver(sweep);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { document.removeEventListener("load", on, true); document.removeEventListener("error", on, true); mo.disconnect(); root.classList.remove("img-fade"); };
+  }, []);
+  return null;
 }
 
 export function FocusSearch() {

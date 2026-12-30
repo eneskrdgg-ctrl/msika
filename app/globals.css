@@ -819,3 +819,35 @@ a.trusted:hover .trusted-why { text-decoration: underline; }
 .acct-type-list li { padding: var(--space-1) var(--space-2); border: var(--border); border-radius: var(--radius-card); color: var(--color-muted); }
 .acct-type-list li.on { border-color: var(--color-primary); color: var(--color-text); background: var(--color-surface); }
 .acct-type .btn { white-space: normal; height: auto; min-height: 44px; }
+
+/* ---------- light motion (all off when the phone asks for reduced motion) ---------- */
+.btn, .icon-btn, .tabbar a, .lcard { -webkit-tap-highlight-color: transparent; }
+.btn { transition: background 150ms ease, filter 150ms ease, transform 120ms ease; }
+.icon-btn { transition: transform 120ms ease; }
+.btn:active:not(:disabled), .icon-btn:active { transform: scale(0.96); }
+.lcard:active { transform: scale(0.985); }
+.heart-pop { animation: heartpop 420ms cubic-bezier(.3,1.6,.5,1); }
+@keyframes heartpop { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.toast:not([hidden]) { animation: toastin 240ms ease-out; }
+@keyframes toastin { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+html.img-fade .ph img, html.img-fade .lrow img { opacity: 0; transition: opacity 260ms ease; }
+html.img-fade .ph img.in, html.img-fade .lrow img.in { opacity: 1; }
+html.img-fade .lcard.is-sold .ph img.in, html.img-fade .lrow.is-sold img.in { opacity: 0.7; }
+.done-burst { position: relative; width: 64px; height: 64px; margin: var(--space-1) auto 0; }
+.done-burst svg { display: block; position: relative; animation: donepop 420ms cubic-bezier(.3,1.5,.5,1) both; }
+.done-burst circle { fill: var(--color-primary); }
+.done-burst path { fill: none; stroke: #FFFFFF; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: donetick 320ms 260ms ease-out forwards; }
+.done-burst i { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--color-accent-1); opacity: 0; animation: doneburst 700ms 200ms ease-out forwards; }
+.done-burst i:nth-child(2n) { background: var(--color-primary); }
+.done-burst i:nth-child(3n) { background: var(--color-accent-2); }
+.done-burst i:nth-child(1) { --r: 0deg; } .done-burst i:nth-child(2) { --r: 45deg; } .done-burst i:nth-child(3) { --r: 90deg; } .done-burst i:nth-child(4) { --r: 135deg; }
+.done-burst i:nth-child(5) { --r: 180deg; } .done-burst i:nth-child(6) { --r: 225deg; } .done-burst i:nth-child(7) { --r: 270deg; } .done-burst i:nth-child(8) { --r: 315deg; }
+@keyframes donepop { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes donetick { to { stroke-dashoffset: 0; } }
+@keyframes doneburst { 0% { opacity: 1; transform: rotate(var(--r)) translateY(0) scale(1); } 60% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--r)) translateY(-58px) scale(0.4); } }
+@media (prefers-reduced-motion: reduce) {
+  html.img-fade .ph img, html.img-fade .lrow img { opacity: 1; }
+  .done-burst path { stroke-dashoffset: 0; }
+  .done-burst i { display: none; }
+  .btn:active, .icon-btn:active, .lcard:active { transform: none; }
+}
