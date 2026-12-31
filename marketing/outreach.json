@@ -310,7 +310,7 @@
       "ref": "zedads",
       "status": "todo",
       "lastShown": "2026-12-07",
-      "note": "2026-12-10 no email in search; site blocked from here - try their website contact form"
+      "note": "2026-12-10 no email in search; site blocked from here - try their website contact form | 2026-12-31: also checked Ad-dicts (info@ad-dicts.com per search snippet), not sent: own site unreachable to verify + mail credentials missing in new container"
     },
     {
       "id": "grp-solwezi",
@@ -583,7 +583,7 @@
       "ref": "wayanda",
       "status": "dm",
       "note": "2026-12-11 no public email (Collabstr listing only) - DM on TikTok",
-      "lastShown": "2026-12-24"
+      "lastShown": "2026-12-31"
     },
     {
       "id": "jacktowela",
@@ -1070,7 +1070,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-30"
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-31"
     },
     {
       "id": "grp-kalomo",
@@ -1081,7 +1082,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-30"
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-31"
     },
     {
       "id": "grp-sesheke",
@@ -1092,7 +1094,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-30"
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-31"
     },
     {
       "id": "grp-kaoma",
@@ -1103,7 +1106,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-30"
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-31"
     },
     {
       "id": "grp-mkushi",
@@ -1114,7 +1118,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-30"
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-31"
     },
     {
       "id": "grp-serenje",
@@ -1125,7 +1130,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-30"
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-31"
     },
     {
       "id": "grp-lundazi",
@@ -1136,7 +1142,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-30"
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-31"
     },
     {
       "id": "grp-chinsali",
@@ -1147,7 +1154,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-30"
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-31"
     },
     {
       "id": "grp-kawambwa",
@@ -1158,7 +1166,8 @@
       "niche": "town",
       "ref": "fbgroup",
       "status": "dm",
-      "note": "added 2026-12-30"
+      "note": "added 2026-12-30",
+      "lastShown": "2026-12-31"
     },
     {
       "id": "grp-carparts",
