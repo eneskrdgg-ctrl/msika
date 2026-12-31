@@ -116,6 +116,22 @@ if (cmd === "upload") {
     console.log("instagram reel", key, r.id);
     process.exit(0);
   }
+  if (q[key].photos.length === 1) { // single photo post
+    const img = (await api(`/${q[key].photos[0]}?fields=images`)).images[0].source;
+    const c = await api(`/${IG}/media`, { method: "POST", body: form({ image_url: img, caption: igText(p) }) });
+    for (let i = 0; i < 20; i++) {
+      const s = await api(`/${c.id}?fields=status_code`);
+      if (s.status_code === "FINISHED") break;
+      if (s.status_code === "ERROR") throw new Error("photo failed");
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+    if (process.env.DRY) { console.log("dry run ok, container", c.id); process.exit(0); }
+    const r = await api(`/${IG}/media_publish`, { method: "POST", body: form({ creation_id: c.id }) });
+    q[key].ig = { id: r.id, at: new Date().toISOString() };
+    save(q);
+    console.log("instagram photo", key, r.id);
+    process.exit(0);
+  }
   const kids = [];
   for (const id of q[key].photos) {
     const img = (await api(`/${id}?fields=images`)).images[0].source;
