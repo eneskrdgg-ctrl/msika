@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import Drawer from "@/components/Drawer";
 import IdleLogout from "@/components/IdleLogout";
 import RefCapture from "@/components/RefCapture";
+import NewYear from "@/components/NewYear";
 import { AccountNav, SearchBox, TabBar, Toaster, FocusSearch, PWA, ImageFade } from "@/components/Chrome";
 import { SITE_URL, CATEGORIES, TOWNS } from "@/lib/labels";
 import { landingPath } from "@/lib/seo";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }) {
           </div>
           <div className="flag-band" aria-hidden="true"><span /><span /><span /><span /></div>
         </header>
+        <NewYear />
         <main id="main">{children}</main>
         <footer className="site-footer">
           <div className="wrap cols">
@@ -109,7 +111,7 @@ export default function RootLayout({ children }) {
           </div>
           <div className="wrap">
             <div className="bottom">
-              <span>© 2026 Msika · Made in Zambia</span>
+              <span>© {new Date().getFullYear()} Msika · Made in Zambia</span>
               <span>Prices in Zambian Kwacha. Meet in public and check before you pay.</span>
             </div>
           </div>

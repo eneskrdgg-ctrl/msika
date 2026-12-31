@@ -851,3 +851,83 @@ html.img-fade .lcard.is-sold .ph img.in, html.img-fade .lrow.is-sold img.in { op
   .done-burst i { display: none; }
   .btn:active, .icon-btn:active, .lcard:active { transform: none; }
 }
+
+/* ---------- New Year season (Dec 31 – Jan 7, components/NewYear.js) ---------- */
+.ny-banner { position: relative; overflow: hidden; background: radial-gradient(ellipse at 20% 0%, #13824e 0%, #0D6B3F 50%, #08452a 100%); color: #FFFFFF; }
+.ny-in { position: relative; display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-2); flex-wrap: wrap; }
+@media (min-width: 601px) { .ny-in { padding-right: 48px; } .ny-x { top: 50%; transform: translateY(-50%); } }
+.ny-year { font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; line-height: 1; letter-spacing: -0.03em; color: #F4C542; text-shadow: 0 2px 0 rgba(0,0,0,.15); }
+.ny-txt { display: flex; flex-direction: column; gap: 2px; flex: 1 1 260px; min-width: 0; }
+.ny-txt strong { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.25; }
+.ny-txt span { color: #DDEFE4; font-size: var(--text-small, 0.95rem); }
+.ny-cta { background: #F4C542; border-color: #F4C542; color: #17201B; }
+.ny-cta:hover { background: #F4C542; filter: brightness(1.05); }
+.ny-x { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; border: 0; background: transparent; color: #DDEFE4; font-size: 26px; line-height: 1; cursor: pointer; border-radius: 50%; }
+.ny-fw { position: absolute; right: 8%; top: -30px; width: 140px; height: 140px; stroke: #F4C542; stroke-width: 3; stroke-linecap: round; opacity: .35; animation: nyfw 2.8s ease-out infinite; transform-origin: center; }
+@keyframes nyfw { 0% { transform: scale(.4); opacity: 0; } 30% { opacity: .45; } 100% { transform: scale(1.1); opacity: 0; } }
+.ny-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+.ny-confetti i { position: absolute; top: -20px; width: 8px; height: 14px; border-radius: 2px; background: #F4C542; animation: nyfall 2.8s cubic-bezier(.25,.6,.4,1) forwards; }
+.ny-confetti i:nth-child(4n+1) { background: #0D6B3F; } .ny-confetti i:nth-child(4n+2) { background: #C8262F; } .ny-confetti i:nth-child(4n+3) { background: #E57B1E; }
+@keyframes nyfall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
+@media (max-width: 600px) { .ny-year { font-size: 2rem; } .ny-txt strong { font-size: 1rem; padding-right: 28px; } .ny-cta { width: 100%; } .ny-fw { right: -20px; } }
+@media (prefers-reduced-motion: reduce) { .ny-fw { animation: none; opacity: .25; } .ny-confetti { display: none; } }
+.ny-confetti i:nth-child(1) { left: 0%; animation-delay: 0ms; }
+.ny-confetti i:nth-child(2) { left: 37%; animation-delay: 53ms; }
+.ny-confetti i:nth-child(3) { left: 74%; animation-delay: 106ms; }
+.ny-confetti i:nth-child(4) { left: 11%; animation-delay: 159ms; }
+.ny-confetti i:nth-child(5) { left: 48%; animation-delay: 212ms; }
+.ny-confetti i:nth-child(6) { left: 85%; animation-delay: 265ms; }
+.ny-confetti i:nth-child(7) { left: 22%; animation-delay: 318ms; }
+.ny-confetti i:nth-child(8) { left: 59%; animation-delay: 371ms; }
+.ny-confetti i:nth-child(9) { left: 96%; animation-delay: 424ms; }
+.ny-confetti i:nth-child(10) { left: 33%; animation-delay: 477ms; }
+.ny-confetti i:nth-child(11) { left: 70%; animation-delay: 530ms; }
+.ny-confetti i:nth-child(12) { left: 7%; animation-delay: 583ms; }
+.ny-confetti i:nth-child(13) { left: 44%; animation-delay: 636ms; }
+.ny-confetti i:nth-child(14) { left: 81%; animation-delay: 689ms; }
+.ny-confetti i:nth-child(15) { left: 18%; animation-delay: 42ms; }
+.ny-confetti i:nth-child(16) { left: 55%; animation-delay: 95ms; }
+.ny-confetti i:nth-child(17) { left: 92%; animation-delay: 148ms; }
+.ny-confetti i:nth-child(18) { left: 29%; animation-delay: 201ms; }
+.ny-confetti i:nth-child(19) { left: 66%; animation-delay: 254ms; }
+.ny-confetti i:nth-child(20) { left: 3%; animation-delay: 307ms; }
+.ny-confetti i:nth-child(21) { left: 40%; animation-delay: 360ms; }
+.ny-confetti i:nth-child(22) { left: 77%; animation-delay: 413ms; }
+.ny-confetti i:nth-child(23) { left: 14%; animation-delay: 466ms; }
+.ny-confetti i:nth-child(24) { left: 51%; animation-delay: 519ms; }
+.ny-confetti i:nth-child(25) { left: 88%; animation-delay: 572ms; }
+.ny-confetti i:nth-child(26) { left: 25%; animation-delay: 625ms; }
+.ny-confetti i:nth-child(27) { left: 62%; animation-delay: 678ms; }
+.ny-confetti i:nth-child(28) { left: 99%; animation-delay: 31ms; }
+
+/* snow: 26 flakes, transform-only animation (cheap), off for reduced motion */
+.ny-snow { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+.ny-snow i { position: absolute; top: -12px; width: var(--s, 6px); height: var(--s, 6px); border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(120,160,190,.35), 0 0 6px rgba(120,160,190,.45); opacity: .9; animation: nysnow var(--d, 12s) linear var(--w, 0s) infinite; will-change: transform; }
+@keyframes nysnow { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(var(--x, 20px), 52vh, 0); } 100% { transform: translate3d(0, 104vh, 0); } }
+@media (prefers-reduced-motion: reduce) { .ny-snow { display: none; } }
+.ny-snow i:nth-child(1) { left: 24.3%; --s: 8px; --d: 10.2s; --w: -16.5s; --x: 30px; }
+.ny-snow i:nth-child(2) { left: 62.3%; --s: 4px; --d: 14.5s; --w: -16.4s; --x: 30px; }
+.ny-snow i:nth-child(3) { left: 26.4%; --s: 5px; --d: 10.7s; --w: -12.9s; --x: 40px; }
+.ny-snow i:nth-child(4) { left: 83.0%; --s: 7px; --d: 12.6s; --w: -15.5s; --x: -20px; }
+.ny-snow i:nth-child(5) { left: 63.2%; --s: 8px; --d: 12.5s; --w: -0.3s; --x: -30px; }
+.ny-snow i:nth-child(6) { left: 16.6%; --s: 8px; --d: 9.4s; --w: -14.0s; --x: 20px; }
+.ny-snow i:nth-child(7) { left: 47.3%; --s: 7px; --d: 15.4s; --w: -16.6s; --x: 30px; }
+.ny-snow i:nth-child(8) { left: 72.4%; --s: 8px; --d: 13.0s; --w: -16.8s; --x: 20px; }
+.ny-snow i:nth-child(9) { left: 10.6%; --s: 5px; --d: 13.5s; --w: -4.6s; --x: 30px; }
+.ny-snow i:nth-child(10) { left: 77.3%; --s: 6px; --d: 12.8s; --w: -15.0s; --x: 40px; }
+.ny-snow i:nth-child(11) { left: 35.4%; --s: 8px; --d: 12.7s; --w: -4.2s; --x: 20px; }
+.ny-snow i:nth-child(12) { left: 67.8%; --s: 4px; --d: 16.7s; --w: -17.8s; --x: -20px; }
+.ny-snow i:nth-child(13) { left: 69.5%; --s: 6px; --d: 17.7s; --w: -16.3s; --x: 40px; }
+.ny-snow i:nth-child(14) { left: 11.2%; --s: 5px; --d: 14.7s; --w: -17.8s; --x: 20px; }
+.ny-snow i:nth-child(15) { left: 28.9%; --s: 4px; --d: 13.3s; --w: -11.5s; --x: 30px; }
+.ny-snow i:nth-child(16) { left: 9.7%; --s: 4px; --d: 12.7s; --w: -2.7s; --x: 20px; }
+.ny-snow i:nth-child(17) { left: 42.9%; --s: 7px; --d: 16.9s; --w: -0.8s; --x: 40px; }
+.ny-snow i:nth-child(18) { left: 75.6%; --s: 7px; --d: 15.5s; --w: -6.0s; --x: 20px; }
+.ny-snow i:nth-child(19) { left: 50.5%; --s: 4px; --d: 11.8s; --w: -1.4s; --x: 40px; }
+.ny-snow i:nth-child(20) { left: 53.5%; --s: 5px; --d: 17.7s; --w: -5.2s; --x: 20px; }
+.ny-snow i:nth-child(21) { left: 16.3%; --s: 4px; --d: 17.8s; --w: -6.1s; --x: 20px; }
+.ny-snow i:nth-child(22) { left: 94.9%; --s: 7px; --d: 12.4s; --w: -15.7s; --x: 30px; }
+.ny-snow i:nth-child(23) { left: 64.1%; --s: 8px; --d: 15.1s; --w: -1.8s; --x: 40px; }
+.ny-snow i:nth-child(24) { left: 27.6%; --s: 5px; --d: 17.4s; --w: -7.9s; --x: 20px; }
+.ny-snow i:nth-child(25) { left: 52.1%; --s: 8px; --d: 12.1s; --w: -14.2s; --x: 40px; }
+.ny-snow i:nth-child(26) { left: 31.9%; --s: 7px; --d: 14.5s; --w: -11.4s; --x: -30px; }
