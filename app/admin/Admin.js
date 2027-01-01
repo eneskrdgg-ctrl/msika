@@ -223,7 +223,7 @@ function Users({ me }) {
                 <div className="admin-flags small">
                   {u.is_admin ? <span className="tag">Admin</span> : null}
                   {u.trusted ? <span className="tag">Trusted</span> : null}
-                  {u.is_shop ? <span className="tag">Shop</span> : null}
+                  {u.is_shop ? <span className="tag" title={u.shop_address || ""}>Shop</span> : null}{u.is_shop && u.shop_address ? <span className="small muted"> · {u.shop_address}</span> : null}
                   {u.phone_verified ? <span className="tag">Phone ✓</span> : null}
                   {u.banned ? <span className="tag">Banned</span> : null}
                   {!u.verified ? <span className="tag">Email not confirmed</span> : null}

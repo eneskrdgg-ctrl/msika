@@ -5,6 +5,7 @@ import { useAuth, toast, usePhone } from "@/lib/client";
 import { getPB, photoURL, errorMessage } from "@/lib/pb";
 import { priceText, TOWN_LABEL, memberSince, ago, daysLeft } from "@/lib/labels";
 import { RenewButton } from "@/components/ListingActions";
+import { canGoLive } from "@/components/AccountType";
 import { Avatar } from "@/components/Chrome";
 
 export default function Account() {
@@ -49,6 +50,7 @@ export default function Account() {
   const list = tab === "active" ? active : tab === "expired" ? expired : sold;
 
   async function setStatus(r, status) {
+    if (status === "active" && !r.stock && daysLeft(r) > 0 && !(await canGoLive(user))) return;
     try {
       const u = await getPB().collection("listings").update(r.id, { status });
       setItems((xs) => xs.map((x) => (x.id === r.id ? u : x)));

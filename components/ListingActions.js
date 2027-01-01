@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth, toast, copyText, viewerId, usePhone } from "@/lib/client";
+import { canGoLive } from "./AccountType";
 import MemberGate from "./MemberGate";
 import { getPB, errorMessage } from "@/lib/pb";
 import { telLink, prettyPhone, firstName, REPORT_REASONS, SITE_URL, pbDate, daysLeft, parseDate, RENEW_AFTER_HOURS } from "@/lib/labels";
@@ -53,6 +54,7 @@ export default function ListingActions({ listing, seller }) {
           <Link className="btn" href={`/sell/${listing.id}/edit`}>Edit</Link>
           <RenewButton listing={listing} onDone={() => router.refresh()} />
           <button type="button" className="btn" disabled={busy} onClick={async () => {
+            if (next === "active" && !stock && daysLeft(listing) > 0 && !(await canGoLive(user))) return;
             setBusy(true);
             try {
               await getPB().collection("listings").update(listing.id, { status: next });
@@ -185,6 +187,7 @@ function ReportButton({ listingId, userId }) {
 }
 
 export function RenewButton({ listing, onDone, small }) {
+  const { user } = useAuth();
   const [busy, setBusy] = useState(false);
   const last = parseDate(listing.refreshed_at) || parseDate(listing.created);
   const waitMs = last + RENEW_AFTER_HOURS * 3600000 - Date.now();
@@ -194,6 +197,8 @@ export function RenewButton({ listing, onDone, small }) {
     <button type="button" className={"btn" + (small ? " btn-sm" : "")} disabled={busy || !can}
       title={can ? "Move to the top and keep it up for another 60 days" : "You can renew once a day"}
       onClick={async () => {
+        // Bringing an expired item back counts against a private seller's live-listing limit.
+        if (left <= 0 && listing.status === "active" && !listing.stock && !(await canGoLive(user))) return;
         setBusy(true);
         try {
           await getPB().collection("listings").update(listing.id, { refreshed_at: pbDate(Date.now() - 2000) });

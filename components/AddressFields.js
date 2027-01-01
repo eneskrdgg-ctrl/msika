@@ -39,7 +39,7 @@ export default function AddressFields({ prefix, town, setTown, area, setArea, st
           {errors.area ? <span className="err">{errors.area}</span> : null}
         </div>
       ) : null}
-      {town ? (
+      {town && setStreet ? (
         <div className="field">
           <label htmlFor={prefix + "-street"}>Street address (optional)</label>
           <input id={prefix + "-street"} autoComplete="street-address" maxLength={160} value={street} onChange={(e) => setStreet(e.target.value)} placeholder="e.g. Plot 12, Mwatusanga Road" />

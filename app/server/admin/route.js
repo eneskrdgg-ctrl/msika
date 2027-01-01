@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 const ID = /^[a-z0-9]{15}$/;
 const LISTING_FIELDS = "id,title,price,is_free,town,category,subcategory,status,hidden,pending,featured,created,refreshed_at,seller,photos,collectionId,expand.seller.id,expand.seller.name";
-const USER_FIELDS = "id,name,email,town,banned,trusted,is_shop,is_admin,created,verified,phone_verified";
+const USER_FIELDS = "id,name,email,town,banned,trusted,is_shop,shop_address,is_admin,created,verified,phone_verified";
 
 async function whoIs(req) {
   const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");

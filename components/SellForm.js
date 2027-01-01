@@ -8,7 +8,8 @@ import { CATEGORIES, CONDITIONS, TOWNS, prettyPhone, waLink, SITE_URL, attrsFor,
 import { fetchSettings } from "@/lib/pb";
 import { hasContact } from "@/lib/contactMask";
 import EmailGate from "./EmailGate";
-import { ShopHint } from "@/components/AccountType";
+import { ShopHint, ShopLimit, liveCount } from "@/components/AccountType";
+import { PRIVATE_LIMIT } from "@/lib/labels";
 import { areasFor } from "@/lib/areas";
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="map skel" style={{ height: 240, aspectRatio: "auto" }} /> });
 
@@ -45,6 +46,12 @@ export default function SellForm({ editId }) {
     if (!user || user.is_shop || editId) return;
     getPB().collection("listings").getList(1, 1, { filter: getPB().filter('seller = {:s} && condition = "new" && status = "active"', { s: user.id }), fields: "id", requestKey: "newcount" })
       .then((r) => setNewCount(r.totalItems)).catch(() => {});
+  }, [user, editId]);
+  // Private sellers can have PRIVATE_LIMIT live listings; past that they're offered the shop form.
+  const [atLimit, setAtLimit] = useState(false);
+  useEffect(() => {
+    if (!user || user.is_shop || editId) { setAtLimit(false); return; }
+    liveCount(user.id).then((n) => setAtLimit(n >= PRIVATE_LIMIT)).catch(() => {});
   }, [user, editId]);
   const [errors, setErrors] = useState({});
   const [formErr, setFormErr] = useState("");
@@ -138,6 +145,7 @@ export default function SellForm({ editId }) {
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) { setFormErr("Check the highlighted fields."); return; }
+    if (!existing && user && !user.is_shop && (await liveCount(user.id).catch(() => 0)) >= PRIVATE_LIMIT) { setAtLimit(true); return; }
     setSaving(true);
     const pb = getPB();
     const fd = new FormData();
@@ -186,6 +194,8 @@ export default function SellForm({ editId }) {
       setSaving(false);
     }
   }
+
+  if (atLimit && !done && !existing && user && !user.is_shop) return <ShopLimit user={user} />;
 
   if (done) {
     const url = `${SITE_URL}/listing/${done.id}`;
